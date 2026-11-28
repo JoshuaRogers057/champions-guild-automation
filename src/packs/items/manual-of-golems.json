@@ -76,7 +76,7 @@
             "count": "",
             "name": "",
             "_id": "02seCdd609kzWADN",
-            "uuid": "Compendium.dnd5e.actors24.Actor.YOqhbf8WsX0jH9Fu",
+            "uuid": "Compendium.dnd5e.actors24.Actor.mmClayGolem00000",
             "level": {
               "min": null,
               "max": null
@@ -163,7 +163,7 @@
             "count": "",
             "name": "",
             "_id": "mqZqBR4oeL2gJwSW",
-            "uuid": "Compendium.dnd5e.actors24.Actor.Hm4o2FgPZsdbXjLq",
+            "uuid": "Compendium.dnd5e.actors24.Actor.mmFleshGolem0000",
             "level": {
               "min": null,
               "max": null
@@ -258,7 +258,7 @@
             "count": "",
             "name": "",
             "_id": "usdRctz9EFtrCuJA",
-            "uuid": "Compendium.dnd5e.actors24.Actor.h98AuPfomEPcCibP",
+            "uuid": "Compendium.dnd5e.actors24.Actor.mmIronGolem00000",
             "level": {
               "min": null,
               "max": null
@@ -353,7 +353,7 @@
             "count": "",
             "name": "",
             "_id": "26XyK7IMRuMDfVuH",
-            "uuid": "Compendium.dnd5e.actors24.Actor.z3gSIXHHWYaHjfBT",
+            "uuid": "Compendium.dnd5e.actors24.Actor.mmStoneGolem0000",
             "level": {
               "min": null,
               "max": null
@@ -439,7 +439,7 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: the dnd5e 2024 compendium item (icon and rules data); nothing extra to automate."
       }
     }

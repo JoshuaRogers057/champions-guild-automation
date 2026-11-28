@@ -254,12 +254,12 @@
   },
   "_id": "cgaSplSyluneVipr",
   "type": "spell",
-  "img": "icons/creatures/reptiles/snake-poised-green.webp",
+  "img": "icons/creatures/reptiles/snake-poised-white.webp",
   "effects": [
     {
       "_id": "cgaSyluneClimbFx",
       "name": "Syluné’s Viper",
-      "img": "icons/creatures/reptiles/snake-poised-green.webp",
+      "img": "icons/creatures/reptiles/snake-poised-white.webp",
       "type": "base",
       "transfer": false,
       "disabled": false,
@@ -346,7 +346,7 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: Bonus Action: 15 temp HP (+5 per slot level above 3) and a Climb Speed; Venomous Bite activity (Magic action, 50-ft ranged spell attack, 1d6 Force per slot level above 2 and Poisoned + Incapacitated until the start of your next turn). Ends when the temp HP are gone (module rule)."
       }
     }

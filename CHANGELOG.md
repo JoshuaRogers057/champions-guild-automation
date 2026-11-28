@@ -3,6 +3,31 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.49.0
+
+- **Summon Art**: players can give their summons and familiars their own pictures. A **paintbrush** in the title bar of a
+  character sheet opens a window listing every creature that character can summon; the same paintbrush on a spell,
+  feature or item (or its right-click menu) shows just that one. Paste a link to a picture (The Forge, Imgur, any site
+  that allows it), and it's used every time, for the token, the portrait and the preview while placing. Each picture has
+  a size slider. Works for every dnd5e Summon activity, not only ours.
+  - With **several pictures saved**, casting asks "Which look?" (or Random, which is picked per creature). With one or
+    none, nothing is asked.
+  - **Familiars** share one list across Find Familiar, Wild Companion, Pact of the Chain and Investment of the Chain
+    Master: a picture for any form, and optionally for single forms.
+  - **Links are tested when pasted**, the way Foundry loads them, and a problem is explained (blocked by the site, album
+    page, Google Drive, expiring Discord link, deleted, over 10 MB). If a saved link is dead when the creature is
+    summoned, the default picture is used.
+  - A picture saved while the creature is out changes its token. Art is kept on the character, so Mass Apply doesn't touch
+    it, and the player's user keeps a backup that is put back when a re-import wipes it.
+  - DMs can open any character's window and remove pictures. The new world setting **Summon Art** turns it all off.
+- **Default pictures for 45 summons** that had none (Spiritual Weapon, Arcane Hand, steeds, Conjure spells, Mage Hand,
+  Animate Objects and more were the gray mystery figure). Used when the creature is summoned, also for copies already in
+  a world. A creature with a working picture keeps it.
+- **Wrong picture names** fixed on 23 items and 7 summoned creatures, among them Battle Familiar, two Dinosaur Spirits and
+  the Fungus Plant Spirit.
+- **Manual of Golems** 1.0.1: its four golems pointed at creatures dnd5e doesn't have, so none could be created.
+- New scripts `scripts/summon-art.js` and `scripts/summon-defaults.js`.
+
 ## 0.48.2
 
 - **Limited-use spells stay limited after Mass Apply.** CAT keeps a spell's uses but replaces its activities, which hold

@@ -140,7 +140,7 @@ Hooks.on("midi-qol.preTargetDamageApplication", async (token, { ditem }) => {
     if (bps <= 0 || (ditem.hpDamage ?? 0) + (ditem.tempDamage ?? 0) <= 0 || actor.effects.some((e) => e.name === "Toughened Flesh")) return;
     if (!(await askOwner(actor, `Toughened Flesh: ${actor.name}`, `<p>${actor.name} takes Bludgeoning, Piercing or Slashing damage. Use your Reaction for Resistance to those types until the start of your next turn (once per Short Rest)?</p>`))) return;
     await spend(it, "sr"); await useReaction(actor);
-    await addEffect(actor, { name: "Toughened Flesh", img: "icons/magic/defensive/armor-skin-stone-brown.webp", transfer: false, origin: it.uuid, duration: { seconds: 6 },
+    await addEffect(actor, { name: "Toughened Flesh", img: "icons/magic/defensive/armor-stone-skin.webp", transfer: false, origin: it.uuid, duration: { seconds: 6 },
       system: { changes: ["bludgeoning", "piercing", "slashing"].map((t) => ({ key: "system.traits.dr.value", value: t, type: "add", priority: 20, phase: "initial" })) },
       flags: { dae: { stackable: "noneName", specialDuration: ["turnStart"] } } });
     say(actor, `<strong>Toughened Flesh:</strong> ${actor.name} has Resistance to Bludgeoning, Piercing and Slashing damage until the start of their next turn.`);

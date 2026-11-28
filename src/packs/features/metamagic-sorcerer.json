@@ -2,7 +2,7 @@
   "name": "Metamagic",
   "type": "feat",
   "_id": "cgascrMetamagic0",
-  "img": "icons/magic/unholy/orb-colllecting-energy-green.webp",
+  "img": "icons/magic/unholy/orb-collecting-energy-green.webp",
   "system": {
     "description": {
       "value": "<p>Because your magic flows from within, you can alter your spells to suit your needs; you gain two Metamagic options of your choice from \"Metamagic Options\". You use the chosen options to temporarily modify spells you cast. To use an option, you must spend the number of Sorcery Points that it costs.</p><p>You can use only one Metamagic option on a spell when you cast it unless otherwise noted in one of those options.</p><p>Whenever you gain a Sorcerer level, you can replace one of your Metamagic options with one you don't know. You gain two more options at Sorcerer level 10 and two more at Sorcerer level 17.</p>",
@@ -186,7 +186,7 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: the dnd5e 2024 compendium item (icon and rules data); nothing extra to automate.",
         "sourceType": "class:sorcerer"
       }

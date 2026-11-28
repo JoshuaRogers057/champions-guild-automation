@@ -625,7 +625,7 @@
     }
   },
   "_id": "cgaSumBatFamBrut",
-  "img": "icons/creatures/mammals/bear-standing-growl-brown.webp",
+  "img": "icons/creatures/abilities/bear-roar-bite-brown.webp",
   "prototypeToken": {
     "name": "Battle Familiar (Brute)",
     "displayName": 20,
@@ -635,7 +635,7 @@
     "width": 1,
     "height": 1,
     "texture": {
-      "src": "icons/creatures/mammals/bear-standing-growl-brown.webp",
+      "src": "icons/creatures/abilities/bear-roar-bite-brown.webp",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "fit": "contain",
@@ -1040,7 +1040,7 @@
       "_id": "cgaSumBFmBruTal0",
       "name": "Talented",
       "type": "feat",
-      "img": "icons/magic/perception/eye-ringed-glow-yellow.webp",
+      "img": "icons/magic/perception/eye-ringed-glow-angry-large-red.webp",
       "effects": [],
       "flags": {},
       "sort": 0,

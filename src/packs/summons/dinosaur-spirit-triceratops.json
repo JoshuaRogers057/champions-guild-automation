@@ -622,7 +622,7 @@
     }
   },
   "_id": "cgaSumDinoTricer",
-  "img": "icons/creatures/mammals/rhino-charging-gray.webp",
+  "img": "icons/creatures/mammals/beast-horned-scaled-glowing-orange.webp",
   "prototypeToken": {
     "name": "Dinosaur Spirit (Triceratops)",
     "displayName": 20,
@@ -632,7 +632,7 @@
     "width": 3,
     "height": 3,
     "texture": {
-      "src": "icons/creatures/mammals/rhino-charging-gray.webp",
+      "src": "icons/creatures/mammals/beast-horned-scaled-glowing-orange.webp",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "fit": "contain",
@@ -1006,7 +1006,7 @@
       },
       "_id": "cgaSumDinTriSlm0",
       "type": "feat",
-      "img": "icons/creatures/mammals/rhino-charging-gray.webp",
+      "img": "icons/creatures/mammals/beast-horned-scaled-glowing-orange.webp",
       "effects": [],
       "folder": null,
       "sort": 0,
@@ -1224,7 +1224,7 @@
       },
       "_id": "cgaSumDinTriGor0",
       "type": "feat",
-      "img": "icons/creatures/mammals/rhino-charging-gray.webp",
+      "img": "icons/creatures/mammals/beast-horned-scaled-glowing-orange.webp",
       "effects": [],
       "folder": null,
       "sort": 0,

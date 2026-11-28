@@ -244,12 +244,12 @@
   },
   "_id": "cgaSplAlustMoonc",
   "type": "spell",
-  "img": "icons/magic/light/orb-lightbulb-moon-blue.webp",
+  "img": "icons/environment/cosmos/planet-moon-blue.webp",
   "effects": [
     {
       "_id": "cgaMooncloakFx00",
       "name": "Alustriel’s Mooncloak",
-      "img": "icons/magic/light/orb-lightbulb-moon-blue.webp",
+      "img": "icons/environment/cosmos/planet-moon-blue.webp",
       "type": "base",
       "transfer": false,
       "disabled": false,
@@ -310,7 +310,7 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: 20-ft Emanation that follows you: you and allies inside have Half Cover and Cold/Lightning/Radiant Resistance. Respite activity (4d10 + mod healing) and Liberation (Reaction when you fail a save against Frightened/Grappled/Restrained: succeed instead, offered by the module) end the spell."
       }
     }

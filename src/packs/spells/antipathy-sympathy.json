@@ -195,7 +195,7 @@
           }
         },
         "name": "Antipathy Save",
-        "img": "icons/magic/control/modfiy-luck-fortune-red.webp",
+        "img": "icons/magic/control/modify-luck-fortune-red.webp",
         "appliedEffects": [
           "aNztI08V5rN4s5mF"
         ]
@@ -269,7 +269,7 @@
         },
         "name": "Sympathy Save",
         "_id": "J6kTEeQc2cCyfppj",
-        "img": "icons/magic/control/modfiy-luck-fortune-gray.webp",
+        "img": "icons/magic/control/modify-luck-fortune-gray.webp",
         "appliedEffects": [
           "pkTbvXvccMakDjyU"
         ]
@@ -280,7 +280,7 @@
   "effects": [
     {
       "name": "Sympathy",
-      "img": "icons/magic/control/modfiy-luck-fortune-gray.webp",
+      "img": "icons/magic/control/modify-luck-fortune-gray.webp",
       "origin": null,
       "transfer": false,
       "_id": "Cz9yMSQmtWRnz81Z",
@@ -336,7 +336,7 @@
     },
     {
       "name": "Antipathy",
-      "img": "icons/magic/control/modfiy-luck-fortune-red.webp",
+      "img": "icons/magic/control/modify-luck-fortune-red.webp",
       "origin": null,
       "transfer": false,
       "_id": "bW6xZzK4dmulRmUT",
@@ -400,7 +400,7 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: the dnd5e 2024 compendium item (icon and rules data); nothing extra to automate."
       }
     }

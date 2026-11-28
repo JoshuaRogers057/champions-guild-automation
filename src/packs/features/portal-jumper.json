@@ -2,7 +2,7 @@
   "_id": "cgaFtPortalJump0",
   "name": "Portal Jumper",
   "type": "feat",
-  "img": "icons/magic/movement/portal-vortex-purple.webp",
+  "img": "icons/magic/movement/portal-vortex-orange.webp",
   "system": {
     "description": {
       "value": "<p><em>Champions Guild Automation:</em> <strong>Otherworldly Resilience:</strong> Resistance to Necrotic, Psychic or Radiant damage (set it on the sheet). <strong>Portal Step:</strong> spend 15 ft of movement to teleport to an unoccupied space you can see within 15 ft (Proficiency Bonus times per Long Rest, once per turn). The activity makes your token's next move a teleport.</p>",
@@ -90,7 +90,7 @@
         "_id": "cgaPortalStepAct",
         "type": "utility",
         "name": "Portal Step",
-        "img": "icons/magic/movement/portal-vortex-purple.webp",
+        "img": "icons/magic/movement/portal-vortex-orange.webp",
         "activation": {
           "type": "special",
           "value": null,
@@ -121,7 +121,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: Portal Step activity (PB/LR); the module switches the token to teleport for its next move."
       }
     }

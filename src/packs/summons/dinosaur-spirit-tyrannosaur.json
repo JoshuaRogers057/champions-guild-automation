@@ -622,7 +622,7 @@
     }
   },
   "_id": "cgaSumDinoTyrann",
-  "img": "icons/creatures/reptiles/dinosaur-trex-roaring-green.webp",
+  "img": "icons/creatures/reptiles/lizard-mouth-glowing-red.webp",
   "prototypeToken": {
     "name": "Dinosaur Spirit (Tyrannosaur)",
     "displayName": 20,
@@ -632,7 +632,7 @@
     "width": 3,
     "height": 3,
     "texture": {
-      "src": "icons/creatures/reptiles/dinosaur-trex-roaring-green.webp",
+      "src": "icons/creatures/reptiles/lizard-mouth-glowing-red.webp",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "fit": "contain",
@@ -1006,7 +1006,7 @@
       },
       "_id": "cgaSumDinTyrSlm0",
       "type": "feat",
-      "img": "icons/creatures/reptiles/dinosaur-trex-roaring-green.webp",
+      "img": "icons/creatures/reptiles/lizard-mouth-glowing-red.webp",
       "effects": [],
       "folder": null,
       "sort": 0,
@@ -1228,7 +1228,7 @@
       },
       "_id": "cgaSumDinTyrBit0",
       "type": "feat",
-      "img": "icons/creatures/reptiles/dinosaur-trex-roaring-green.webp",
+      "img": "icons/creatures/reptiles/lizard-mouth-glowing-red.webp",
       "effects": [
         {
           "_id": "cgaSumDinTyrGrb0",

@@ -126,12 +126,12 @@
   },
   "_id": "cgaSplZoneAmicab",
   "type": "spell",
-  "img": "icons/magic/control/hypnosis-mesmerism-pendulum-pink.webp",
+  "img": "icons/magic/control/hypnosis-mesmerism-pendulum.webp",
   "effects": [
     {
       "_id": "cgaZoneAmicabFx0",
       "name": "Zone of Amicability",
-      "img": "icons/magic/control/hypnosis-mesmerism-pendulum-pink.webp",
+      "img": "icons/magic/control/hypnosis-mesmerism-pendulum.webp",
       "type": "base",
       "transfer": false,
       "disabled": false,
@@ -171,7 +171,7 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: self effect for 10 minutes; your Deception, Intimidation, Performance and Persuasion checks treat a d20 of 9 or lower as 10 (module rule)."
       }
     }

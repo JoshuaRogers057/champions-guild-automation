@@ -895,7 +895,7 @@
       "effects": [
         {
           "name": "Prone",
-          "img": "systems/dnd5e/icons/svg/statuses/prone.svg",
+          "img": "systems/dnd5e/icons/svg/falling.svg",
           "origin": "Compendium.dnd5e.actors24.Actor.mmMastiff0000000.Item.mmBite0000000000",
           "_id": "rJ4BcfuckZ3LNG4R",
           "type": "base",
@@ -951,7 +951,7 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: Figurine of Wondrous Power (Onyx Dog) creature."
       }
     }

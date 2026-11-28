@@ -15,6 +15,13 @@ Requires: Foundry v14 (verified 14.371), dnd5e 6.1+ (verified 6.1.2), CAT 0.1.9+
    you put it.
 4. On each player character, click the **CAT shield** in the sheet's title bar → **Mass Apply / Update**.
 
+## Summon Art
+
+Players can use their own pictures for their summons and familiars. On the character sheet, click the **paintbrush** in
+the title bar, paste a link straight to a picture (from The Forge or Imgur, for example) and click **Add**. From then on that creature
+uses it. Save more than one and you're asked which to use when you summon it. DMs can open the same window to remove a
+picture, or turn the feature off in the module settings.
+
 ## Reporting a bug
 
 Something on a character sheet not working right? Open it (a feature, spell, weapon, magic item, feat, anything) and

@@ -386,12 +386,12 @@
   },
   "_id": "cgaSplSpiritLntn",
   "type": "spell",
-  "img": "icons/sundries/lights/lantern-iron-lit-purple.webp",
+  "img": "icons/sundries/lights/lantern-iron-lit-yellow.webp",
   "effects": [
     {
       "_id": "cgaSpiritLantnFx",
       "name": "Spirit Lantern",
-      "img": "icons/sundries/lights/lantern-iron-lit-purple.webp",
+      "img": "icons/sundries/lights/lantern-iron-lit-yellow.webp",
       "type": "base",
       "transfer": false,
       "disabled": false,
@@ -475,7 +475,7 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: lantern for 10 minutes; each enemy that dies within 60 ft adds a soul fragment (the spell's uses, up to your spellcasting modifier; module rule); Drain Life (CON save 4d8 + mod Necrotic), Repair Undead (4d8 + mod healing) and Ward Ally (Disadvantage on attacks against it until your next turn) each spend one as a Bonus Action."
       }
     }

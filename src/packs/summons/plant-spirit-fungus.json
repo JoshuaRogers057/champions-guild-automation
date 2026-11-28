@@ -624,7 +624,7 @@
     }
   },
   "_id": "cgaSumPlantFungu",
-  "img": "icons/magic/nature/mushroom-glowing-purple.webp",
+  "img": "icons/consumables/mushrooms/mushroom-spotted-red.webp",
   "prototypeToken": {
     "name": "Plant Spirit (Fungus)",
     "displayName": 20,
@@ -634,7 +634,7 @@
     "width": 2,
     "height": 2,
     "texture": {
-      "src": "icons/magic/nature/mushroom-glowing-purple.webp",
+      "src": "icons/consumables/mushrooms/mushroom-spotted-red.webp",
       "anchorX": 0.5,
       "anchorY": 0.5,
       "fit": "contain",
@@ -1012,7 +1012,7 @@
       },
       "_id": "cgaSumPltFunSpr0",
       "type": "feat",
-      "img": "icons/magic/nature/mushroom-glowing-purple.webp",
+      "img": "icons/consumables/mushrooms/mushroom-spotted-red.webp",
       "effects": [
         {
           "_id": "cgaSumPltFunPsn0",

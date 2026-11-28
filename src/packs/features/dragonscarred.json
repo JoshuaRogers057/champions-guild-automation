@@ -2,7 +2,7 @@
   "_id": "cgaFtDragonscar0",
   "name": "Dragonscarred",
   "type": "feat",
-  "img": "icons/creatures/reptiles/dragon-head-red.webp",
+  "img": "icons/creatures/abilities/dragon-fire-breath-orange.webp",
   "system": {
     "description": {
       "value": "<p><em>Champions Guild Automation:</em> <strong>Damage Resistance:</strong> Acid, Cold, Fire, Lightning or Poison - the Fire effect is on; switch to the type you chose on the Effects tab. <strong>Fearsome Power:</strong> when you deal damage with the Attack or Magic action on your turn, the module offers Dragon's Terror (your Cult of the Dragon Initiate feat) as a Bonus Action that turn.</p>",
@@ -224,7 +224,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: Chosen Resistance as transfer effects; Fearsome Power offers the Cult of the Dragon Initiate's Dragon's Terror after damage on your turn."
       }
     }

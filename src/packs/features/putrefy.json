@@ -2,7 +2,7 @@
   "_id": "cgaFtPutrefy0000",
   "name": "Putrefy",
   "type": "feat",
-  "img": "icons/magic/unholy/orb-glowing-green.webp",
+  "img": "icons/magic/unholy/orb-smoking-green.webp",
   "system": {
     "description": {
       "value": "<p><em>Champions Guild Automation:</em> <strong>Necrosis:</strong> when you deal Necrotic damage, the module offers to give one creature that took it the Poisoned condition until the start of your next turn. Once per Short or Long Rest.</p>",
@@ -48,7 +48,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: Necrosis offered by the module after Necrotic damage (1/SR)."
       }
     }

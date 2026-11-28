@@ -2,7 +2,7 @@
   "_id": "cgaFtSharpEye000",
   "name": "Sharp Eye",
   "type": "feat",
-  "img": "icons/magic/perception/eye-ringed-glow-yellow.webp",
+  "img": "icons/magic/perception/eye-ringed-glow-angry-large-red.webp",
   "system": {
     "description": {
       "value": "<p><em>Champions Guild Automation:</em> When you take the Search or Study action, use the activity first: your next ability check has Advantage. Proficiency Bonus times per Long Rest; if that check fails, the use isn't spent - give it back on the sheet.</p>",
@@ -92,7 +92,7 @@
         "_id": "cgaSharpEyeAct00",
         "type": "utility",
         "name": "Sharp Eye (Search or Study)",
-        "img": "icons/magic/perception/eye-ringed-glow-yellow.webp",
+        "img": "icons/magic/perception/eye-ringed-glow-angry-large-red.webp",
         "activation": {
           "type": "special",
           "value": null,
@@ -121,7 +121,7 @@
     {
       "_id": "cgaSharpEyeAdvFx",
       "name": "Sharp Eye (Advantage on the next check)",
-      "img": "icons/magic/perception/eye-ringed-glow-yellow.webp",
+      "img": "icons/magic/perception/eye-ringed-glow-angry-large-red.webp",
       "type": "base",
       "transfer": false,
       "disabled": false,
@@ -170,7 +170,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.1",
+        "version": "1.0.2",
         "notes": "Champions Guild Automation: Activity: Advantage on the next ability check (PB/LR)."
       }
     }

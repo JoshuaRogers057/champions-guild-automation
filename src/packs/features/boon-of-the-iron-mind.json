@@ -2,7 +2,7 @@
   "_id": "cgaBnIronMind000",
   "name": "Boon of the Iron Mind",
   "type": "feat",
-  "img": "icons/magic/perception/eye-ringed-glow-yellow.webp",
+  "img": "icons/magic/perception/eye-ringed-glow-angry-large-red.webp",
   "system": {
     "description": {
       "value": "<p><em>Champions Guild Automation:</em> <strong>Unshakable Focus:</strong> damage never breaks your Concentration - the module makes those Constitution saves succeed. It still ends if you start another Concentration effect, are Petrified or Unconscious, or die.</p>",
@@ -43,7 +43,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: Concentration saves always succeed (module)."
       }
     }

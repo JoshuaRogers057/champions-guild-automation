@@ -323,7 +323,7 @@
     {
       "_id": "cgaDirgeProneFx0",
       "name": "Prone",
-      "img": "systems/dnd5e/icons/svg/statuses/prone.svg",
+      "img": "systems/dnd5e/icons/svg/falling.svg",
       "type": "base",
       "transfer": false,
       "disabled": false,
@@ -401,7 +401,7 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: 60-ft Emanation that follows you; enemies in it can't regain HP, and entering or ending a turn there means a CON save (once per turn): 3d10 Necrotic + Prone, half on a success (the half-Speed on a success and the Circle casting are by hand)."
       }
     }

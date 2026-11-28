@@ -126,12 +126,12 @@
   },
   "_id": "cgaSplSimbulSyno",
   "type": "spell",
-  "img": "icons/magic/life/heart-cross-strong-flame-purple.webp",
+  "img": "icons/magic/life/heart-cross-strong-flame-purple-orange.webp",
   "effects": [
     {
       "_id": "cgaSimbulSynoFx0",
       "name": "Simbul’s Synostodweomer",
-      "img": "icons/magic/life/heart-cross-strong-flame-purple.webp",
+      "img": "icons/magic/life/heart-cross-strong-flame-purple-orange.webp",
       "type": "base",
       "transfer": false,
       "disabled": false,
@@ -171,7 +171,7 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: touch, 1 hour: whenever the target casts a spell with a slot, it's offered to roll Hit Point Dice up to the slot's level and heal the total + your spellcasting modifier (module rule)."
       }
     }

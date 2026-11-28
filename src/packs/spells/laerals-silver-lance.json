@@ -150,7 +150,7 @@
     {
       "_id": "cgaLaeralProne00",
       "name": "Prone",
-      "img": "systems/dnd5e/icons/svg/statuses/prone.svg",
+      "img": "systems/dnd5e/icons/svg/falling.svg",
       "type": "base",
       "transfer": false,
       "disabled": false,
@@ -192,7 +192,7 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: 120-ft Line, STR save, 3d10 Force (+1d10 per slot level above 3) and Prone on a failure, half damage only on a success. Untarget allies before the save (creatures of your choice)."
       }
     }

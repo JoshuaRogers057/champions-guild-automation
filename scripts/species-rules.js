@@ -105,7 +105,7 @@ Hooks.on("midi-qol.RollComplete", async (workflow) => {
     if (hill && t && usesLeft(hill) > 0 && SIZES.indexOf(t.actor.system.traits?.size ?? "med") <= SIZES.indexOf("lg") && !t.actor.statuses.has("prone")
       && await askOwner(actor, `Hill's Tumble: ${actor.name}`, `<p>Hit! Spend a use of Hill's Tumble to knock ${t.name} Prone?</p>`)) {
       await spendUse(hill);
-      await addEffect(t.actor, { name: "Prone (Hill's Tumble)", img: "systems/dnd5e/icons/svg/statuses/prone.svg", statuses: ["prone"], transfer: false });
+      await addEffect(t.actor, { name: "Prone (Hill's Tumble)", img: "systems/dnd5e/icons/svg/falling.svg", statuses: ["prone"], transfer: false });
     }
   } catch (err) { console.warn(`${MODULE_ID} | Goliath hit boons failed`, err); }
 });
@@ -429,7 +429,7 @@ Hooks.on("midi-qol.RollComplete", async (workflow) => {
     const res = await t.actor.rollSavingThrow({ ability, target: dc }, { configure: false }, { data: { flavor: `Shove (Feral Pounce, DC ${dc})` } }).catch(() => null);
     const r = Array.isArray(res) ? res[0] : res;
     if (!r || r.total >= dc) { say(actor, `<strong>Feral Pounce:</strong> ${t.name} resists the Shove.`); return; }
-    if (pick === "prone") await addEffect(t.actor, { name: "Prone (Feral Pounce)", img: "systems/dnd5e/icons/svg/statuses/prone.svg", statuses: ["prone"], transfer: false });
+    if (pick === "prone") await addEffect(t.actor, { name: "Prone (Feral Pounce)", img: "systems/dnd5e/icons/svg/falling.svg", statuses: ["prone"], transfer: false });
     say(actor, `<strong>Feral Pounce:</strong> ${t.name} ${pick === "prone" ? "is knocked Prone" : "is pushed 5 ft away (move its token)"}.`);
   } catch (err) { console.warn(`${MODULE_ID} | Feral Pounce shove failed`, err); }
 });

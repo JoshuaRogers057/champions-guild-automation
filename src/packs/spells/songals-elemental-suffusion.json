@@ -314,7 +314,7 @@
     {
       "_id": "cgaSongalProneFx",
       "name": "Prone",
-      "img": "systems/dnd5e/icons/svg/statuses/prone.svg",
+      "img": "systems/dnd5e/icons/svg/falling.svg",
       "type": "base",
       "transfer": false,
       "disabled": false,
@@ -400,7 +400,7 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: cast: pick an element for your Resistance (asked) and gain Fly 30 ft (hover); the 15-ft pulse (DEX save 2d6 of an element you choose + Prone, half only on a success) happens on the cast and with the Elemental Pulse activity at the start of your later turns. Untarget creatures you don't want hit."
       }
     }

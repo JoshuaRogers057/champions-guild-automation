@@ -2,7 +2,7 @@
   "_id": "cgaBnFluidForms0",
   "name": "Boon of Fluid Forms",
   "type": "feat",
-  "img": "icons/creatures/mammals/wolf-howl-moon-white.webp",
+  "img": "icons/creatures/abilities/wolf-howl-moon-white.webp",
   "system": {
     "description": {
       "value": "<p><em>Champions Guild Automation:</em> <strong>Shapechanger:</strong> Magic action, shape-shift into a Beast, Humanoid or Monstrosity of CR 10 or lower for 1 hour - choose it in the dialog. You keep your mental scores, Hit Points, type, class features and spellcasting, and gain Temporary Hit Points equal to the form's Hit Points + 20 (Hardy Transformation). Once per Long Rest. It ends early when the Temporary Hit Points are gone or you revert (by hand).</p>",
@@ -89,7 +89,7 @@
         "_id": "cgaFluidFormsTrf",
         "type": "transform",
         "name": "Shapechanger",
-        "img": "icons/creatures/mammals/wolf-howl-moon-white.webp",
+        "img": "icons/creatures/abilities/wolf-howl-moon-white.webp",
         "activation": {
           "type": "action",
           "value": 1,
@@ -172,7 +172,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: Transform activity (CR 10 Beast/Humanoid/Monstrosity, temp HP = form HP + 20, 1/LR)."
       }
     }
