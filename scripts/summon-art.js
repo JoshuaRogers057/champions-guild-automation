@@ -1,4 +1,4 @@
-// Champions Guild Automation - Summon Art: players' own pictures for their summons.
+// Champions Guild Automation - Summon Art: players' own pictures for their summons and the forms they turn into.
 //
 // The paintbrush on a character sheet (or on any item that summons something) opens a window listing every creature
 // that character can summon. A picture link saved there is used whenever the creature is summoned. With several
@@ -9,10 +9,13 @@
 // It is one array so that a change replaces it whole. Item key: the item's identifier, with every way to get a
 // familiar sharing "familiar". Creature key: the last part of the creature's compendium uuid.
 // The player's own user keeps a backup, put back when an import wipes the character's flags.
+//
+// Wild Shape and other transformations share one list (item key "~forms") kept on the character's true self. A form's
+// picture is used however the character becomes that creature; "Any form" only when they transform themself.
 import { MODULE_ID } from "./main.js";
 import { DEFAULT_ART } from "./summon-defaults.js";
 
-const FLAG = "summonArt", BACKUP = "summonArtBackup", ANY = "*";
+const FLAG = "summonArt", BACKUP = "summonArtBackup", ANY = "*", FORMS = "~forms", FORM_FLAG = "artForm";
 const MYSTERY = "icons/svg/mystery-man.svg";
 const MAX_LOOKS = 12, MAX_MB = 10;
 const FAMILIARS = new Set(["find-familiar", "wild-companion", "pact-of-the-chain", "investment-of-the-chain-master"]);
@@ -23,13 +26,17 @@ const enabled = () => game.settings.get(MODULE_ID, FLAG);
 Hooks.once("init", () => {
   game.settings.register(MODULE_ID, FLAG, {
     name: "Summon Art",
-    hint: "Players can give their summons and familiars their own pictures (the paintbrush on a character sheet). Turn off to use the default pictures only; what players saved is kept.",
+    hint: "Players can give their summons and familiars their own pictures (the paintbrush on a character sheet). Turn off to use the default pictures only; what players saved is kept. Covers Wild Shape forms too.",
     scope: "world", config: true, type: Boolean, default: true
   });
 });
 
 // ------------------------------------------------------------------ what is saved
+// A transformed character is a temporary actor; its art belongs to the actor it turns back into.
+const home = (actor) => (actor?.getFlag?.("dnd5e", "isPolymorphed") ? game.actors.get(actor.getFlag("dnd5e", "originalActor")) ?? actor : actor);
+const transformsOf = (item) => [...(item?.system?.activities ?? [])].filter((a) => a.type === "transform" && a.transform?.mode !== "form" && a.profiles?.length);
 const itemKey = (item) => {
+  if (transformsOf(item).length) return FORMS;
   const id = item?.system?.identifier || String(item?.name ?? "").slugify({ strict: true });
   return FAMILIARS.has(id) ? "familiar" : id;
 };
@@ -38,11 +45,18 @@ const byRating = (activity) => activity?.summon?.mode === "cr";
 const creatureKey = (activity, profile, actor) => (!byRating(activity) && profile?.uuid ? lastPart(profile.uuid) : sourceKey(actor));
 
 export function getArt(actor) {
-  const art = actor?.getFlag?.(MODULE_ID, FLAG);
+  const art = home(actor)?.getFlag?.(MODULE_ID, FLAG);
   return Array.isArray(art) ? art.filter((e) => e?.k && e.c && Array.isArray(e.looks)) : [];
 }
 const looksFor = (actor, k, c) => getArt(actor).find((e) => e.k === k && e.c === c)?.looks ?? [];
-const looksToUse = (actor, k, c) => { const own = looksFor(actor, k, c); return own.length ? own : looksFor(actor, k, ANY); };
+const nameOf = (c) => game.packs.get("dnd5e.actors24")?.index.get(c)?.name ?? game.packs.get("dnd5e.monsters")?.index.get(c)?.name ?? game.actors.get(c)?.name ?? null;
+// The same creature from another compendium (Brown Bear from the older SRD) counts as the same one.
+function looksForCreature(actor, k, c, name) {
+  const own = looksFor(actor, k, c);
+  if (own.length || !name) return own;
+  return getArt(actor).find((e) => e.k === k && e.c !== ANY && e.looks.length && nameOf(e.c)?.toLowerCase() === name.toLowerCase())?.looks ?? [];
+}
+const looksToUse = (actor, k, c, name) => { const own = looksForCreature(actor, k, c, name); return own.length ? own : looksFor(actor, k, ANY); };
 
 // Website characters keep their backup under the site's character, so it also survives a re-import as a new actor.
 const backupKey = (actor) => {
@@ -51,6 +65,7 @@ const backupKey = (actor) => {
 };
 const backups = () => { const b = game.user.getFlag(MODULE_ID, BACKUP); return Array.isArray(b) ? b : []; };
 async function saveLooks(actor, k, c, looks) {
+  actor = home(actor);
   const art = foundry.utils.deepClone(getArt(actor)).filter((e) => !(e.k === k && e.c === c));
   if (looks.length) art.push({ k, c, looks });
   await actor.setFlag(MODULE_ID, FLAG, art);
@@ -59,7 +74,7 @@ async function saveLooks(actor, k, c, looks) {
   if (looks.length === 1) await updatePlaced(actor, k, c, looks[0]);
 }
 async function restoreBackup(actor) {
-  if (actor.getFlag(MODULE_ID, FLAG) !== undefined) return; // an emptied list is [], an imported character has none
+  if (home(actor) !== actor || actor.getFlag(MODULE_ID, FLAG) !== undefined) return; // an emptied list is [], an imported character has none
   const art = backups().find((b) => b.key === backupKey(actor))?.art;
   if (!art?.length) return;
   await actor.setFlag(MODULE_ID, FLAG, art);
@@ -125,6 +140,14 @@ function unusable(src) {
 }
 const defaultFor = (c) => DEFAULT_ART[c] ?? null;
 const defaultTexture = (src) => ({ texture: { src, scaleX: 1, scaleY: 1 }, randomImg: false });
+// Some SRD creatures (Wolf, Owl, Cat, Skeleton...) are still marked "random picture" for the paid Monster Manual's set.
+// Without it Foundry finds no pictures and shows the gray figure, though the creature has a picture of its own.
+function fixedSrc(creature) {
+  const { randomImg, texture } = creature.prototypeToken;
+  if (!randomImg) return null;
+  if (!unusable(texture.src)) return texture.src.includes("*") ? null : texture.src;
+  return unusable(creature.img) ? null : creature.img;
+}
 const textureOf = (look) => {
   const scale = Math.clamp(Number(look.scale) || 1, 0.3, 3);
   return { texture: { src: look.src, scaleX: scale, scaleY: scale, anchorX: 0.5, anchorY: 0.5, fit: "contain", rotation: 0, tint: "#ffffff" }, ring: { enabled: false }, randomImg: false };
@@ -136,16 +159,18 @@ async function pickLook(activity, profile, creature, options) {
   if (picks.has(options)) return picks.get(options);
   const pick = (async () => {
     if (!enabled() || !activity.actor) return null;
-    const looks = looksToUse(activity.actor, itemKey(activity.item), creatureKey(activity, profile, creature));
-    if (!looks.length) return null;
-    const chosen = looks.length > 1 ? await askLook(creature, looks) : [looks[0]];
-    // A dead link would leave an empty token, so check before using it.
-    const good = (await Promise.all(chosen.map(async (l) => ((await testLink(l.src, { ms: 6000 })).ok ? l : null)))).filter(Boolean);
-    if (!good.length) ui.notifications.warn(`Summon Art: the picture saved for ${creature.name} couldn't be loaded, so the default is used.`);
-    return good.length ? good : null;
+    return choose(creature, looksToUse(activity.actor, itemKey(activity.item), creatureKey(activity, profile, creature), creature.name));
   })().catch((err) => { console.warn(`${MODULE_ID} | Summon Art pick failed`, err); return null; });
   picks.set(options, pick);
   return pick;
+}
+async function choose(creature, looks) {
+  if (!looks.length) return null;
+  const chosen = looks.length > 1 ? await askLook(creature, looks) : [looks[0]];
+  // A dead link would leave an empty token, so check before using it.
+  const good = (await Promise.all(chosen.map(async (l) => ((await testLink(l.src, { ms: 6000 })).ok ? l : null)))).filter(Boolean);
+  if (!good.length) ui.notifications.warn(`Summon Art: the picture saved for ${creature.name} couldn't be loaded, so the default is used.`);
+  return good.length ? good : null;
 }
 async function askLook(creature, looks) {
   const cards = looks.map((l, i) => `<button type="button" class="cga-sa-pick" data-look="${i}" aria-label="${esc(l.name)}">${thumb(l.src)}<span>${esc(l.name)}</span></button>`).join("");
@@ -173,6 +198,7 @@ Hooks.once("ready", () => {
         const src = originalOf(creature)?.src ?? token.texture.src;
         if (unusable(src) && defaultFor(c)) token = token.clone(defaultTexture(defaultFor(c)));
         else if (src !== token.texture.src) token = token.clone({ texture: { src } });
+        else if (fixedSrc(creature)) token = token.clone({ texture: { src: fixedSrc(creature) }, randomImg: false });
       }
     } catch (err) { console.warn(`${MODULE_ID} | Summon Art preview failed`, err); }
     return wrapped(token, profile, options);
@@ -200,16 +226,87 @@ function dress({ actorUpdates, tokenUpdates }, creature, c, looks) {
   const fallback = defaultFor(c), src = original?.src ?? protoSrc, img = original?.img ?? creature.img;
   const useSrc = unusable(src) && fallback ? fallback : src, useImg = unusable(img) && fallback ? fallback : img;
   if (useSrc !== protoSrc) foundry.utils.mergeObject(tokenUpdates, useSrc === fallback ? defaultTexture(useSrc) : { texture: { src: useSrc } });
+  else if (fixedSrc(creature)) foundry.utils.mergeObject(tokenUpdates, { texture: { src: fixedSrc(creature) }, randomImg: false });
   if (useImg !== creature.img) actorUpdates.img = useImg;
   if (original) Object.assign(actorUpdates, { "prototypeToken.texture.src": useSrc, [`flags.${MODULE_ID}.summonArtOriginal`]: null });
 }
+
+// ------------------------------------------------------------------ transformations (Wild Shape, Circle Forms, Polymorph...)
+// dnd5e builds the transformed actor in one go, so the picture is picked before it starts and put on in its hook.
+const formPicks = new WeakMap(); // the transformInto options -> { look, c }
+let transforming = null; // the Transform activity being used
+Hooks.once("ready", () => {
+  if (!globalThis.libWrapper) return;
+  const activityClass = CONFIG.DND5E.activityTypes.transform?.documentClass;
+  if (activityClass?.prototype.transformActor) libWrapper.register(MODULE_ID, "CONFIG.DND5E.activityTypes.transform.documentClass.prototype.transformActor", async function (wrapped, ...args) {
+    const before = transforming;
+    transforming = this;
+    try { return await wrapped(...args); } finally { transforming = before; }
+  }, "WRAPPER");
+  libWrapper.register(MODULE_ID, "CONFIG.Actor.documentClass.prototype.transformInto", async function (wrapped, source, settings, options = {}, ...rest) {
+    // An actor that can't be transformed anyway is left to dnd5e to refuse, without asking anything first.
+    if (!source || (!game.user.isGM && !game.settings.get("dnd5e", "allowPolymorphing"))) return wrapped(source, settings, options, ...rest);
+    const pick = { c: sourceKey(source), look: null };
+    try { pick.look = await pickForm(this, source, settings, transforming?.actor ?? null); } catch (err) { console.warn(`${MODULE_ID} | Form Art pick failed`, err); }
+    formPicks.set(options, pick);
+    const result = await wrapped(source, settings, options, ...rest);
+    // dnd5e has no hook for an unlinked token (an NPC), so dress it afterwards. Going back restores what it looked like.
+    try { if (this.isToken && result) await dressToken(result instanceof TokenDocument ? result : this.token, pick, source); } catch (err) { console.warn(`${MODULE_ID} | Form Art failed`, err); }
+    return result;
+  }, "WRAPPER");
+});
+async function pickForm(actor, source, settings, caster) {
+  if (!enabled()) return null;
+  const c = sourceKey(source), self = caster ? home(caster) === home(actor) : settings?.preset === "wildshape";
+  let looks = self ? looksToUse(actor, FORMS, c, source.name) : looksForCreature(actor, FORMS, c, source.name);
+  if (!looks.length && caster && !self) looks = looksForCreature(caster, FORMS, c, source.name); // Animal Shapes on the party
+  const chosen = await choose(source, looks);
+  return chosen ? chosen[Math.floor(Math.random() * chosen.length)] : null;
+}
+// Only what dnd5e itself remembers and puts back when the creature changes back.
+const formTexture = (look) => { const scale = Math.clamp(Number(look.scale) || 1, 0.3, 3); return { src: look.src, scaleX: scale, scaleY: scale, offsetX: 0, offsetY: 0, tint: "#ffffff" }; };
+const formLook = (pick, src) => pick.look ?? (unusable(src) && defaultFor(pick.c) ? { src: defaultFor(pick.c), scale: 1 } : null);
+Hooks.on("dnd5e.transformActor", (actor, source, data, settings, options) => {
+  const pick = formPicks.get(options);
+  if (!pick) return;
+  try {
+    foundry.utils.setProperty(data, `flags.${MODULE_ID}.${FORM_FLAG}`, pick.c);
+    if (!pick.look && fixedSrc(source)) data.prototypeToken.texture.src = fixedSrc(source);
+    const look = formLook(pick, data.prototypeToken?.texture?.src);
+    if (look) foundry.utils.mergeObject(data.prototypeToken, { texture: formTexture(look), ring: { enabled: false } });
+    const portrait = pick.look ?? formLook(pick, data.img);
+    if (portrait && !isVideo(portrait.src)) data.img = portrait.src;
+  } catch (err) { console.warn(`${MODULE_ID} | Form Art failed`, err); }
+});
+async function dressToken(token, pick, source) {
+  const fixed = pick.look ? null : fixedSrc(source);
+  if (fixed && fixed !== token._source.texture.src) await token.update({ "texture.src": fixed });
+  const look = formLook(pick, token._source.texture.src);
+  if (look) await token.update({ texture: formTexture(look), ring: { enabled: false } });
+  const portrait = pick.look ?? formLook(pick, token.actor?.img);
+  if (portrait && !isVideo(portrait.src)) await token.actor?.update({ img: portrait.src });
+}
+// A picture saved while transformed changes the current form.
+async function updateForm(actor, c, look) {
+  for (const a of game.actors) {
+    const form = a.getFlag(MODULE_ID, FORM_FLAG);
+    if (!a.isOwner || !form || !a.getFlag("dnd5e", "isPolymorphed") || home(a) !== actor) continue;
+    const name = nameOf(form);
+    if (!(form === c || (c === ANY ? !looksForCreature(actor, FORMS, form, name).length : name && nameOf(c)?.toLowerCase() === name.toLowerCase()))) continue;
+    await a.update({ ...(isVideo(look.src) ? {} : { img: look.src }), prototypeToken: { texture: formTexture(look), ring: { enabled: false } } });
+    const updates = a.getActiveTokens(true, true).map((t) => ({ _id: t.id, texture: formTexture(look), ring: { enabled: false } }));
+    if (updates.length) await canvas.scene.updateEmbeddedDocuments("Token", updates);
+  }
+}
+
 // A picture saved while the creature is already out changes the token too.
 async function updatePlaced(actor, k, c, look) {
+  if (k === FORMS) return updateForm(actor, c, look).catch((err) => console.warn(`${MODULE_ID} | updating the current form failed`, err));
   const updates = [];
   for (const t of canvas.scene?.tokens ?? []) {
     const s = t.actor?.flags?.dnd5e?.summon;
     const item = s?.origin && t.isOwner ? fromUuidSync(s.origin, { strict: false }) : null;
-    if (!item || item.actor !== actor || itemKey(item) !== k) continue;
+    if (!item || home(item.actor) !== actor || itemKey(item) !== k) continue;
     const activity = item.system.activities?.get(s.activity), base = game.actors.get(t.actorId);
     const tc = creatureKey(activity, activity?.profiles?.find((p) => p._id === s.profile), base);
     if (tc === c || (c === ANY && !looksFor(actor, k, tc).length)) updates.push({ _id: t.id, ...textureOf(look) });
@@ -221,16 +318,26 @@ async function updatePlaced(actor, k, c, look) {
 // ------------------------------------------------------------------ what a character can summon
 const summonsOf = (item) => [...(item.system?.activities ?? [])].filter((a) => a.type === "summon");
 const canSummon = (item) => summonsOf(item).some((a) => a.profiles?.length);
+const hasArt = (item) => canSummon(item) || transformsOf(item).length > 0;
 // [{ k, name, img, rows: [{ c, name, img }], forms: [{ c, name, img }] }]
 export async function listSummons(actor, only = null) {
   const groups = new Map();
+  actor = home(actor);
   for (const item of actor.items) {
-    if (!canSummon(item)) continue;
+    if (!hasArt(item)) continue;
     const k = itemKey(item);
     if (only && k !== only) continue;
-    const g = groups.get(k) ?? { k, name: k === "familiar" ? "Familiar" : item.name, img: item.img, rows: new Map(), forms: new Map() };
+    const g = groups.get(k) ?? { k, name: k === "familiar" ? "Familiar" : k === FORMS ? "Wild Shape and other forms" : item.name, img: item.img, rows: new Map(), forms: new Map() };
     groups.set(k, g);
-    for (const a of summonsOf(item)) for (const p of a.profiles ?? []) {
+    for (const a of transformsOf(item)) {
+      if (!g.rows.has(ANY)) g.rows.set(ANY, { c: ANY, name: "Any form I take", img: item.img });
+      for (const p of a.availableProfiles ?? a.profiles) {
+        const doc = p.uuid && !a.transform.mode ? fromUuidSync(p.uuid, { strict: false }) : null;
+        if (doc) g.rows.set(lastPart(p.uuid), { c: lastPart(p.uuid), name: p.name || doc.name, img: picture(lastPart(p.uuid), doc.img) });
+        else for (const f of await formsFor(a, p)) g.forms.set(f.c, f);
+      }
+    }
+    if (k !== FORMS) for (const a of summonsOf(item)) for (const p of a.profiles ?? []) {
       if (byRating(a)) {
         if (!g.rows.has(ANY)) g.rows.set(ANY, { c: ANY, name: "Any form", img: item.img });
         for (const f of await formsFor(a, p)) g.forms.set(f.c, f);
@@ -239,10 +346,14 @@ export async function listSummons(actor, only = null) {
         if (!g.rows.has(c)) g.rows.set(c, { c, name: p.name || doc?.name || item.name, img: picture(c, doc?.img) });
       }
     }
-    for (const e of getArt(actor)) if (e.k === k && e.c !== ANY && !g.rows.has(e.c) && g.forms.has(e.c)) g.rows.set(e.c, g.forms.get(e.c));
+    for (const e of getArt(actor)) {
+      if (e.k !== k || e.c === ANY || !e.looks.length || g.rows.has(e.c)) continue;
+      const form = g.forms.get(e.c) ?? (g.rows.has(ANY) && nameOf(e.c) ? { c: e.c, name: nameOf(e.c), img: picture(e.c, e.looks[0].src) } : null);
+      if (form) g.rows.set(e.c, form);
+    }
   }
   return [...groups.values()].filter((g) => g.rows.size).map((g) => ({ ...g, rows: [...g.rows.values()], forms: [...g.forms.values()].filter((f) => !g.rows.has(f.c)).sort((x, y) => x.name.localeCompare(y.name)) }))
-    .sort((x, y) => (y.k === "familiar") - (x.k === "familiar") || x.name.localeCompare(y.name));
+    .sort((x, y) => (y.k === FORMS) - (x.k === FORMS) || (y.k === "familiar") - (x.k === "familiar") || x.name.localeCompare(y.name));
 }
 const picture = (c, img) => (unusable(img) ? defaultFor(c) ?? MYSTERY : img);
 async function formsFor(activity, profile) {
@@ -250,9 +361,11 @@ async function formsFor(activity, profile) {
   if (!pack) return [];
   let cr = Number(profile.cr);
   if (!Number.isFinite(cr)) cr = dnd5e.utils.simplifyBonus(profile.cr, activity.getRollData({ deterministic: true }));
-  const types = new Set(profile.types ?? []);
-  const index = await pack.getIndex({ fields: ["system.details.cr", "system.details.type.value"] });
-  return index.filter((e) => e.type === "npc" && Number(e.system?.details?.cr ?? 99) <= cr && (!types.size || types.has(e.system?.details?.type?.value)))
+  const types = new Set(profile.types ?? []), sizes = new Set(profile.sizes ?? []), without = [...(profile.movement ?? [])]; // movement: speeds the form may not have
+  const index = await pack.getIndex({ fields: ["system.details.cr", "system.details.type.value", "system.traits.size", "system.attributes.movement"] });
+  const speed = (e, m) => { const v = e.system?.attributes?.movement ?? {}; return Number(v.types?.[m] ?? v[m] ?? 0) > 0; };
+  return index.filter((e) => e.type === "npc" && e.system?.details?.cr !== null && Number(e.system?.details?.cr ?? 99) <= cr && (!types.size || types.has(e.system?.details?.type?.value))
+    && (!sizes.size || sizes.has(e.system?.traits?.size)) && !without.some((m) => speed(e, m)))
     .map((e) => ({ c: e._id, name: e.name, img: picture(e._id, e.img) }));
 }
 
@@ -290,16 +403,16 @@ Hooks.once("init", () => {
   SummonArtApp = class extends foundry.applications.api.ApplicationV2 {
     static DEFAULT_OPTIONS = { classes: ["cga-summon-art"], window: { icon: "fa-solid fa-paintbrush", resizable: true }, position: { width: 600, height: 620 } };
     constructor(actor, only, options = {}) {
-      super({ ...options, ...(only && only !== "familiar" ? { position: { width: 600, height: "auto" } } : {}), id: `cga-summon-art-${actor.uuid.replaceAll(".", "-")}${only ? `-${only}` : ""}` });
+      super({ ...options, ...(only && only !== "familiar" ? { position: { width: 600, height: "auto" } } : {}), id: `cga-summon-art-${actor.uuid.replaceAll(".", "-")}${only ? `-${only.replace("~", "")}` : ""}` });
       this.actor = actor; this.only = only; this.extra = new Set(); this.messages = new Map(); this.drafts = new Map();
     }
-    get title() { return `Summon Art: ${this.actor.name}`; }
+    get title() { return `${this.only === FORMS ? "Form Art" : "Summon Art"}: ${this.actor.name}`; }
     async _prepareContext() { return { groups: await listSummons(this.actor, this.only) }; }
     async _renderHTML({ groups }) {
       const canBrowse = game.user.can("FILES_BROWSE");
-      if (!groups.length) return `<p>${esc(this.actor.name)} has nothing that summons a creature.</p>`;
+      if (!groups.length) return `<p>${esc(this.actor.name)} has nothing that summons or turns into a creature.</p>`;
       const off = enabled() ? "" : `<p class="cga-sa-msg bad">The DM has turned Summon Art off in this world, so the default pictures are used for now.</p>`;
-      return `${off}<p class="cga-sa-intro">Paste a link to a picture (The Forge, Imgur, your own site). It's used every time you summon that creature. Save more than one and you're asked which to use.</p>
+      return `${off}<p class="cga-sa-intro">Paste a link to a picture (The Forge, Imgur, your own site). It's used every time you summon that creature or turn into it. Save more than one and you're asked which to use.</p>
         ${groups.map((g) => {
           const rows = [...g.rows, ...g.forms.filter((f) => this.extra.has(`${g.k}|${f.c}`))], left = g.forms.filter((f) => !this.extra.has(`${g.k}|${f.c}`));
           return `<section class="cga-sa-group"><header><img src="${esc(g.img)}" alt=""><span>${esc(g.name)}</span></header>
@@ -371,7 +484,7 @@ Hooks.once("init", () => {
 });
 export function openSummonArt(actor, item = null) {
   if (!actor?.isOwner) return;
-  return new SummonArtApp(actor, item ? itemKey(item) : null).render({ force: true });
+  return new SummonArtApp(home(actor), item ? itemKey(item) : null).render({ force: true });
 }
 Hooks.on("updateActor", (actor, changes) => {
   if (foundry.utils.getProperty(changes, `flags.${MODULE_ID}.${FLAG}`) === undefined) return;
@@ -383,8 +496,8 @@ Hooks.on("updateActor", (actor, changes) => {
 function subject(app) {
   const doc = app.document;
   if (!enabled() && !game.user.isGM) return null;
-  if (doc instanceof Actor && doc.type === "character" && doc.isOwner && doc.items.some(canSummon)) return { actor: doc, item: null };
-  if (doc instanceof Item && doc.parent instanceof Actor && doc.isOwner && canSummon(doc)) return { actor: doc.parent, item: doc };
+  if (doc instanceof Actor && doc.type === "character" && doc.isOwner && home(doc).items.some(hasArt)) return { actor: doc, item: null, label: "Summon Art" };
+  if (doc instanceof Item && doc.parent instanceof Actor && doc.isOwner && hasArt(doc)) return { actor: doc.parent, item: doc, label: itemKey(doc) === FORMS ? "Form Art" : "Summon Art" };
   return null;
 }
 // The main sheet only, not the small settings dialogs that edit the same actor or item.
@@ -392,7 +505,7 @@ const isMainSheet = (app) => (app.document instanceof Actor || app.document inst
 Hooks.on("getHeaderControlsApplicationV2", (app, controls) => {
   const s = isMainSheet(app) ? subject(app) : null;
   if (!s || controls.some((c) => c.action === "cgaSummonArt")) return;
-  controls.push({ action: "cgaSummonArt", icon: "fa-solid fa-paintbrush", label: "Summon Art", onClick: () => openSummonArt(s.actor, s.item) });
+  controls.push({ action: "cgaSummonArt", icon: "fa-solid fa-paintbrush", label: s.label, onClick: () => openSummonArt(s.actor, s.item) });
 });
 Hooks.on("renderApplicationV2", (app, element) => {
   if (!isMainSheet(app)) return;
@@ -405,15 +518,16 @@ Hooks.on("renderApplicationV2", (app, element) => {
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "header-control icon fa-solid fa-paintbrush cga-summon-art-button";
-  btn.dataset.tooltip = "Summon Art";
-  btn.setAttribute("aria-label", "Summon Art");
+  btn.dataset.tooltip = s.label;
+  btn.setAttribute("aria-label", s.label);
   btn.addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); const now = subject(app); if (now) openSummonArt(now.actor, now.item); });
   const before = header.querySelector('[data-action="toggleControls"]') ?? header.querySelector('[data-action="close"]');
   if (before) header.insertBefore(btn, before); else header.append(btn);
 });
 Hooks.on("dnd5e.getItemContextOptions", (item, options) => {
-  if (!(item.parent instanceof Actor) || !item.isOwner || !canSummon(item) || (!enabled() && !game.user.isGM)) return;
-  options.push({ name: "Summon Art", label: "Summon Art", icon: '<i class="fa-solid fa-paintbrush"></i>', group: "action", callback: () => openSummonArt(item.parent, item) });
+  if (!(item.parent instanceof Actor) || !item.isOwner || !hasArt(item) || (!enabled() && !game.user.isGM)) return;
+  const label = itemKey(item) === FORMS ? "Form Art" : "Summon Art";
+  options.push({ name: label, label, icon: '<i class="fa-solid fa-paintbrush"></i>', group: "action", callback: () => openSummonArt(item.parent, item) });
 });
 
 Hooks.once("ready", () => {

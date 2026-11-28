@@ -1,4 +1,4 @@
-// Pictures for summoned creatures whose compendium copy has none (dnd5e's spell summons are the gray mystery figure, or
+// Pictures for summoned creatures and forms whose compendium copy has none (dnd5e's spell summons are the gray mystery figure, or
 // an "empty" token from a paid module). Keyed by the last part of the creature's compendium uuid; see summon-art.js.
 // A creature that already has a working picture keeps it.
 const I = "icons/";
@@ -46,6 +46,21 @@ export const DEFAULT_ART = {
   phbmobDraconicSp: I + "creatures/reptiles/dragon-winged-blue.webp",
   phbsplFloatingDi: I + "magic/defensive/shield-barrier-blue.webp",
   phbsplUnseenServ: I + "creatures/magical/humanoid-silhouette-dashing-blue.webp",
+  // Forms (Wild Shape, Polymorph, Boon of Fluid Forms) whose compendium copy has no picture
+  dmgGoatofTraveli: I + "creatures/mammals/goat-horned-blue.webp",
+  mmAllosaurus0000: I + "creatures/reptiles/lizard-mouth-glowing-red.webp",
+  mmAnkylosaurus00: I + "creatures/reptiles/turtle-shell-glowing-green.webp",
+  mmArchelon000000: I + "creatures/reptiles/turtle-shell-glowing-green.webp",
+  mmHippopotamus00: I + "creatures/mammals/ox-buffalo-horned-green.webp",
+  mmPteranodon0000: I + "creatures/birds/raptor-hawk-flying.webp",
+  mmCarrionCrawler: I + "environment/creatures/bug-worm-toothed-green.webp",
+  mmKraken00000000: I + "environment/creatures/cephalopod-octopus-red.webp",
+  mmPurpleWorm0000: I + "environment/creatures/bug-worm-purple-blue.webp",
+  mmGuardCaptain00: I + "equipment/shield/heater-steel-sword-yellow-black.webp",
+  mmPirate00000000: I + "sundries/flags/banner-flag-pirate-swords.webp",
+  mmPirateCaptain0: I + "sundries/flags/banner-flag-pirate.webp",
+  mmToughBoss00000: I + "skills/melee/unarmed-punch-fist.webp",
+  mmVampireFamilia: I + "creatures/mammals/bats-movement-flying-purple.webp",
   // CGA creatures whose file name was wrong before v0.49 (copies already in a world keep the bad path)
   cgaSumBatFamBrut: I + "creatures/abilities/bear-roar-bite-brown.webp",
   cgaSumDinoTricer: I + "creatures/mammals/beast-horned-scaled-glowing-orange.webp",

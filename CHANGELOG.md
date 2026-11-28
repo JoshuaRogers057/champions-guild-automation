@@ -3,6 +3,22 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.50.0
+
+- **Summon Art covers Wild Shape and other transformations.** Wild Shape, Circle Forms, Boon of Fluid Forms and Animal
+  Shapes have the paintbrush too (**Form Art**), and the character's Summon Art window has a "Wild Shape and other forms"
+  group: a picture for any form, or for single forms the character can take at its level. It's used for the token and the
+  portrait, and changing back restores the character's own look. Several pictures ask "Which look?", as for summons.
+  - A single form's picture is used however the character becomes that creature, also when the DM applies Polymorph by
+    hand. "Any form I take" is used only when the character transforms themself.
+  - Animal Shapes uses the target's own picture for that form, or else the caster's.
+  - Art is kept on the character's true self, so pictures saved while shaped aren't lost when changing back. Saving one
+    while shaped changes the current form.
+- **Gray figures for common creatures**: 32 creatures in dnd5e's 2024 pack (Wolf, Owl, Cat, Tiger, Giant Spider, Skeleton,
+  Zombie and others) are marked "random picture" for the paid Monster Manual's set. Without it they were the gray mystery
+  figure when summoned by a GM or used as a form. They now use their own picture.
+- Default pictures for 14 forms that had none, such as Allosaurus, Pteranodon and Hippopotamus.
+
 ## 0.49.0
 
 - **Summon Art**: players can give their summons and familiars their own pictures. A **paintbrush** in the title bar of a
