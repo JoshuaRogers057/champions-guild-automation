@@ -241,7 +241,7 @@ Hooks.on("updateToken", (doc, changes, options, userId) => {
 // ------------------------------------------------------------------ After a workflow: Mist Walk, Inspiring Strike, Reassert Honor, Portal Step, Death Touch cleanup
 const strikeUsed = new Map();
 const damagedBy = (workflow) => (workflow.damageList ?? []).filter((d) => Number(d.hpDamage ?? 0) + Number(d.tempDamage ?? 0) > 0 || Number(d.totalDamage ?? 0) > 0)
-  .map((d) => fromUuidSync(d.targetUuid ?? d.tokenUuid ?? "")).map((x) => (x instanceof Actor ? x.getActiveTokens?.(false, true)?.[0]?.document : tokenOf(x))).filter((t) => t?.actor);
+  .map((d) => fromUuidSync(d.targetUuid ?? d.tokenUuid ?? "")).map((x) => (x instanceof Actor ? x.getActiveTokens?.(false, true)?.[0] : tokenOf(x))).filter((t) => t?.actor);
 Hooks.on("midi-qol.RollComplete", async (workflow) => {
   try {
     const actor = workflow?.actor;
