@@ -291,8 +291,11 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: DEX save (if unwilling) or enclosed: immune to damage from outside (it can't hurt anything outside either; the DM enforces that)."
+        "version": "1.0.1",
+        "notes": "Champions Guild Automation: DEX save (if unwilling) or enclosed: immune to damage from outside (it can't hurt anything outside either; the DM enforces that).",
+        "aliases": [
+          "otilukes-resilient-sphere"
+        ]
       }
     }
   }

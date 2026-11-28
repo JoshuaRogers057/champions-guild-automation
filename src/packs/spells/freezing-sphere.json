@@ -414,8 +414,11 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: 60-ft sphere, CON save 10d6 cold, half on a success (the compendium copy had no damage type)."
+        "version": "1.0.1",
+        "notes": "Champions Guild Automation: 60-ft sphere, CON save 10d6 cold, half on a success (the compendium copy had no damage type).",
+        "aliases": [
+          "otilukes-freezing-sphere"
+        ]
       }
     }
   }

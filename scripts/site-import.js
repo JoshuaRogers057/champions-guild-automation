@@ -27,6 +27,24 @@ const VARIANTS = [
   ["silvered", { weapon: "silvered-weapon", ammo: "silvered-weapon" }], ["wave-swept", { weapon: "wave-swept-weapon" }],
   ["walloping", { ammo: "walloping-ammunition" }], ["dispelling", { ammo: "dispelling-ammunition" }], ["goading", { ammo: "goading-ammunition" }]
 ];
+// Spells the book names after a wizard; dnd5e's free compendium has them under the shorter SRD name.
+const SRD_SPELLS = {
+  "melfs-acid-arrow": "acid-arrow",
+  "leomunds-tiny-hut": "tiny-hut",
+  "leomunds-secret-chest": "secret-chest",
+  "otilukes-resilient-sphere": "resilient-sphere",
+  "otilukes-freezing-sphere": "freezing-sphere",
+  "rarys-telepathic-bond": "telepathic-bond",
+  "nystuls-magic-aura": "arcanists-magic-aura",
+  "drawmijs-instant-summons": "instant-summons",
+  "mordenkainens-magnificent-mansion": "magnificent-mansion",
+  "mordenkainens-private-sanctum": "private-sanctum",
+  "bigbys-hand": "arcane-hand",
+  "evards-black-tentacles": "black-tentacles",
+  "mordenkainens-faithful-hound": "faithful-hound",
+  "mordenkainens-sword": "arcane-sword",
+  "tashas-hideous-laughter": "hideous-laughter"
+};
 function canonicalIdent(item) {
   const id = item.system.identifier || slug(item.name);
   const kind = item.type === "weapon" ? "weapon"
@@ -164,7 +182,7 @@ async function findSource(item, { baseOnly = false } = {}) {
   const ident = item.system.identifier || slug(item.name);
   const pick = (list, ok = () => true) => (list ?? []).filter(ok);
   switch (item.type) {
-    case "spell": return pick(byIdent.spells[ident])[0] ?? null;
+    case "spell": return pick(byIdent.spells[ident])[0] ?? pick(byIdent.spells[SRD_SPELLS[ident]])[0] ?? null;
     case "feat": {
       if (flag.kind === "class-feature" || flag.kind === "subclass-feature") {
         const who = slug(String(flag.key ?? "").split("|")[1]);

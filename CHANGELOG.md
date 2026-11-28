@@ -3,6 +3,22 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.51.0
+
+- **Summon Art from the website**: pictures a player sets on their character's Foundry art page come along with the
+  Foundry file and are added to the character's Summon Art, marked as the website's. Each new export replaces the
+  website's pictures (one removed there goes away); pictures added in Foundry stay.
+- **Art after a re-import**: pictures an import wiped are put back from whoever saved them last, the player or the DM, on
+  either's client. Before, only the player's own client could, and a picture the DM had removed came back.
+- **Art keys**: an item's pictures stay with it whatever name it came in under (Bigby's Hand / Arcane Hand, Carpet of
+  Flying (3x5)).
+- **Ten spells named after wizards** got nothing from the import or Mass Apply, because our versions carry the shorter
+  SRD name: Melf's Acid Arrow, Leomund's Tiny Hut and Secret Chest, Otiluke's Resilient and Freezing Sphere, Rary's
+  Telepathic Bond, Nystul's Magic Aura, Drawmij's Instant Summons, Mordenkainen's Magnificent Mansion and Private Sanctum.
+  They are matched now (1.0.1).
+- New `tools/art-catalog.mjs`, which makes `scripts/summon-aliases.js` and `docs/foundry-art-catalog.json` (the list the
+  website's page offers). Run it after adding an item that summons or transforms.
+
 ## 0.50.0
 
 - **Summon Art covers Wild Shape and other transformations.** Wild Shape, Circle Forms, Boon of Fluid Forms and Animal

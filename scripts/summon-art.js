@@ -10,11 +10,16 @@
 // familiar sharing "familiar". Creature key: the last part of the creature's compendium uuid.
 // The player's own user keeps a backup, put back when an import wipes the character's flags.
 //
+// Pictures set on the website arrive in flags.champions-guild-automation.siteArt (same shape) and are merged in once per
+// export, marked site: true. A picture removed on the website goes away with the next import; ones added here stay.
+//
 // Wild Shape and other transformations share one list (item key "~forms") kept on the character's true self. A form's
 // picture is used however the character becomes that creature; "Any form" only when they transform themself.
 import { MODULE_ID } from "./main.js";
 import { DEFAULT_ART } from "./summon-defaults.js";
+import { ART_ALIASES, ART_ITEMS } from "./summon-aliases.js";
 
+const SITE_FLAG = "siteArt", SITE_DONE = "siteArtMerged";
 const FLAG = "summonArt", BACKUP = "summonArtBackup", ANY = "*", FORMS = "~forms", FORM_FLAG = "artForm";
 const MYSTERY = "icons/svg/mystery-man.svg";
 const MAX_LOOKS = 12, MAX_MB = 10;
@@ -35,10 +40,18 @@ Hooks.once("init", () => {
 // A transformed character is a temporary actor; its art belongs to the actor it turns back into.
 const home = (actor) => (actor?.getFlag?.("dnd5e", "isPolymorphed") ? game.actors.get(actor.getFlag("dnd5e", "originalActor")) ?? actor : actor);
 const transformsOf = (item) => [...(item?.system?.activities ?? [])].filter((a) => a.type === "transform" && a.transform?.mode !== "form" && a.profiles?.length);
+// One key per item whatever name it came in under: "bigbys-hand" is "arcane-hand", "carpet-of-flying-3x5" is "carpet-of-flying".
+const KNOWN_ITEMS = new Set(ART_ITEMS);
+export function canonKey(id) {
+  if (!id || id === FORMS || id === "familiar") return id;
+  let key = ART_ALIASES[id] ?? id;
+  for (let parts = key.split("-"); !KNOWN_ITEMS.has(key) && parts.length > 2;) { parts = parts.slice(0, -1); if (KNOWN_ITEMS.has(parts.join("-"))) key = parts.join("-"); }
+  return FAMILIARS.has(key) ? "familiar" : key;
+}
 const itemKey = (item) => {
   if (transformsOf(item).length) return FORMS;
   const id = item?.system?.identifier || String(item?.name ?? "").slugify({ strict: true });
-  return FAMILIARS.has(id) ? "familiar" : id;
+  return canonKey(id);
 };
 const sourceKey = (actor) => lastPart(actor?._stats?.compendiumSource ?? actor?._stats?.duplicateSource ?? actor?.uuid);
 const byRating = (activity) => activity?.summon?.mode === "cr";
@@ -46,7 +59,7 @@ const creatureKey = (activity, profile, actor) => (!byRating(activity) && profil
 
 export function getArt(actor) {
   const art = home(actor)?.getFlag?.(MODULE_ID, FLAG);
-  return Array.isArray(art) ? art.filter((e) => e?.k && e.c && Array.isArray(e.looks)) : [];
+  return Array.isArray(art) ? art.filter((e) => e?.k && e.c && Array.isArray(e.looks)).map((e) => ({ ...e, k: canonKey(e.k) })) : [];
 }
 const looksFor = (actor, k, c) => getArt(actor).find((e) => e.k === k && e.c === c)?.looks ?? [];
 const nameOf = (c) => game.packs.get("dnd5e.actors24")?.index.get(c)?.name ?? game.packs.get("dnd5e.monsters")?.index.get(c)?.name ?? game.actors.get(c)?.name ?? null;
@@ -63,22 +76,56 @@ const backupKey = (actor) => {
   const site = actor.getFlag(MODULE_ID, "export")?.character;
   return site ? `${game.world.id}:site:${site}` : `${game.world.id}:${actor.id}`;
 };
-const backups = () => { const b = game.user.getFlag(MODULE_ID, BACKUP); return Array.isArray(b) ? b : []; };
+const backups = (user = game.user) => { const b = user.getFlag(MODULE_ID, BACKUP); return Array.isArray(b) ? b : []; };
+const keepBackup = (actor, art) => { const key = backupKey(actor); return game.user.setFlag(MODULE_ID, BACKUP, [...backups().filter((b) => b.key !== key), { key, art, at: Date.now() }].slice(-40)); };
 async function saveLooks(actor, k, c, looks) {
   actor = home(actor);
   const art = foundry.utils.deepClone(getArt(actor)).filter((e) => !(e.k === k && e.c === c));
   if (looks.length) art.push({ k, c, looks });
   await actor.setFlag(MODULE_ID, FLAG, art);
-  const key = backupKey(actor);
-  await game.user.setFlag(MODULE_ID, BACKUP, [...backups().filter((b) => b.key !== key), { key, art }].slice(-40));
+  await keepBackup(actor, art);
   if (looks.length === 1) await updatePlaced(actor, k, c, looks[0]);
 }
-async function restoreBackup(actor) {
-  if (home(actor) !== actor || actor.getFlag(MODULE_ID, FLAG) !== undefined) return; // an emptied list is [], an imported character has none
-  const art = backups().find((b) => b.key === backupKey(actor))?.art;
-  if (!art?.length) return;
-  await actor.setFlag(MODULE_ID, FLAG, art);
-  ui.notifications.info(`Summon Art: ${actor.name}'s saved pictures were put back.`);
+// After an import: put back the pictures it wiped (whoever saved them last, so a DM's removal counts), then merge the
+// website's. Runs on any owner's client, when a sheet opens and before a picture is used.
+const syncing = new Map();
+function syncArt(actor) {
+  actor = home(actor);
+  if (!actor?.isOwner || actor.pack || !actor.id) return null;
+  if (!syncing.has(actor.uuid)) syncing.set(actor.uuid, doSync(actor).catch((err) => console.warn(`${MODULE_ID} | Summon Art sync`, err)).finally(() => syncing.delete(actor.uuid)));
+  return syncing.get(actor.uuid);
+}
+async function doSync(actor) {
+  const site = actor.getFlag(MODULE_ID, SITE_FLAG), stamp = actor.getFlag(MODULE_ID, "export")?.exportedAtUtc ?? "1";
+  const wiped = actor.getFlag(MODULE_ID, FLAG) === undefined, merge = Array.isArray(site) && actor.getFlag(MODULE_ID, SITE_DONE) !== stamp;
+  if (!wiped && !merge) return;
+  const key = backupKey(actor);
+  const last = wiped ? game.users.map((u) => backups(u).find((b) => b.key === key)).filter(Boolean).sort((x, y) => (y.at ?? 0) - (x.at ?? 0))[0] : null;
+  let art = foundry.utils.deepClone(wiped ? last?.art ?? [] : getArt(actor));
+  const restored = wiped && art.length > 0;
+  if (merge) art = mergeSite(art, site);
+  if (!merge && !restored) return;
+  await actor.update({ [`flags.${MODULE_ID}.${FLAG}`]: art, ...(merge ? { [`flags.${MODULE_ID}.${SITE_DONE}`]: stamp } : {}) });
+  await keepBackup(actor, art);
+  const n = merge ? site.reduce((t, e) => t + (e?.looks?.length ?? 0), 0) : 0;
+  if (n) ui.notifications.info(`Summon Art: ${n} picture${n === 1 ? "" : "s"} for ${actor.name} came from the website.`);
+  else if (restored) ui.notifications.info(`Summon Art: ${actor.name}'s saved pictures were put back.`);
+}
+// The website's looks come first and replace the ones from the last export; looks added in Foundry are kept.
+export function mergeSite(art, site) {
+  const out = art.map((e) => ({ ...e, k: canonKey(e.k), looks: e.looks.filter((l) => !l.site) }));
+  for (const e of Array.isArray(site) ? site : []) {
+    if (typeof e?.k !== "string" || typeof e.c !== "string" || !Array.isArray(e.looks)) continue;
+    const k = canonKey(e.k), looks = [];
+    for (const l of e.looks.slice(0, MAX_LOOKS)) {
+      const { src } = cleanLink(l?.src);
+      if (src) looks.push({ id: String(l.id || foundry.utils.randomID(8)).slice(0, 16), name: String(l.name || "Look").slice(0, 40), src, scale: Math.clamp(Number(l.scale) || 1, 0.5, 3), site: true });
+    }
+    let row = out.find((x) => x.k === k && x.c === e.c);
+    if (!row) out.push(row = { k, c: e.c, looks: [] });
+    row.looks = [...looks, ...row.looks.filter((l) => !looks.some((x) => x.src === l.src))].slice(0, MAX_LOOKS);
+  }
+  return out.filter((e) => e.looks.length);
 }
 
 // ------------------------------------------------------------------ links
@@ -159,6 +206,7 @@ async function pickLook(activity, profile, creature, options) {
   if (picks.has(options)) return picks.get(options);
   const pick = (async () => {
     if (!enabled() || !activity.actor) return null;
+    await syncArt(activity.actor);
     return choose(creature, looksToUse(activity.actor, itemKey(activity.item), creatureKey(activity, profile, creature), creature.name));
   })().catch((err) => { console.warn(`${MODULE_ID} | Summon Art pick failed`, err); return null; });
   picks.set(options, pick);
@@ -257,6 +305,8 @@ Hooks.once("ready", () => {
 });
 async function pickForm(actor, source, settings, caster) {
   if (!enabled()) return null;
+  await syncArt(actor);
+  if (caster) await syncArt(caster);
   const c = sourceKey(source), self = caster ? home(caster) === home(actor) : settings?.preset === "wildshape";
   let looks = self ? looksToUse(actor, FORMS, c, source.name) : looksForCreature(actor, FORMS, c, source.name);
   if (!looks.length && caster && !self) looks = looksForCreature(caster, FORMS, c, source.name); // Animal Shapes on the party
@@ -424,7 +474,7 @@ Hooks.once("init", () => {
       const looks = looksFor(this.actor, g.k, r.c), at = `data-k="${esc(g.k)}" data-c="${esc(r.c)}"`, id = `${g.k}|${r.c}`, msg = this.messages.get(id);
       return `<div class="cga-sa-row" ${at}><div class="cga-sa-now">${thumb(looks[0]?.src ?? r.img)}</div><div class="cga-sa-body">
         <div><strong>${esc(r.name)}</strong>${looks.length ? "" : ` <span class="cga-sa-note">default picture</span>`}</div>
-        ${looks.map((l) => `<div class="cga-sa-look" data-id="${esc(l.id)}"><div>${thumb(l.src)}</div><input type="text" data-do="name" value="${esc(l.name)}" maxlength="40" aria-label="Name of this look">
+        ${looks.map((l) => `<div class="cga-sa-look" data-id="${esc(l.id)}"><div>${thumb(l.src)}</div><input type="text" data-do="name" value="${esc(l.name)}" maxlength="40" aria-label="Name of this look"${l.site ? ` data-tooltip="Set on the Champions Guild website. Change or remove it there: the next import brings back the website's version."` : ""}>
           <label>Size <input type="range" data-do="scale" min="0.5" max="3" step="0.1" value="${Number(l.scale) || 1}" aria-label="Size on the map"><span>${(Number(l.scale) || 1).toFixed(1)}</span></label>
           <button type="button" data-do="remove" data-tooltip="Remove this picture" aria-label="Remove this picture"><i class="fa-solid fa-trash"></i></button></div>`).join("")}
         ${looks.length < MAX_LOOKS ? `<div class="cga-sa-add"><input type="text" data-do="link" value="${esc(this.drafts.get(id) ?? "")}" placeholder="${looks.length ? "Link to another picture" : "https://i.imgur.com/…"}" aria-label="Picture link for ${esc(r.name)}">
@@ -484,6 +534,7 @@ Hooks.once("init", () => {
 });
 export function openSummonArt(actor, item = null) {
   if (!actor?.isOwner) return;
+  syncArt(actor);
   return new SummonArtApp(home(actor), item ? itemKey(item) : null).render({ force: true });
 }
 Hooks.on("updateActor", (actor, changes) => {
@@ -512,7 +563,7 @@ Hooks.on("renderApplicationV2", (app, element) => {
   const header = (app.element ?? element)?.querySelector?.(".window-header");
   if (!header) return;
   const s = subject(app), old = header.querySelector(".cga-summon-art-button");
-  if (s && !s.item) restoreBackup(s.actor).catch((err) => console.warn(`${MODULE_ID} | Summon Art backup`, err));
+  if (s) syncArt(s.actor);
   if (!s) return old?.remove();
   if (old) return;
   const btn = document.createElement("button");
@@ -532,5 +583,5 @@ Hooks.on("dnd5e.getItemContextOptions", (item, options) => {
 
 Hooks.once("ready", () => {
   const mod = game.modules.get(MODULE_ID);
-  if (mod) mod.api = Object.assign(mod.api ?? {}, { summonArt: openSummonArt, getSummonArt: getArt, listSummons, cleanSummonLink: cleanLink, testSummonLink: testLink });
+  if (mod) mod.api = Object.assign(mod.api ?? {}, { summonArt: openSummonArt, getSummonArt: getArt, listSummons, cleanSummonLink: cleanLink, testSummonLink: testLink, syncSummonArt: syncArt, mergeSiteArt: mergeSite, artKey: canonKey });
 });

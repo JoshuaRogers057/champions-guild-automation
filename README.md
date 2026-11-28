@@ -20,7 +20,8 @@ Requires: Foundry v14 (verified 14.371), dnd5e 6.1+ (verified 6.1.2), CAT 0.1.9+
 Players can use their own pictures for their summons, familiars and Wild Shape forms. On the character sheet, click the **paintbrush** in
 the title bar, paste a link straight to a picture (from The Forge or Imgur, for example) and click **Add**. From then on that creature
 uses it. Save more than one and you're asked which to use when you summon it. DMs can open the same window to remove a
-picture, or turn the feature off in the module settings.
+picture, or turn the feature off in the module settings. Pictures set on the website's Foundry art page arrive
+with the character's Foundry file.
 
 ## Reporting a bug
 

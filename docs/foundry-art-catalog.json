@@ -1,0 +1,2261 @@
+{
+ "groups": [
+  {
+   "k": "~forms",
+   "name": "Wild Shape and other forms",
+   "from": [
+    {
+     "ids": [
+      "animal-shapes"
+     ],
+     "any": true,
+     "rows": [],
+     "forms": [
+      "dmgGiantFly00000",
+      "dmgGoatofTraveli",
+      "mmAllosaurus0000",
+      "mmApe00000000000",
+      "mmBaboon00000000",
+      "mmBadger00000000",
+      "mmBat00000000000",
+      "mmBlackBear00000",
+      "mmBloodHawk00000",
+      "mmBoar0000000000",
+      "mmBrownBear00000",
+      "mmCamel000000000",
+      "mmCat00000000000",
+      "mmConstrictorSna",
+      "mmCrab0000000000",
+      "mmCrocodile00000",
+      "mmDeer0000000000",
+      "mmDireWolf000000",
+      "mmDraftHorse0000",
+      "mmEagle000000000",
+      "mmElk00000000000",
+      "mmFrog0000000000",
+      "mmGiantBadger000",
+      "mmGiantBat000000",
+      "mmGiantBoar00000",
+      "mmGiantCentipede",
+      "mmGiantCrab00000",
+      "mmGiantFireBeetl",
+      "mmGiantFrog00000",
+      "mmGiantGoat00000",
+      "mmGiantHyena0000",
+      "mmGiantLizard000",
+      "mmGiantOctopus00",
+      "mmGiantRat000000",
+      "mmGiantScorpion0",
+      "mmGiantSeahorse0",
+      "mmGiantSpider000",
+      "mmGiantToad00000",
+      "mmGiantVenomousS",
+      "mmGiantWasp00000",
+      "mmGiantWeasel000",
+      "mmGiantWolfSpide",
+      "mmGoat0000000000",
+      "mmHawk0000000000",
+      "mmHippopotamus00",
+      "mmHunterShark000",
+      "mmHyena000000000",
+      "mmJackal00000000",
+      "mmLion0000000000",
+      "mmLizard00000000",
+      "mmMastiff0000000",
+      "mmMule0000000000",
+      "mmOctopus0000000",
+      "mmOwl00000000000",
+      "mmPanther0000000",
+      "mmPiranha0000000",
+      "mmPlesiosaurus00",
+      "mmPolarBear00000",
+      "mmPony0000000000",
+      "mmPteranodon0000",
+      "mmRat00000000000",
+      "mmRaven000000000",
+      "mmReefShark00000",
+      "mmRhinoceros0000",
+      "mmRidingHorse000",
+      "mmSabertoothedTi",
+      "mmScorpion000000",
+      "mmSeahorse000000",
+      "mmSpider00000000",
+      "mmSwarmOfBats000",
+      "mmSwarmOfInsects",
+      "mmSwarmOfPiranha",
+      "mmSwarmOfRats000",
+      "mmSwarmOfRavens0",
+      "mmSwarmOfVenomou",
+      "mmTiger000000000",
+      "mmVenomousSnake0",
+      "mmVulture0000000",
+      "mmWarhorse000000",
+      "mmWeasel00000000",
+      "mmWolf0000000000",
+      "phbsumPhantomSte"
+     ]
+    },
+    {
+     "ids": [
+      "boon-of-fluid-forms"
+     ],
+     "any": true,
+     "rows": [],
+     "forms": [
+      "dmgGiantFly00000",
+      "dmgGoatofTraveli",
+      "mmAllosaurus0000",
+      "mmAnkheg00000000",
+      "mmAnkylosaurus00",
+      "mmApe00000000000",
+      "mmArchelon000000",
+      "mmAssassin000000",
+      "mmAxeBeak0000000",
+      "mmBaboon00000000",
+      "mmBadger00000000",
+      "mmBandit00000000",
+      "mmBanditCaptain0",
+      "mmBasilisk000000",
+      "mmBat00000000000",
+      "mmBerserker00000",
+      "mmBlackBear00000",
+      "mmBloodHawk00000",
+      "mmBoar0000000000",
+      "mmBrownBear00000",
+      "mmBulette0000000",
+      "mmCamel000000000",
+      "mmCarrionCrawler",
+      "mmCat00000000000",
+      "mmChimera0000000",
+      "mmCockatrice0000",
+      "mmCommoner000000",
+      "mmConstrictorSna",
+      "mmCrab0000000000",
+      "mmCrocodile00000",
+      "mmCultist0000000",
+      "mmCultistFanatic",
+      "mmDeathDog000000",
+      "mmDeer0000000000",
+      "mmDireWolf000000",
+      "mmDoppelganger00",
+      "mmDraftHorse0000",
+      "mmDrider00000000",
+      "mmDruid000000000",
+      "mmEagle000000000",
+      "mmElephant000000",
+      "mmElk00000000000",
+      "mmEttercap000000",
+      "mmFlyingSnake000",
+      "mmFrog0000000000",
+      "mmGiantApe000000",
+      "mmGiantBadger000",
+      "mmGiantBat000000",
+      "mmGiantBoar00000",
+      "mmGiantCentipede",
+      "mmGiantConstrict",
+      "mmGiantCrab00000",
+      "mmGiantCrocodile",
+      "mmGiantFireBeetl",
+      "mmGiantFrog00000",
+      "mmGiantGoat00000",
+      "mmGiantHyena0000",
+      "mmGiantLizard000",
+      "mmGiantOctopus00",
+      "mmGiantRat000000",
+      "mmGiantScorpion0",
+      "mmGiantSeahorse0",
+      "mmGiantShark0000",
+      "mmGiantSpider000",
+      "mmGiantToad00000",
+      "mmGiantVenomousS",
+      "mmGiantVulture00",
+      "mmGiantWasp00000",
+      "mmGiantWeasel000",
+      "mmGiantWolfSpide",
+      "mmGladiator00000",
+      "mmGoat0000000000",
+      "mmGriffon0000000",
+      "mmGuard000000000",
+      "mmGuardCaptain00",
+      "mmHarpy000000000",
+      "mmHawk0000000000",
+      "mmHippogriff0000",
+      "mmHippopotamus00",
+      "mmHunterShark000",
+      "mmHydra000000000",
+      "mmHyena000000000",
+      "mmJackal00000000",
+      "mmKillerWhale000",
+      "mmKnight00000000",
+      "mmLion0000000000",
+      "mmLizard00000000",
+      "mmMage0000000000",
+      "mmMammoth0000000",
+      "mmManticore00000",
+      "mmMastiff0000000",
+      "mmMedusa00000000",
+      "mmMerrow00000000",
+      "mmMimic000000000",
+      "mmMinotaurOfBaph",
+      "mmMule0000000000",
+      "mmNoble000000000",
+      "mmOctopus0000000",
+      "mmOwl00000000000",
+      "mmOwlbear0000000",
+      "mmPanther0000000",
+      "mmPhaseSpider000",
+      "mmPiranha0000000",
+      "mmPirate00000000",
+      "mmPirateCaptain0",
+      "mmPlesiosaurus00",
+      "mmPolarBear00000",
+      "mmPony0000000000",
+      "mmPriest00000000",
+      "mmPriestAcolyte0",
+      "mmPteranodon0000",
+      "mmRat00000000000",
+      "mmRaven000000000",
+      "mmReefShark00000",
+      "mmRhinoceros0000",
+      "mmRidingHorse000",
+      "mmRustMonster000",
+      "mmSabertoothedTi",
+      "mmScorpion000000",
+      "mmScout000000000",
+      "mmSeahorse000000",
+      "mmSpider00000000",
+      "mmSpy00000000000",
+      "mmStirge00000000",
+      "mmSwarmOfBats000",
+      "mmSwarmOfInsects",
+      "mmSwarmOfPiranha",
+      "mmSwarmOfRats000",
+      "mmSwarmOfRavens0",
+      "mmSwarmOfVenomou",
+      "mmTiger000000000",
+      "mmTough000000000",
+      "mmToughBoss00000",
+      "mmTriceratops000",
+      "mmTyrannosaurusR",
+      "mmVampireFamilia",
+      "mmVenomousSnake0",
+      "mmVulture0000000",
+      "mmWarhorse000000",
+      "mmWarriorInfantr",
+      "mmWarriorVeteran",
+      "mmWeasel00000000",
+      "mmWerebear000000",
+      "mmWereboar000000",
+      "mmWererat0000000",
+      "mmWeretiger00000",
+      "mmWinterWolf0000",
+      "mmWolf0000000000",
+      "phbsumPhantomSte"
+     ]
+    },
+    {
+     "ids": [
+      "circle-forms"
+     ],
+     "any": true,
+     "rows": [],
+     "forms": [
+      "dmgGiantFly00000",
+      "dmgGoatofTraveli",
+      "mmApe00000000000",
+      "mmBaboon00000000",
+      "mmBadger00000000",
+      "mmBat00000000000",
+      "mmBlackBear00000",
+      "mmBloodHawk00000",
+      "mmBoar0000000000",
+      "mmBrownBear00000",
+      "mmCamel000000000",
+      "mmCat00000000000",
+      "mmConstrictorSna",
+      "mmCrab0000000000",
+      "mmCrocodile00000",
+      "mmDeer0000000000",
+      "mmDireWolf000000",
+      "mmDraftHorse0000",
+      "mmEagle000000000",
+      "mmElk00000000000",
+      "mmFrog0000000000",
+      "mmGiantBadger000",
+      "mmGiantBat000000",
+      "mmGiantCentipede",
+      "mmGiantCrab00000",
+      "mmGiantFireBeetl",
+      "mmGiantFrog00000",
+      "mmGiantGoat00000",
+      "mmGiantHyena0000",
+      "mmGiantLizard000",
+      "mmGiantOctopus00",
+      "mmGiantRat000000",
+      "mmGiantSeahorse0",
+      "mmGiantSpider000",
+      "mmGiantToad00000",
+      "mmGiantVenomousS",
+      "mmGiantWasp00000",
+      "mmGiantWeasel000",
+      "mmGiantWolfSpide",
+      "mmGoat0000000000",
+      "mmHawk0000000000",
+      "mmHyena000000000",
+      "mmJackal00000000",
+      "mmLion0000000000",
+      "mmLizard00000000",
+      "mmMastiff0000000",
+      "mmMule0000000000",
+      "mmOctopus0000000",
+      "mmOwl00000000000",
+      "mmPanther0000000",
+      "mmPiranha0000000",
+      "mmPony0000000000",
+      "mmPteranodon0000",
+      "mmRat00000000000",
+      "mmRaven000000000",
+      "mmReefShark00000",
+      "mmRidingHorse000",
+      "mmScorpion000000",
+      "mmSeahorse000000",
+      "mmSpider00000000",
+      "mmSwarmOfBats000",
+      "mmSwarmOfInsects",
+      "mmSwarmOfPiranha",
+      "mmSwarmOfRats000",
+      "mmSwarmOfRavens0",
+      "mmTiger000000000",
+      "mmVenomousSnake0",
+      "mmVulture0000000",
+      "mmWarhorse000000",
+      "mmWeasel00000000",
+      "mmWolf0000000000",
+      "phbsumPhantomSte",
+      "mmAllosaurus0000",
+      "mmGiantBoar00000",
+      "mmGiantConstrict",
+      "mmHunterShark000",
+      "mmPlesiosaurus00",
+      "mmPolarBear00000",
+      "mmRhinoceros0000",
+      "mmSabertoothedTi",
+      "mmSwarmOfVenomou",
+      "mmAnkylosaurus00",
+      "mmGiantScorpion0",
+      "mmKillerWhale000",
+      "mmArchelon000000",
+      "mmElephant000000",
+      "mmHippopotamus00",
+      "mmGiantCrocodile",
+      "mmGiantShark0000",
+      "mmTriceratops000",
+      "mmMammoth0000000"
+     ]
+    },
+    {
+     "ids": [
+      "wild-shape"
+     ],
+     "any": true,
+     "rows": [],
+     "forms": [
+      "dmgGiantFly00000",
+      "dmgGoatofTraveli",
+      "mmBaboon00000000",
+      "mmBadger00000000",
+      "mmBat00000000000",
+      "mmBloodHawk00000",
+      "mmBoar0000000000",
+      "mmCamel000000000",
+      "mmCat00000000000",
+      "mmConstrictorSna",
+      "mmCrab0000000000",
+      "mmDeer0000000000",
+      "mmDraftHorse0000",
+      "mmEagle000000000",
+      "mmElk00000000000",
+      "mmFrog0000000000",
+      "mmGiantBadger000",
+      "mmGiantBat000000",
+      "mmGiantCentipede",
+      "mmGiantCrab00000",
+      "mmGiantFireBeetl",
+      "mmGiantFrog00000",
+      "mmGiantLizard000",
+      "mmGiantRat000000",
+      "mmGiantVenomousS",
+      "mmGiantWeasel000",
+      "mmGiantWolfSpide",
+      "mmGoat0000000000",
+      "mmHawk0000000000",
+      "mmHyena000000000",
+      "mmJackal00000000",
+      "mmLizard00000000",
+      "mmMastiff0000000",
+      "mmMule0000000000",
+      "mmOctopus0000000",
+      "mmOwl00000000000",
+      "mmPanther0000000",
+      "mmPiranha0000000",
+      "mmPony0000000000",
+      "mmPteranodon0000",
+      "mmRat00000000000",
+      "mmRaven000000000",
+      "mmRidingHorse000",
+      "mmScorpion000000",
+      "mmSeahorse000000",
+      "mmSpider00000000",
+      "mmSwarmOfBats000",
+      "mmSwarmOfRats000",
+      "mmSwarmOfRavens0",
+      "mmVenomousSnake0",
+      "mmVulture0000000",
+      "mmWeasel00000000",
+      "mmWolf0000000000",
+      "phbsumPhantomSte",
+      "mmApe00000000000",
+      "mmBlackBear00000",
+      "mmCrocodile00000",
+      "mmGiantGoat00000",
+      "mmGiantSeahorse0",
+      "mmGiantWasp00000",
+      "mmReefShark00000",
+      "mmSwarmOfInsects",
+      "mmWarhorse000000",
+      "mmBrownBear00000",
+      "mmDireWolf000000",
+      "mmGiantHyena0000",
+      "mmGiantOctopus00",
+      "mmGiantSpider000",
+      "mmGiantToad00000",
+      "mmLion0000000000",
+      "mmSwarmOfPiranha",
+      "mmTiger000000000"
+     ]
+    }
+   ],
+   "names": {
+    "mmAllosaurus0000": "Allosaurus",
+    "mmAnkheg00000000": "Ankheg",
+    "mmAnkylosaurus00": "Ankylosaurus",
+    "mmApe00000000000": "Ape",
+    "mmArchelon000000": "Archelon",
+    "mmAssassin000000": "Assassin",
+    "mmAxeBeak0000000": "Axe Beak",
+    "mmBaboon00000000": "Baboon",
+    "mmBadger00000000": "Badger",
+    "mmBandit00000000": "Bandit",
+    "mmBanditCaptain0": "Bandit Captain",
+    "mmBasilisk000000": "Basilisk",
+    "mmBat00000000000": "Bat",
+    "mmBerserker00000": "Berserker",
+    "mmBlackBear00000": "Black Bear",
+    "mmBloodHawk00000": "Blood Hawk",
+    "mmBoar0000000000": "Boar",
+    "mmBrownBear00000": "Brown Bear",
+    "mmBulette0000000": "Bulette",
+    "mmCamel000000000": "Camel",
+    "mmCarrionCrawler": "Carrion Crawler",
+    "mmCat00000000000": "Cat",
+    "mmChimera0000000": "Chimera",
+    "mmCockatrice0000": "Cockatrice",
+    "mmCommoner000000": "Commoner",
+    "mmConstrictorSna": "Constrictor Snake",
+    "mmCrab0000000000": "Crab",
+    "mmCrocodile00000": "Crocodile",
+    "mmCultist0000000": "Cultist",
+    "mmCultistFanatic": "Cultist Fanatic",
+    "mmDeathDog000000": "Death Dog",
+    "mmDeer0000000000": "Deer",
+    "mmDireWolf000000": "Dire Wolf",
+    "mmDoppelganger00": "Doppelganger",
+    "mmDraftHorse0000": "Draft Horse",
+    "mmDrider00000000": "Drider",
+    "mmDruid000000000": "Druid",
+    "mmEagle000000000": "Eagle",
+    "mmElephant000000": "Elephant",
+    "mmElk00000000000": "Elk",
+    "mmEttercap000000": "Ettercap",
+    "mmFlyingSnake000": "Flying Snake",
+    "mmFrog0000000000": "Frog",
+    "mmGiantApe000000": "Giant Ape",
+    "mmGiantBadger000": "Giant Badger",
+    "mmGiantBat000000": "Giant Bat",
+    "mmGiantBoar00000": "Giant Boar",
+    "mmGiantCentipede": "Giant Centipede",
+    "mmGiantConstrict": "Giant Constrictor Snake",
+    "mmGiantCrab00000": "Giant Crab",
+    "mmGiantCrocodile": "Giant Crocodile",
+    "mmGiantFireBeetl": "Giant Fire Beetle",
+    "dmgGiantFly00000": "Giant Fly",
+    "mmGiantFrog00000": "Giant Frog",
+    "mmGiantGoat00000": "Giant Goat",
+    "mmGiantHyena0000": "Giant Hyena",
+    "mmGiantLizard000": "Giant Lizard",
+    "mmGiantOctopus00": "Giant Octopus",
+    "mmGiantRat000000": "Giant Rat",
+    "mmGiantScorpion0": "Giant Scorpion",
+    "mmGiantSeahorse0": "Giant Seahorse",
+    "mmGiantShark0000": "Giant Shark",
+    "mmGiantSpider000": "Giant Spider",
+    "mmGiantToad00000": "Giant Toad",
+    "mmGiantVenomousS": "Giant Venomous Snake",
+    "mmGiantVulture00": "Giant Vulture",
+    "mmGiantWasp00000": "Giant Wasp",
+    "mmGiantWeasel000": "Giant Weasel",
+    "mmGiantWolfSpide": "Giant Wolf Spider",
+    "mmGladiator00000": "Gladiator",
+    "mmGoat0000000000": "Goat",
+    "dmgGoatofTraveli": "Goat of Traveling",
+    "mmGriffon0000000": "Griffon",
+    "mmGuard000000000": "Guard",
+    "mmGuardCaptain00": "Guard Captain",
+    "mmHarpy000000000": "Harpy",
+    "mmHawk0000000000": "Hawk",
+    "mmHippogriff0000": "Hippogriff",
+    "mmHippopotamus00": "Hippopotamus",
+    "mmHunterShark000": "Hunter Shark",
+    "mmHydra000000000": "Hydra",
+    "mmHyena000000000": "Hyena",
+    "mmJackal00000000": "Jackal",
+    "mmKillerWhale000": "Killer Whale",
+    "mmKnight00000000": "Knight",
+    "mmLion0000000000": "Lion",
+    "mmLizard00000000": "Lizard",
+    "mmMage0000000000": "Mage",
+    "mmMammoth0000000": "Mammoth",
+    "mmManticore00000": "Manticore",
+    "mmMastiff0000000": "Mastiff",
+    "mmMedusa00000000": "Medusa",
+    "mmMerrow00000000": "Merrow",
+    "mmMimic000000000": "Mimic",
+    "mmMinotaurOfBaph": "Minotaur of Baphomet",
+    "mmMule0000000000": "Mule",
+    "mmNoble000000000": "Noble",
+    "mmOctopus0000000": "Octopus",
+    "mmOwl00000000000": "Owl",
+    "mmOwlbear0000000": "Owlbear",
+    "mmPanther0000000": "Panther",
+    "phbsumPhantomSte": "Phantom Steed",
+    "mmPhaseSpider000": "Phase Spider",
+    "mmPiranha0000000": "Piranha",
+    "mmPirate00000000": "Pirate",
+    "mmPirateCaptain0": "Pirate Captain",
+    "mmPlesiosaurus00": "Plesiosaurus",
+    "mmPolarBear00000": "Polar Bear",
+    "mmPony0000000000": "Pony",
+    "mmPriest00000000": "Priest",
+    "mmPriestAcolyte0": "Priest Acolyte",
+    "mmPteranodon0000": "Pteranodon",
+    "mmRat00000000000": "Rat",
+    "mmRaven000000000": "Raven",
+    "mmReefShark00000": "Reef Shark",
+    "mmRhinoceros0000": "Rhinoceros",
+    "mmRidingHorse000": "Riding Horse",
+    "mmRustMonster000": "Rust Monster",
+    "mmSabertoothedTi": "Saber-Toothed Tiger",
+    "mmScorpion000000": "Scorpion",
+    "mmScout000000000": "Scout",
+    "mmSeahorse000000": "Seahorse",
+    "mmSpider00000000": "Spider",
+    "mmSpy00000000000": "Spy",
+    "mmStirge00000000": "Stirge",
+    "mmSwarmOfBats000": "Swarm of Bats",
+    "mmSwarmOfInsects": "Swarm of Insects",
+    "mmSwarmOfPiranha": "Swarm of Piranhas",
+    "mmSwarmOfRats000": "Swarm of Rats",
+    "mmSwarmOfRavens0": "Swarm of Ravens",
+    "mmSwarmOfVenomou": "Swarm of Venomous Snakes",
+    "mmTiger000000000": "Tiger",
+    "mmTough000000000": "Tough",
+    "mmToughBoss00000": "Tough Boss",
+    "mmTriceratops000": "Triceratops",
+    "mmTyrannosaurusR": "Tyrannosaurus Rex",
+    "mmVampireFamilia": "Vampire Familiar",
+    "mmVenomousSnake0": "Venomous Snake",
+    "mmVulture0000000": "Vulture",
+    "mmWarhorse000000": "Warhorse",
+    "mmWarriorInfantr": "Warrior Infantry",
+    "mmWarriorVeteran": "Warrior Veteran",
+    "mmWeasel00000000": "Weasel",
+    "mmWerebear000000": "Werebear",
+    "mmWereboar000000": "Wereboar",
+    "mmWererat0000000": "Wererat",
+    "mmWeretiger00000": "Weretiger",
+    "mmWinterWolf0000": "Winter Wolf",
+    "mmWolf0000000000": "Wolf"
+   }
+  },
+  {
+   "k": "familiar",
+   "name": "Familiar",
+   "from": [
+    {
+     "ids": [
+      "find-familiar"
+     ],
+     "any": true,
+     "rows": [],
+     "forms": [
+      "dmgGiantFly00000",
+      "mmBaboon00000000",
+      "mmBadger00000000",
+      "mmBat00000000000",
+      "mmCat00000000000",
+      "mmCrab0000000000",
+      "mmDeer0000000000",
+      "mmEagle000000000",
+      "mmFrog0000000000",
+      "mmGiantFireBeetl",
+      "mmGoat0000000000",
+      "mmHawk0000000000",
+      "mmHyena000000000",
+      "mmJackal00000000",
+      "mmLizard00000000",
+      "mmOctopus0000000",
+      "mmOwl00000000000",
+      "mmPiranha0000000",
+      "mmRat00000000000",
+      "mmRaven000000000",
+      "mmScorpion000000",
+      "mmSeahorse000000",
+      "mmSpider00000000",
+      "mmVulture0000000",
+      "mmWeasel00000000"
+     ]
+    },
+    {
+     "ids": [
+      "investment-of-the-chain-master"
+     ],
+     "any": true,
+     "rows": [
+      "mmImp00000000000",
+      "mmPseudodragon00",
+      "mmQuasit00000000",
+      "mmSphinxOfWonder",
+      "mmSkeleton000000",
+      "mmSlaadTadpole00",
+      "mmSprite00000000",
+      "mmVenomousSnake0"
+     ],
+     "forms": [
+      "dmgGiantFly00000",
+      "mmBaboon00000000",
+      "mmBadger00000000",
+      "mmBat00000000000",
+      "mmCat00000000000",
+      "mmCrab0000000000",
+      "mmDeer0000000000",
+      "mmEagle000000000",
+      "mmFrog0000000000",
+      "mmGiantFireBeetl",
+      "mmGoat0000000000",
+      "mmHawk0000000000",
+      "mmHyena000000000",
+      "mmJackal00000000",
+      "mmLizard00000000",
+      "mmOctopus0000000",
+      "mmOwl00000000000",
+      "mmPiranha0000000",
+      "mmRat00000000000",
+      "mmRaven000000000",
+      "mmScorpion000000",
+      "mmSeahorse000000",
+      "mmSpider00000000",
+      "mmVulture0000000",
+      "mmWeasel00000000"
+     ]
+    },
+    {
+     "ids": [
+      "pact-of-the-chain"
+     ],
+     "any": true,
+     "rows": [
+      "mmImp00000000000",
+      "mmPseudodragon00",
+      "mmQuasit00000000",
+      "mmSphinxOfWonder",
+      "mmSkeleton000000",
+      "mmSlaadTadpole00",
+      "mmSprite00000000",
+      "mmVenomousSnake0"
+     ],
+     "forms": [
+      "dmgGiantFly00000",
+      "mmBaboon00000000",
+      "mmBadger00000000",
+      "mmBat00000000000",
+      "mmCat00000000000",
+      "mmCrab0000000000",
+      "mmDeer0000000000",
+      "mmEagle000000000",
+      "mmFrog0000000000",
+      "mmGiantFireBeetl",
+      "mmGoat0000000000",
+      "mmHawk0000000000",
+      "mmHyena000000000",
+      "mmJackal00000000",
+      "mmLizard00000000",
+      "mmOctopus0000000",
+      "mmOwl00000000000",
+      "mmPiranha0000000",
+      "mmRat00000000000",
+      "mmRaven000000000",
+      "mmScorpion000000",
+      "mmSeahorse000000",
+      "mmSpider00000000",
+      "mmVulture0000000",
+      "mmWeasel00000000"
+     ]
+    },
+    {
+     "ids": [
+      "wild-companion"
+     ],
+     "any": true,
+     "rows": [],
+     "forms": [
+      "dmgGiantFly00000",
+      "mmBaboon00000000",
+      "mmBadger00000000",
+      "mmBat00000000000",
+      "mmCat00000000000",
+      "mmCrab0000000000",
+      "mmDeer0000000000",
+      "mmEagle000000000",
+      "mmFrog0000000000",
+      "mmGiantFireBeetl",
+      "mmGoat0000000000",
+      "mmHawk0000000000",
+      "mmHyena000000000",
+      "mmJackal00000000",
+      "mmLizard00000000",
+      "mmOctopus0000000",
+      "mmOwl00000000000",
+      "mmPiranha0000000",
+      "mmRat00000000000",
+      "mmRaven000000000",
+      "mmScorpion000000",
+      "mmSeahorse000000",
+      "mmSpider00000000",
+      "mmVulture0000000",
+      "mmWeasel00000000"
+     ]
+    }
+   ],
+   "names": {
+    "mmBaboon00000000": "Baboon",
+    "mmBadger00000000": "Badger",
+    "mmBat00000000000": "Bat",
+    "mmCat00000000000": "Cat",
+    "mmCrab0000000000": "Crab",
+    "mmDeer0000000000": "Deer",
+    "mmEagle000000000": "Eagle",
+    "mmFrog0000000000": "Frog",
+    "mmGiantFireBeetl": "Giant Fire Beetle",
+    "dmgGiantFly00000": "Giant Fly",
+    "mmGoat0000000000": "Goat",
+    "mmHawk0000000000": "Hawk",
+    "mmHyena000000000": "Hyena",
+    "mmImp00000000000": "Imp",
+    "mmJackal00000000": "Jackal",
+    "mmLizard00000000": "Lizard",
+    "mmOctopus0000000": "Octopus",
+    "mmOwl00000000000": "Owl",
+    "mmPiranha0000000": "Piranha",
+    "mmPseudodragon00": "Pseudodragon",
+    "mmQuasit00000000": "Quasit",
+    "mmRat00000000000": "Rat",
+    "mmRaven000000000": "Raven",
+    "mmScorpion000000": "Scorpion",
+    "mmSeahorse000000": "Seahorse",
+    "mmSkeleton000000": "Skeleton",
+    "mmSlaadTadpole00": "Slaad Tadpole",
+    "mmSphinxOfWonder": "Sphinx of Wonder",
+    "mmSpider00000000": "Spider",
+    "mmSprite00000000": "Sprite",
+    "mmVenomousSnake0": "Venomous Snake",
+    "mmVulture0000000": "Vulture",
+    "mmWeasel00000000": "Weasel"
+   }
+  },
+  {
+   "k": "animate-dead",
+   "name": "Animate Dead",
+   "from": [
+    {
+     "ids": [
+      "animate-dead"
+     ],
+     "any": false,
+     "rows": [
+      "mmSkeleton000000",
+      "mmZombie00000000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "mmSkeleton000000": "Skeleton (bones)",
+    "mmZombie00000000": "Zombie (corpse)"
+   }
+  },
+  {
+   "k": "animate-objects",
+   "name": "Animate Objects",
+   "from": [
+    {
+     "ids": [
+      "animate-objects"
+     ],
+     "any": false,
+     "rows": [
+      "phbhaoAnimatedOb",
+      "phblaoAnimatedOb",
+      "phbmaoAnimatedOb",
+      "phbsaoAnimatedOb",
+      "phbtaoAnimatedOb"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbhaoAnimatedOb": "Huge Object (costs 3)",
+    "phblaoAnimatedOb": "Large Object (costs 2)",
+    "phbmaoAnimatedOb": "Medium Object",
+    "phbsaoAnimatedOb": "Small Object",
+    "phbtaoAnimatedOb": "Tiny Object"
+   }
+  },
+  {
+   "k": "arcane-eye",
+   "name": "Arcane Eye",
+   "from": [
+    {
+     "ids": [
+      "arcane-eye"
+     ],
+     "any": false,
+     "rows": [
+      "phbsplArcaneEye0"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbsplArcaneEye0": "Arcane Eye"
+   }
+  },
+  {
+   "k": "arcane-hand",
+   "name": "Arcane Hand",
+   "from": [
+    {
+     "ids": [
+      "arcane-hand",
+      "bigbys-hand"
+     ],
+     "any": false,
+     "rows": [
+      "phbsplBigbysHand"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbsplBigbysHand": "Arcane Hand"
+   }
+  },
+  {
+   "k": "arcane-sword",
+   "name": "Arcane Sword",
+   "from": [
+    {
+     "ids": [
+      "arcane-sword",
+      "mordenkainens-sword"
+     ],
+     "any": false,
+     "rows": [
+      "phbsplMordSword0"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbsplMordSword0": "Arcane Sword"
+   }
+  },
+  {
+   "k": "bag-of-tricks",
+   "name": "Bag of Tricks",
+   "from": [
+    {
+     "ids": [
+      "bag-of-tricks"
+     ],
+     "any": false,
+     "rows": [
+      "mmWeasel00000000",
+      "mmGiantRat000000",
+      "mmBadger00000000",
+      "mmBoar0000000000",
+      "mmPanther0000000",
+      "mmGiantBadger000",
+      "mmDireWolf000000",
+      "mmGiantElk000000",
+      "mmRat00000000000",
+      "mmOwl00000000000",
+      "mmMastiff0000000",
+      "mmGoat0000000000",
+      "mmGiantGoat00000",
+      "mmGiantBoar00000",
+      "mmLion0000000000",
+      "mmBrownBear00000",
+      "mmJackal00000000",
+      "mmApe00000000000",
+      "mmBaboon00000000",
+      "mmAxeBeak0000000",
+      "mmBlackBear00000",
+      "mmGiantWeasel000",
+      "mmGiantHyena0000",
+      "mmTiger000000000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "mmJackal00000000": "1: Jackal",
+    "mmRat00000000000": "1: Rat",
+    "mmWeasel00000000": "1: Weasel",
+    "mmApe00000000000": "2: Ape",
+    "mmGiantRat000000": "2: Giant Rat",
+    "mmOwl00000000000": "2: Owl",
+    "mmBaboon00000000": "3: Baboon",
+    "mmBadger00000000": "3: Badger",
+    "mmMastiff0000000": "3: Mastiff",
+    "mmAxeBeak0000000": "4: Axe Beak",
+    "mmBoar0000000000": "4: Boar",
+    "mmGoat0000000000": "4: Goat",
+    "mmBlackBear00000": "5: Black Bear",
+    "mmGiantGoat00000": "5: Giant Goat",
+    "mmPanther0000000": "5: Panther",
+    "mmGiantBadger000": "6: Giant Badger",
+    "mmGiantBoar00000": "6: Giant Boar",
+    "mmGiantWeasel000": "6: Giant Weasel",
+    "mmDireWolf000000": "7: Dire Wolf",
+    "mmGiantHyena0000": "7: Giant Hyena",
+    "mmLion0000000000": "7: Lion",
+    "mmBrownBear00000": "8: Brown Bear",
+    "mmGiantElk000000": "8: Giant Elk",
+    "mmTiger000000000": "8: Tiger"
+   }
+  },
+  {
+   "k": "battle-familiar",
+   "name": "Battle Familiar",
+   "from": [
+    {
+     "ids": [
+      "battle-familiar"
+     ],
+     "any": false,
+     "rows": [
+      "cgaSumBatFamBrut",
+      "cgaSumBatFamFlye",
+      "cgaSumBatFamStal"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "cgaSumBatFamBrut": "Brute",
+    "cgaSumBatFamFlye": "Flyer",
+    "cgaSumBatFamStal": "Stalker"
+   }
+  },
+  {
+   "k": "carpet-of-flying",
+   "name": "Carpet of Flying",
+   "from": [
+    {
+     "ids": [
+      "carpet-of-flying"
+     ],
+     "any": false,
+     "rows": [
+      "dmg3x5CarpetofFl",
+      "dmg4x6CarpetofFl",
+      "dmg5x7CarpetofFl",
+      "dmg6x9CarpetofFl"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "dmg3x5CarpetofFl": "Carpet of Flying (3 by 5 ft.)",
+    "dmg4x6CarpetofFl": "Carpet of Flying (4 by 6 ft.)",
+    "dmg5x7CarpetofFl": "Carpet of Flying (5 by 7 ft.)",
+    "dmg6x9CarpetofFl": "Carpet of Flying (6 by 9 ft.)"
+   }
+  },
+  {
+   "k": "clairvoyance",
+   "name": "Clairvoyance",
+   "from": [
+    {
+     "ids": [
+      "clairvoyance"
+     ],
+     "any": false,
+     "rows": [
+      "phbInvisibleSens"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbInvisibleSens": "Invisible Sensor"
+   }
+  },
+  {
+   "k": "conjure-animals",
+   "name": "Conjure Animals",
+   "from": [
+    {
+     "ids": [
+      "conjure-animals"
+     ],
+     "any": false,
+     "rows": [
+      "phbSpectralAnima"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbSpectralAnima": "Conjured Animals"
+   }
+  },
+  {
+   "k": "conjure-constructs",
+   "name": "Conjure Constructs",
+   "from": [
+    {
+     "ids": [
+      "conjure-constructs"
+     ],
+     "any": false,
+     "rows": [
+      "cgaSumConstrSpr0"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "cgaSumConstrSpr0": "Construct Spirits"
+   }
+  },
+  {
+   "k": "conjure-elemental",
+   "name": "Conjure Elemental",
+   "from": [
+    {
+     "ids": [
+      "conjure-elemental"
+     ],
+     "any": false,
+     "rows": [
+      "phbsplConjuredEl",
+      "phbConjuredEarth",
+      "phbConjuredFireE",
+      "phbConjuredWater"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbsplConjuredEl": "Conjured Air Elemental",
+    "phbConjuredEarth": "Conjured Earth Elemental",
+    "phbConjuredFireE": "Conjured Fire Elemental",
+    "phbConjuredWater": "Conjured Water Elemental"
+   }
+  },
+  {
+   "k": "conjure-fey",
+   "name": "Conjure Fey",
+   "from": [
+    {
+     "ids": [
+      "conjure-fey"
+     ],
+     "any": false,
+     "rows": [
+      "phbsplConjuredFe"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbsplConjuredFe": "Conjured Fey"
+   }
+  },
+  {
+   "k": "continual-flame",
+   "name": "Continual Flame",
+   "from": [
+    {
+     "ids": [
+      "continual-flame"
+     ],
+     "any": false,
+     "rows": [
+      "phbsplLight00000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbsplLight00000": "Light"
+   }
+  },
+  {
+   "k": "create-undead",
+   "name": "Create Undead",
+   "from": [
+    {
+     "ids": [
+      "create-undead"
+     ],
+     "any": false,
+     "rows": [
+      "OBujQLLPSmlJiZnL",
+      "IyIybE5t2adMEVUM",
+      "rbyp54px2D0ql4QK",
+      "t8WYD7ak07X7xpx8"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "IyIybE5t2adMEVUM": "Ghast",
+    "OBujQLLPSmlJiZnL": "Ghoul",
+    "t8WYD7ak07X7xpx8": "Mummy",
+    "rbyp54px2D0ql4QK": "Wight"
+   }
+  },
+  {
+   "k": "dancing-lights",
+   "name": "Dancing Lights",
+   "from": [
+    {
+     "ids": [
+      "dancing-lights"
+     ],
+     "any": false,
+     "rows": [
+      "phbsplTinyDancin",
+      "phbsplMediumDanc"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbsplMediumDanc": "Dancing Light (Medium)",
+    "phbsplTinyDancin": "Dancing Light (Tiny)"
+   }
+  },
+  {
+   "k": "deck-of-illusions",
+   "name": "Deck of Illusions",
+   "from": [
+    {
+     "ids": [
+      "deck-of-illusions"
+     ],
+     "any": false,
+     "rows": [
+      "dmgIllusoryCreat"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "dmgIllusoryCreat": "Illusory Creature"
+   }
+  },
+  {
+   "k": "efreeti-bottle",
+   "name": "Efreeti Bottle",
+   "from": [
+    {
+     "ids": [
+      "efreeti-bottle"
+     ],
+     "any": false,
+     "rows": [
+      "mmEfreeti0000000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "mmEfreeti0000000": "Efreeti"
+   }
+  },
+  {
+   "k": "eldritch-cannon",
+   "name": "Eldritch Cannon",
+   "from": [
+    {
+     "ids": [
+      "eldritch-cannon"
+     ],
+     "any": false,
+     "rows": [
+      "cgaSumEldCannon0"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "cgaSumEldCannon0": "Eldritch Cannon"
+   }
+  },
+  {
+   "k": "elemental-gem",
+   "name": "Elemental Gem",
+   "from": [
+    {
+     "ids": [
+      "elemental-gem"
+     ],
+     "any": false,
+     "rows": [
+      "mmAirElemental00",
+      "mmWaterElemental",
+      "mmFireElemental0",
+      "mmEarthElemental"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "mmAirElemental00": "Air Elemental",
+    "mmEarthElemental": "Earth Elemental",
+    "mmFireElemental0": "Fire Elemental",
+    "mmWaterElemental": "Water Elemental"
+   }
+  },
+  {
+   "k": "faithful-hound",
+   "name": "Faithful Hound",
+   "from": [
+    {
+     "ids": [
+      "faithful-hound",
+      "mordenkainens-faithful-hound"
+     ],
+     "any": false,
+     "rows": [
+      "phbmobFaithfulHo"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbmobFaithfulHo": "Faithful Hound"
+   }
+  },
+  {
+   "k": "figurine-of-wondrous-power-bronze-griffon",
+   "name": "Figurine of Wondrous Power (Bronze Griffon)",
+   "from": [
+    {
+     "ids": [
+      "figurine-of-wondrous-power-bronze-griffon"
+     ],
+     "any": false,
+     "rows": [
+      "mmGriffon0000000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "mmGriffon0000000": "Griffon"
+   }
+  },
+  {
+   "k": "figurine-of-wondrous-power-ebony-fly",
+   "name": "Figurine of Wondrous Power (Ebony Fly)",
+   "from": [
+    {
+     "ids": [
+      "figurine-of-wondrous-power-ebony-fly"
+     ],
+     "any": false,
+     "rows": [
+      "dmgGiantFly00000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "dmgGiantFly00000": "Giant Fly"
+   }
+  },
+  {
+   "k": "figurine-of-wondrous-power-golden-lions",
+   "name": "Figurine of Wondrous Power (Golden Lions)",
+   "from": [
+    {
+     "ids": [
+      "figurine-of-wondrous-power-golden-lions"
+     ],
+     "any": false,
+     "rows": [
+      "mmLion0000000000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "mmLion0000000000": "Lion"
+   }
+  },
+  {
+   "k": "figurine-of-wondrous-power-ivory-goats",
+   "name": "Figurine of Wondrous Power (Ivory Goats)",
+   "from": [
+    {
+     "ids": [
+      "figurine-of-wondrous-power-ivory-goats"
+     ],
+     "any": false,
+     "rows": [
+      "mmGiantGoat00000",
+      "mmRidingHorse000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "mmGiantGoat00000": "Giant Goat",
+    "mmRidingHorse000": "Riding Horse"
+   }
+  },
+  {
+   "k": "figurine-of-wondrous-power-marble-elephant",
+   "name": "Figurine of Wondrous Power (Marble Elephant)",
+   "from": [
+    {
+     "ids": [
+      "figurine-of-wondrous-power-marble-elephant"
+     ],
+     "any": false,
+     "rows": [
+      "mmElephant000000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "mmElephant000000": "Elephant"
+   }
+  },
+  {
+   "k": "figurine-of-wondrous-power-obsidian-steed",
+   "name": "Figurine of Wondrous Power (Obsidian Steed)",
+   "from": [
+    {
+     "ids": [
+      "figurine-of-wondrous-power-obsidian-steed"
+     ],
+     "any": false,
+     "rows": [
+      "mmNightmare00000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "mmNightmare00000": "Nightmare"
+   }
+  },
+  {
+   "k": "figurine-of-wondrous-power-onyx-dog",
+   "name": "Figurine of Wondrous Power (Onyx Dog)",
+   "from": [
+    {
+     "ids": [
+      "figurine-of-wondrous-power-onyx-dog"
+     ],
+     "any": false,
+     "rows": [
+      "cgaSumOnyxDog000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "cgaSumOnyxDog000": "Onyx Dog"
+   }
+  },
+  {
+   "k": "figurine-of-wondrous-power-serpentine-owl",
+   "name": "Figurine of Wondrous Power (Serpentine Owl)",
+   "from": [
+    {
+     "ids": [
+      "figurine-of-wondrous-power-serpentine-owl"
+     ],
+     "any": false,
+     "rows": [
+      "mmGiantOwl000000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "mmGiantOwl000000": "Giant Owl"
+   }
+  },
+  {
+   "k": "figurine-of-wondrous-power-silver-raven",
+   "name": "Figurine of Wondrous Power (Silver Raven)",
+   "from": [
+    {
+     "ids": [
+      "figurine-of-wondrous-power-silver-raven"
+     ],
+     "any": false,
+     "rows": [
+      "mmRaven000000000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "mmRaven000000000": "Raven"
+   }
+  },
+  {
+   "k": "find-steed",
+   "name": "Find Steed",
+   "from": [
+    {
+     "ids": [
+      "find-steed"
+     ],
+     "any": false,
+     "rows": [
+      "phbostCelestial0",
+      "phbostFey0000000",
+      "phbostFiend00000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbostCelestial0": "Celestial Steed",
+    "phbostFey0000000": "Fey Steed",
+    "phbostFiend00000": "Fiend Steed"
+   }
+  },
+  {
+   "k": "flaming-sphere",
+   "name": "Flaming Sphere",
+   "from": [
+    {
+     "ids": [
+      "flaming-sphere"
+     ],
+     "any": false,
+     "rows": [
+      "phbsplFlamingSph"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbsplFlamingSph": "Flaming Sphere"
+   }
+  },
+  {
+   "k": "tensers-floating-disk",
+   "name": "Floating Disk",
+   "from": [
+    {
+     "ids": [
+      "tensers-floating-disk",
+      "floating-disk"
+     ],
+     "any": false,
+     "rows": [
+      "phbsplFloatingDi"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbsplFloatingDi": "Floating Disk"
+   }
+  },
+  {
+   "k": "giant-insect",
+   "name": "Giant Insect",
+   "from": [
+    {
+     "ids": [
+      "giant-insect"
+     ],
+     "any": false,
+     "rows": [
+      "phbginGiantCenti",
+      "phbginGiantSpide",
+      "phbginGiantWasp0"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbginGiantCenti": "Giant Centipede",
+    "phbginGiantSpide": "Giant Spider",
+    "phbginGiantWasp0": "Giant Wasp"
+   }
+  },
+  {
+   "k": "guardian-of-faith",
+   "name": "Guardian of Faith",
+   "from": [
+    {
+     "ids": [
+      "guardian-of-faith"
+     ],
+     "any": false,
+     "rows": [
+      "phbsplGuardianof"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbsplGuardianof": "Guardian of Faith"
+   }
+  },
+  {
+   "k": "homunculus-servant",
+   "name": "Homunculus Servant",
+   "from": [
+    {
+     "ids": [
+      "homunculus-servant"
+     ],
+     "any": false,
+     "rows": [
+      "cgaSumHomunculus"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "cgaSumHomunculus": "Homunculus"
+   }
+  },
+  {
+   "k": "horn-of-valhalla",
+   "name": "Horn of Valhalla",
+   "from": [
+    {
+     "ids": [
+      "horn-of-valhalla"
+     ],
+     "any": false,
+     "rows": [
+      "mmBerserker00000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "mmBerserker00000": "Berserker"
+   }
+  },
+  {
+   "k": "mage-hand",
+   "name": "Mage Hand",
+   "from": [
+    {
+     "ids": [
+      "mage-hand"
+     ],
+     "any": false,
+     "rows": [
+      "phbsplMageHand00"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbsplMageHand00": "Mage Hand"
+   }
+  },
+  {
+   "k": "major-image",
+   "name": "Major Image",
+   "from": [
+    {
+     "ids": [
+      "major-image"
+     ],
+     "any": false,
+     "rows": [
+      "phbiluCreature00",
+      "phbiluObject0000",
+      "phbiluSensory000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbiluCreature00": "Illusory Creature",
+    "phbiluObject0000": "Illusory Object",
+    "phbiluSensory000": "Illusory Phenomenon"
+   }
+  },
+  {
+   "k": "manual-of-golems",
+   "name": "Manual of Golems",
+   "from": [
+    {
+     "ids": [
+      "manual-of-golems"
+     ],
+     "any": false,
+     "rows": [
+      "mmClayGolem00000",
+      "mmFleshGolem0000",
+      "mmIronGolem00000",
+      "mmStoneGolem0000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "mmClayGolem00000": "Clay Golem",
+    "mmFleshGolem0000": "Flesh Golem",
+    "mmIronGolem00000": "Iron Golem",
+    "mmStoneGolem0000": "Stone Golem"
+   }
+  },
+  {
+   "k": "minor-illusion",
+   "name": "Minor Illusion",
+   "from": [
+    {
+     "ids": [
+      "minor-illusion"
+     ],
+     "any": false,
+     "rows": [
+      "phbiluObject0000",
+      "phbiluSensory000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbiluObject0000": "Image",
+    "phbiluSensory000": "Sound"
+   }
+  },
+  {
+   "k": "mislead",
+   "name": "Mislead",
+   "from": [
+    {
+     "ids": [
+      "mislead"
+     ],
+     "any": false,
+     "rows": [
+      "dmgIllusoryCreat"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "dmgIllusoryCreat": "Illusory Creature"
+   }
+  },
+  {
+   "k": "phantom-steed",
+   "name": "Phantom Steed",
+   "from": [
+    {
+     "ids": [
+      "phantom-steed"
+     ],
+     "any": false,
+     "rows": [
+      "phbsumPhantomSte"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbsumPhantomSte": "Phantom Steed"
+   }
+  },
+  {
+   "k": "pipes-of-the-sewers",
+   "name": "Pipes of the Sewers",
+   "from": [
+    {
+     "ids": [
+      "pipes-of-the-sewers"
+     ],
+     "any": false,
+     "rows": [
+      "mmSwarmOfRats000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "mmSwarmOfRats000": "Swarm of Rats"
+   }
+  },
+  {
+   "k": "primal-companion",
+   "name": "Primal Companion",
+   "from": [
+    {
+     "ids": [
+      "primal-companion"
+     ],
+     "any": false,
+     "rows": [
+      "cgaSumPrimLand00",
+      "cgaSumPrimSea000",
+      "cgaSumPrimSky000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "cgaSumPrimLand00": "Beast of the Land",
+    "cgaSumPrimSea000": "Beast of the Sea",
+    "cgaSumPrimSky000": "Beast of the Sky"
+   }
+  },
+  {
+   "k": "programmed-illusion",
+   "name": "Programmed Illusion",
+   "from": [
+    {
+     "ids": [
+      "programmed-illusion"
+     ],
+     "any": false,
+     "rows": [
+      "phbiluCreature00",
+      "phbiluObject0000",
+      "phbiluSensory000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbiluCreature00": "Illusory Creature",
+    "phbiluObject0000": "Illusory Object",
+    "phbiluSensory000": "Illusory Phenomenon"
+   }
+  },
+  {
+   "k": "project-image",
+   "name": "Project Image",
+   "from": [
+    {
+     "ids": [
+      "project-image"
+     ],
+     "any": false,
+     "rows": [
+      "phbiluCreature00"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbiluCreature00": "Illusory Creature"
+   }
+  },
+  {
+   "k": "reanimated-companion",
+   "name": "Reanimated Companion",
+   "from": [
+    {
+     "ids": [
+      "reanimated-companion"
+     ],
+     "any": false,
+     "rows": [
+      "cgaSumReanimCmp0"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "cgaSumReanimCmp0": "Reanimated Companion"
+   }
+  },
+  {
+   "k": "ring-of-djinni-summoning",
+   "name": "Ring of Djinni Summoning",
+   "from": [
+    {
+     "ids": [
+      "ring-of-djinni-summoning"
+     ],
+     "any": false,
+     "rows": [
+      "mmDjinni00000000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "mmDjinni00000000": "Djinni"
+   }
+  },
+  {
+   "k": "scrying",
+   "name": "Scrying",
+   "from": [
+    {
+     "ids": [
+      "scrying"
+     ],
+     "any": false,
+     "rows": [
+      "phbInvisibleSens"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbInvisibleSens": "Invisible Sensor"
+   }
+  },
+  {
+   "k": "secret-chest",
+   "name": "Secret Chest",
+   "from": [
+    {
+     "ids": [
+      "secret-chest",
+      "leomunds-secret-chest"
+     ],
+     "any": false,
+     "rows": [
+      "phbsplSecretChes"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbsplSecretChes": "Secret Chest"
+   }
+  },
+  {
+   "k": "semblance-of-life",
+   "name": "Semblance of Life",
+   "from": [
+    {
+     "ids": [
+      "semblance-of-life"
+     ],
+     "any": false,
+     "rows": [
+      "cgaSumCelestAve0",
+      "cgaSumCelestDef0",
+      "cgaSumFiendDem00",
+      "cgaSumFiendDev00",
+      "cgaSumFiendYug00",
+      "cgaSumUndeadGho0",
+      "cgaSumUndeadPut0",
+      "cgaSumUndeadSke0"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "cgaSumCelestAve0": "Celestial Spirit (Avenger)",
+    "cgaSumCelestDef0": "Celestial Spirit (Defender)",
+    "cgaSumFiendDem00": "Fiendish Spirit (Demon)",
+    "cgaSumFiendDev00": "Fiendish Spirit (Devil)",
+    "cgaSumFiendYug00": "Fiendish Spirit (Yugoloth)",
+    "cgaSumUndeadGho0": "Undead Spirit (Ghostly)",
+    "cgaSumUndeadPut0": "Undead Spirit (Putrid)",
+    "cgaSumUndeadSke0": "Undead Spirit (Skeletal)"
+   }
+  },
+  {
+   "k": "silent-image",
+   "name": "Silent Image",
+   "from": [
+    {
+     "ids": [
+      "silent-image"
+     ],
+     "any": false,
+     "rows": [
+      "phbiluCreature00",
+      "phbiluObject0000",
+      "phbiluSensory000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbiluCreature00": "Illusory Creature",
+    "phbiluObject0000": "Illusory Object",
+    "phbiluSensory000": "Illusory Phenomenon"
+   }
+  },
+  {
+   "k": "spiritual-weapon",
+   "name": "Spiritual Weapon",
+   "from": [
+    {
+     "ids": [
+      "spiritual-weapon"
+     ],
+     "any": false,
+     "rows": [
+      "phbsplSpiritualW"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbsplSpiritualW": "Spiritual Weapon"
+   }
+  },
+  {
+   "k": "steel-defender",
+   "name": "Steel Defender",
+   "from": [
+    {
+     "ids": [
+      "steel-defender"
+     ],
+     "any": false,
+     "rows": [
+      "cgaSumSteelDef00"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "cgaSumSteelDef00": "Steel Defender"
+   }
+  },
+  {
+   "k": "summon-aberration",
+   "name": "Summon Aberration",
+   "from": [
+    {
+     "ids": [
+      "summon-aberration"
+     ],
+     "any": false,
+     "rows": [
+      "cgaSumAberrBeh00",
+      "cgaSumAberrMnd00",
+      "cgaSumAberrSla00"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "cgaSumAberrBeh00": "Beholderkin",
+    "cgaSumAberrMnd00": "Mind Flayer",
+    "cgaSumAberrSla00": "Slaad"
+   }
+  },
+  {
+   "k": "summon-beast",
+   "name": "Summon Beast",
+   "from": [
+    {
+     "ids": [
+      "summon-beast"
+     ],
+     "any": false,
+     "rows": [
+      "cgaSumBeastAir00",
+      "cgaSumBeastLand0",
+      "cgaSumBeastWater"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "cgaSumBeastAir00": "Air",
+    "cgaSumBeastLand0": "Land",
+    "cgaSumBeastWater": "Water"
+   }
+  },
+  {
+   "k": "summon-celestial",
+   "name": "Summon Celestial",
+   "from": [
+    {
+     "ids": [
+      "summon-celestial"
+     ],
+     "any": false,
+     "rows": [
+      "cgaSumCelestAve0",
+      "cgaSumCelestDef0"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "cgaSumCelestAve0": "Avenger",
+    "cgaSumCelestDef0": "Defender"
+   }
+  },
+  {
+   "k": "summon-construct",
+   "name": "Summon Construct",
+   "from": [
+    {
+     "ids": [
+      "summon-construct"
+     ],
+     "any": false,
+     "rows": [
+      "cgaSumConstCla00",
+      "cgaSumConstMet00",
+      "cgaSumConstSto00"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "cgaSumConstCla00": "Clay",
+    "cgaSumConstMet00": "Metal",
+    "cgaSumConstSto00": "Stone"
+   }
+  },
+  {
+   "k": "summon-dinosaur",
+   "name": "Summon Dinosaur",
+   "from": [
+    {
+     "ids": [
+      "summon-dinosaur"
+     ],
+     "any": false,
+     "rows": [
+      "cgaSumDinoAnkylo",
+      "cgaSumDinoTricer",
+      "cgaSumDinoTyrann"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "cgaSumDinoAnkylo": "Ankylosaur",
+    "cgaSumDinoTricer": "Triceratops",
+    "cgaSumDinoTyrann": "Tyrannosaur"
+   }
+  },
+  {
+   "k": "summon-dragon",
+   "name": "Summon Dragon",
+   "from": [
+    {
+     "ids": [
+      "summon-dragon"
+     ],
+     "any": false,
+     "rows": [
+      "phbmobDraconicSp"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbmobDraconicSp": "Draconic Spirit"
+   }
+  },
+  {
+   "k": "summon-elemental",
+   "name": "Summon Elemental",
+   "from": [
+    {
+     "ids": [
+      "summon-elemental"
+     ],
+     "any": false,
+     "rows": [
+      "cgaSumElemAir000",
+      "cgaSumElemEarth0",
+      "cgaSumElemFire00",
+      "cgaSumElemWater0"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "cgaSumElemAir000": "Air",
+    "cgaSumElemEarth0": "Earth",
+    "cgaSumElemFire00": "Fire",
+    "cgaSumElemWater0": "Water"
+   }
+  },
+  {
+   "k": "summon-fey",
+   "name": "Summon Fey",
+   "from": [
+    {
+     "ids": [
+      "summon-fey"
+     ],
+     "any": false,
+     "rows": [
+      "cgaSumFeyFuming0",
+      "cgaSumFeyMirthfu",
+      "cgaSumFeyTricksy"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "cgaSumFeyFuming0": "Fuming",
+    "cgaSumFeyMirthfu": "Mirthful",
+    "cgaSumFeyTricksy": "Tricksy"
+   }
+  },
+  {
+   "k": "summon-fiend",
+   "name": "Summon Fiend",
+   "from": [
+    {
+     "ids": [
+      "summon-fiend"
+     ],
+     "any": false,
+     "rows": [
+      "cgaSumFiendDem00",
+      "cgaSumFiendDev00",
+      "cgaSumFiendYug00"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "cgaSumFiendDem00": "Demon",
+    "cgaSumFiendDev00": "Devil",
+    "cgaSumFiendYug00": "Yugoloth"
+   }
+  },
+  {
+   "k": "summon-plant",
+   "name": "Summon Plant",
+   "from": [
+    {
+     "ids": [
+      "summon-plant"
+     ],
+     "any": false,
+     "rows": [
+      "cgaSumPlantFungu",
+      "cgaSumPlantTree0",
+      "cgaSumPlantVine0"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "cgaSumPlantFungu": "Fungus",
+    "cgaSumPlantTree0": "Tree",
+    "cgaSumPlantVine0": "Vine"
+   }
+  },
+  {
+   "k": "summon-undead",
+   "name": "Summon Undead",
+   "from": [
+    {
+     "ids": [
+      "summon-undead"
+     ],
+     "any": false,
+     "rows": [
+      "cgaSumUndeadGho0",
+      "cgaSumUndeadPut0",
+      "cgaSumUndeadSke0"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "cgaSumUndeadGho0": "Ghostly",
+    "cgaSumUndeadPut0": "Putrid",
+    "cgaSumUndeadSke0": "Skeletal"
+   }
+  },
+  {
+   "k": "unseen-servant",
+   "name": "Unseen Servant",
+   "from": [
+    {
+     "ids": [
+      "unseen-servant"
+     ],
+     "any": false,
+     "rows": [
+      "phbsplUnseenServ"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "phbsplUnseenServ": "Unseen Servant"
+   }
+  },
+  {
+   "k": "vestige-companion",
+   "name": "Vestige Companion",
+   "from": [
+    {
+     "ids": [
+      "vestige-companion"
+     ],
+     "any": false,
+     "rows": [
+      "cgaSumVestCel000",
+      "cgaSumVestFie000",
+      "cgaSumVestUnd000"
+     ],
+     "forms": []
+    }
+   ],
+   "names": {
+    "cgaSumVestCel000": "Vestige Companion (Celestial)",
+    "cgaSumVestFie000": "Vestige Companion (Fiend)",
+    "cgaSumVestUnd000": "Vestige Companion (Undead)"
+   }
+  }
+ ]
+}

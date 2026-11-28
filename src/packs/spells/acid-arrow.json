@@ -295,8 +295,11 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: on a hit, the lingering 2d4 Acid (+1d4 per slot level above 2nd) is dealt at the end of the target's next turn."
+        "version": "1.0.1",
+        "notes": "Champions Guild Automation: on a hit, the lingering 2d4 Acid (+1d4 per slot level above 2nd) is dealt at the end of the target's next turn.",
+        "aliases": [
+          "melfs-acid-arrow"
+        ]
       }
     }
   }
