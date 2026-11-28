@@ -65,6 +65,9 @@ function prepareItem(file, raw, seenIds, seenKeys) {
   const version = item.flags?.cat?.automation?.version;
   if (!version) err(rel, "missing flags.cat.automation.version - CAT uses it to mark actor items out of date");
 
+  // CAT copies it onto loose items, which then vanish from the character's inventory.
+  if (item.system?.container) err(rel, `system.container must be empty (it is "${item.system.container}")`);
+
   for (const [k, a] of Object.entries(item.system?.activities ?? {})) {
     if (!ID_RE.test(k) || a._id !== k) err(rel, `activity key "${k}" must equal its _id and be 16 letters/digits`);
   }

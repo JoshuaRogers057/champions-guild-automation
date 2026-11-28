@@ -23,7 +23,7 @@
     "unidentified": {
       "description": ""
     },
-    "container": "phbagEntertainer",
+    "container": null,
     "quantity": 3,
     "weight": {
       "value": 4,
@@ -75,7 +75,7 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: the dnd5e 2024 compendium item (icon and rules data); nothing extra to automate."
       }
     }
