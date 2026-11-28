@@ -3,6 +3,25 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.48.2
+
+- **Limited-use spells stay limited after Mass Apply.** CAT keeps a spell's uses but replaces its activities, which hold
+  the step that spends one, so free castings (Fey-Touched, Shadow-Touched, species spells, magic-item spells) could be
+  cast without limit. It happened with every source, midi-qol's items included. The step is now carried over when
+  Mass Apply or Update replaces a spell. At-will and innate spells with uses that recharge, but nothing that spent
+  them (some CPR and imported spells), get it too. Spells cast with slots that also have a separate free casting are
+  left alone, so their normal castings don't cost a use.
+- **Gear no longer disappears into a container the character doesn't have.** Bedroll, Bell, Blanket, Costume, Crowbar,
+  Rope and Tinderbox (all 1.0.1) carried a leftover container id, which CAT put on loose items. Loose items now stay
+  loose whichever source is applied, and the build refuses an item with a container.
+- The first time a GM loads each world, characters that already had either problem are repaired, and the GM gets a
+  whisper listing what changed. No Mass Apply needed for that.
+- **Mist Walk and Reassert Honor** now also find a damaged creature when midi reports it by its actor instead of its
+  token. Before, that creature was skipped. (Checked against Foundry's code, not played through.)
+- New script `scripts/apply-fixes.js`. Tested on Foundry 14.371, dnd5e 6.1.2, midi-qol 14.7.1 and CAT 0.1.10 with
+  exported player characters: spells refuse a second casting, a Long Rest restores them, re-applying doesn't double
+  the cost, and Wrathful Smite's repeat save costs nothing.
+
 ## 0.48.1
 
 - **Saving throw cards** set to *Condensed* now stays condensed. midi-qol 14.7 added its own world setting, *Chat card
