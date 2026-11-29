@@ -57,6 +57,8 @@ function prepareItem(file, raw, seenIds, seenKeys) {
   if (!item.type) err(rel, "missing type");
   const identifier = item.system?.identifier;
   if (!identifier) err(rel, "missing system.identifier - CAT matches actor items by it");
+  if (item.system?.source?.rules === "2014") err(rel, "2014 rules - the guild uses 2024 content only");
+  for (const m of JSON.stringify(item).matchAll(/Compendium\.dnd5e\.(spells|items|monsters|classes|subclasses|classfeatures|races|backgrounds|monsterfeatures|tradegoods|rules|tables|heroes)\./g)) err(rel, `links to the 2014 pack dnd5e.${m[1]} - use its 2024 counterpart`);
   const rules = item.system?.source?.rules || "2024";
   // CAT keeps same-identifier automations apart by flags.cat.automation.sourceType (e.g. "race:changeling").
   const key = `${item.type}|${identifier}|${rules}|${item.flags?.cat?.automation?.sourceType ?? ""}`;

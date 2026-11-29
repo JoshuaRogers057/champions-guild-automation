@@ -1132,19 +1132,19 @@
      ],
      "any": false,
      "rows": [
-      "OBujQLLPSmlJiZnL",
-      "IyIybE5t2adMEVUM",
-      "rbyp54px2D0ql4QK",
-      "t8WYD7ak07X7xpx8"
+      "mmGhoul000000000",
+      "mmGhast000000000",
+      "mmWight000000000",
+      "mmMummy000000000"
      ],
      "forms": []
     }
    ],
    "names": {
-    "IyIybE5t2adMEVUM": "Ghast",
-    "OBujQLLPSmlJiZnL": "Ghoul",
-    "t8WYD7ak07X7xpx8": "Mummy",
-    "rbyp54px2D0ql4QK": "Wight"
+    "mmGhast000000000": "Ghast",
+    "mmGhoul000000000": "Ghoul",
+    "mmMummy000000000": "Mummy",
+    "mmWight000000000": "Wight"
    }
   },
   {

@@ -5,6 +5,8 @@
 // lacks is filled in here, so there is only one set of items and one download.
 // See the README ("Supported versions") before using anything newer than these in an item or a rule.
 
+import { isLegacyLink, modernRules, modernUuid } from "./only-2024.js";
+
 const MODULE_ID = "champions-guild-automation";
 
 // The newest Foundry build that every supported host runs. Exports are stamped with it at most.
@@ -77,32 +79,18 @@ const SUBCLASS_RENAMED = {
   "subclass:fiend": "subclass:fiend-patron"
 };
 
-const LEGACY_SPELLS = "Compendium.dnd5e.spells.";
-let spells24 = null; // spell identifier -> its 2024 compendium uuid
-async function modernSpell(identifier) {
-  if (!spells24) {
-    const index = await game.packs.get("dnd5e.spells24")?.getIndex({ fields: ["system.identifier"] });
-    spells24 = new Map((index ?? []).map((e) => [e.system?.identifier || e.name.slugify({ strict: true }), e.uuid]));
-  }
-  return spells24.get(identifier);
-}
-
 Hooks.once("catReady", () => {
   const { itemUtils, compendiumUtils } = globalThis.cat?.utils ?? {};
   if (itemUtils?.getAdvancementSourceKey) {
     const original = itemUtils.getAdvancementSourceKey;
     itemUtils.getAdvancementSourceKey = (...args) => { const key = original(...args); return SUBCLASS_RENAMED[key] ?? key; };
   }
-  // When CAT replaces an item that casts spells, it looks each spell up again in its Spell Compendiums. Their default
-  // order puts the 2014 spells before the 2024 ones, so a Ring of Jumping went from 2024 Jump to 2014 Jump, which has
-  // none of our automation. (With CAT 0.1.11 the changed link also cut the item off from its spell.) In a world on the
-  // 2024 rules, a 2014 result is swapped for the 2024 spell; any other choice of compendium is left alone.
+  // See only-2024.js: an item CAT replaces is never relinked to a 2014 spell.
   if (compendiumUtils?.getSpellUuid) {
     const original = compendiumUtils.getSpellUuid;
     compendiumUtils.getSpellUuid = async (identifier, options) => {
       const uuid = await original(identifier, options);
-      if (options?.packIds?.length || !uuid?.startsWith(LEGACY_SPELLS) || game.settings.get("dnd5e", "rulesVersion") !== "modern") return uuid;
-      return (await modernSpell(identifier)) ?? uuid;
+      return isLegacyLink(uuid) && modernRules() && !options?.packIds?.length ? modernUuid(uuid) : uuid;
     };
   }
 });

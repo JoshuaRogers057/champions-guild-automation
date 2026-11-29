@@ -3,6 +3,24 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.53.0
+
+**2024 content only.** Nothing the module ships, or that CAT looks up for it, leads to the 2014 SRD any more. New script
+`scripts/only-2024.js`. All of this is for worlds on the 2024 rules; a world set to Legacy is left alone.
+
+- **Characters that already had the problem are repaired**, once per world, the first time a GM loads it: items CAT applied
+  that were linked to 2014 spells (or Create Undead's 2014 creatures) are moved to the 2024 ones, on characters, NPCs and
+  unlinked tokens. The GM gets a whisper listing them; run Mass Apply on those once, so the spells get their automation.
+  Items CAT didn't apply (a GM's own) aren't touched.
+- **CAT's compendium lists**: the 2014 spells, gear, trade goods and monsters are switched off, once per world, so CAT's
+  creature and spell pickers offer 2024 only. A GM who turns one back on keeps it.
+- **Create Undead** (1.0.1) summons the 2024 Ghoul, Ghast, Wight and Mummy. Pictures saved for the old ones carry over.
+- Links in Awaken, Criminal and Robe of Useful Items, the Enspelled items' spell search and the website fill-in no longer
+  use 2014 entries.
+- The build refuses items with 2014 rules or links to dnd5e's 2014 compendiums.
+
+Tested on 14.370 with dnd5e 6.0.6, 14.370 with 6.1.2, and 14.371 with 6.1.2 and CAT 0.1.11.
+
 ## 0.52.0
 
 **One module for both version sets** (see "Supported versions" in the README): Foundry 14.370 and 14.371, with dnd5e 6.1,

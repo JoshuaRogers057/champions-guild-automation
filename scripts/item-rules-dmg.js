@@ -88,7 +88,7 @@ const ENSPELL_TABLE = [[13, 5, "uncommon"], [13, 5, "uncommon"], [13, 5, "rare"]
 async function findSpell(name) {
   const n = String(name ?? "").trim().toLowerCase();
   if (!n) return null;
-  for (const id of [`${MODULE_ID}.cga-spells`, "dnd5e.spells24", "dnd5e.spells"]) {
+  for (const id of [`${MODULE_ID}.cga-spells`, "dnd5e.spells24"]) {
     const pack = game.packs.get(id);
     const hit = pack && (await pack.getIndex()).find((e) => e.name.toLowerCase() === n);
     if (hit) return pack.getDocument(hit._id);

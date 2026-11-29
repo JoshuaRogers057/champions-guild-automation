@@ -132,7 +132,7 @@
             "count": "@item.level - 3",
             "name": "",
             "_id": "AD8SieTZpNO367vu",
-            "uuid": "Compendium.dnd5e.monsters.Actor.OBujQLLPSmlJiZnL",
+            "uuid": "Compendium.dnd5e.actors24.Actor.mmGhoul000000000",
             "level": {
               "min": null,
               "max": null
@@ -142,7 +142,7 @@
             "count": "@item.level - 6",
             "name": "",
             "_id": "wxjtP08Cq6Qx4DNt",
-            "uuid": "Compendium.dnd5e.monsters.Actor.IyIybE5t2adMEVUM",
+            "uuid": "Compendium.dnd5e.actors24.Actor.mmGhast000000000",
             "level": {
               "min": 8,
               "max": null
@@ -152,7 +152,7 @@
             "count": "@item.level - 6",
             "name": "",
             "_id": "1VEmzIL2JMUEG9aD",
-            "uuid": "Compendium.dnd5e.monsters.Actor.rbyp54px2D0ql4QK",
+            "uuid": "Compendium.dnd5e.actors24.Actor.mmWight000000000",
             "level": {
               "min": 8,
               "max": null
@@ -162,7 +162,7 @@
             "count": "2",
             "name": "",
             "_id": "oegT9SQrB7ZuMGie",
-            "uuid": "Compendium.dnd5e.monsters.Actor.t8WYD7ak07X7xpx8",
+            "uuid": "Compendium.dnd5e.actors24.Actor.mmMummy000000000",
             "level": {
               "min": 9,
               "max": null
@@ -310,7 +310,7 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: animates ghouls (more powerful undead with higher slots) under your control for 24 hours."
       }
     }

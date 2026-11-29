@@ -20,9 +20,9 @@ const FAMILIARS = new Set(["find-familiar", "wild-companion", "pact-of-the-chain
 const slug = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/['’‘"]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const last = (uuid) => String(uuid).split(".").pop();
 
-// The creatures: dnd5e's two SRD packs (read from a copy, a pack can only be open once) and our own.
+// The creatures: dnd5e's 2024 SRD pack (read from a copy, a pack can only be open once) and our own.
 const creatures = new Map();
-for (const pack of ["monsters", "actors24"]) {
+for (const pack of ["actors24"]) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "cga-cat-"));
   fs.cpSync(path.join(DND5E, "packs", pack), tmp, { recursive: true });
   fs.rmSync(path.join(tmp, "LOCK"), { force: true });

@@ -122,7 +122,8 @@ async function lookups() {
     const pack = game.packs.get(id);
     byIdent[key] = {};
     if (!pack) continue;
-    for (const e of await pack.getIndex({ fields: ["system.identifier", "system.requirements", "system.type", "img"] })) {
+    for (const e of await pack.getIndex({ fields: ["system.identifier", "system.requirements", "system.type", "system.source.rules", "img"] })) {
+      if (e.system?.source?.rules === "2014") continue; // dnd5e left a few 2014 entries in its 2024 equipment
       const ident = e.system?.identifier || slug(e.name);
       const entry = { ...e, uuid: e.uuid ?? `Compendium.${id}.Item.${e._id}` };
       (byIdent[key][ident] ??= []).push(entry);

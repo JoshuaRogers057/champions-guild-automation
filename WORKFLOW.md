@@ -19,7 +19,7 @@
 3. **Required on every item:**
    - `_id`: 16 letters/digits, unique in the module. Convention: `cga` + 3-letter type + name, e.g. `cgaSplEldritchBl`.
    - `system.identifier`: must match the identifier CAT sees on actor items (e.g. `eldritch-blast`). CAT matches on it.
-   - `system.source.rules`: `"2024"` or `"2014"`.
+   - `system.source.rules`: `"2024"`. The build refuses 2014 rules and links into dnd5e's 2014 compendiums.
    - `flags.cat.automation.version`: start at `1.0.0` and bump it on every change.
    - Optional: `flags.cat.automation.notes` is shown in CAT's UI.
    - No rules text is needed. CAT keeps the actor's own description, name, prepared state and uses when it applies

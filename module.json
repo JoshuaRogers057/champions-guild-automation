@@ -13,6 +13,7 @@
   },
   "socket": true,
   "esmodules": [
+    "scripts/only-2024.js",
     "scripts/compat.js",
     "scripts/main.js",
     "scripts/apply-fixes.js",

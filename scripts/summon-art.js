@@ -57,9 +57,11 @@ const sourceKey = (actor) => lastPart(actor?._stats?.compendiumSource ?? actor?.
 const byRating = (activity) => activity?.summon?.mode === "cr";
 const creatureKey = (activity, profile, actor) => (!byRating(activity) && profile?.uuid ? lastPart(profile.uuid) : sourceKey(actor));
 
+// Create Undead's creatures as they were until 0.53 (2014 ones): pictures saved for them belong to the 2024 ones now.
+const CREATURE_2024 = { OBujQLLPSmlJiZnL: "mmGhoul000000000", IyIybE5t2adMEVUM: "mmGhast000000000", rbyp54px2D0ql4QK: "mmWight000000000", t8WYD7ak07X7xpx8: "mmMummy000000000" };
 export function getArt(actor) {
   const art = home(actor)?.getFlag?.(MODULE_ID, FLAG);
-  return Array.isArray(art) ? art.filter((e) => e?.k && e.c && Array.isArray(e.looks)).map((e) => ({ ...e, k: canonKey(e.k) })) : [];
+  return Array.isArray(art) ? art.filter((e) => e?.k && e.c && Array.isArray(e.looks)).map((e) => ({ ...e, k: canonKey(e.k), c: CREATURE_2024[e.c] ?? e.c })) : [];
 }
 const looksFor = (actor, k, c) => getArt(actor).find((e) => e.k === k && e.c === c)?.looks ?? [];
 const nameOf = (c) => game.packs.get("dnd5e.actors24")?.index.get(c)?.name ?? game.packs.get("dnd5e.monsters")?.index.get(c)?.name ?? game.actors.get(c)?.name ?? null;
