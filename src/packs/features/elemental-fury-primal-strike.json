@@ -98,8 +98,12 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: Once per turn weapon/Wild Shape hit: +1d8/2d8 elemental (prompt)."
+        "version": "1.0.1",
+        "notes": "Champions Guild Automation: Once per turn weapon/Wild Shape hit: +1d8/2d8 elemental (prompt).",
+        "aliases": [
+          "primal-strike"
+        ],
+        "sourceType": "class:druid"
       }
     }
   },

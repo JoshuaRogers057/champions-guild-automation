@@ -73,6 +73,38 @@ Hooks.on("preUpdateItem", (item, changes, options) => {
   } catch (err) { console.warn(`${MODULE_ID} | couldn't keep ${item?.name}'s uses or container`, err); }
 });
 
+// 3. CAT 0.1.11 replaces all of an actor's items in one update. dnd5e then deletes the copy of an item's spell whose link
+//    changed, once per item in that update, so every time after the first fails before the new copy is made. The spell
+//    still casts, but is missing from the spellbook until then. Once the update has settled, make what's missing.
+const settling = new Map(); // actor uuid -> timeout
+function settle(actor) {
+  clearTimeout(settling.get(actor.uuid));
+  settling.set(actor.uuid, setTimeout(() => {
+    settling.delete(actor.uuid);
+    restoreItemSpells(actor).catch((err) => console.warn(`${MODULE_ID} | couldn't restore ${actor.name}'s item spells`, err));
+  }, 5000));
+}
+Hooks.on("updateItem", (item, changes, options, userId) => {
+  if (userId !== game.user.id || !(item.parent instanceof Actor)) return;
+  if (settling.has(item.parent.uuid) || (options?.recursive === false && changes?.flags?.cat?.automation?.source)) settle(item.parent);
+});
+// dnd5e makes the copies itself, one item at a time, and a copy made twice would be listed twice: wait until it's done.
+for (const hook of ["createItem", "deleteItem"]) Hooks.on(hook, (item) => { if (item.parent instanceof Actor && settling.has(item.parent.uuid)) settle(item.parent); });
+
+/** Make the actor's copies of the spells its items cast, where they're missing. */
+export async function restoreItemSpells(actor) {
+  const missing = [];
+  for (const item of actor.items) {
+    for (const activity of item.system.activities?.getByType?.("cast") ?? []) {
+      if (!activity.cachedSpell && activity.spell?.uuid) missing.push(await activity.getCachedSpellData().catch(() => null));
+    }
+  }
+  const data = missing.filter((d) => d && !actor.items.some((i) => i.flags.dnd5e?.cachedFor === d.flags?.dnd5e?.cachedFor
+    && i._stats?.compendiumSource === d._stats?.compendiumSource)); // not made meanwhile
+  if (data.length) await actor.createEmbeddedDocuments("Item", data);
+  return data.length;
+}
+
 /** The update that repairs an item applied by an earlier version, or null. */
 export function repairUpdate(item) {
   if (!item.flags?.cat?.automation?.source) return null;

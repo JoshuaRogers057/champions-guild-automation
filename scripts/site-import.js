@@ -385,6 +385,9 @@ async function addChoices(actor) {
           out.push(`removed options not picked: ${drop.map((i) => i.name).join(", ")}`);
         }
       }
+      // dnd5e 6.0's name for a trait the site exports under the 6.1 one.
+      const twin = lineage.findIndex((e) => e.system?.identifier === "gnomish-lineage-rock");
+      if (twin >= 0 && actor.items.some((i) => i.system.identifier === "rock-gnome")) lineage.splice(twin, 1);
       const added = await addFrom(actor, lineage, `${species} (${choice})`);
       if (added.length) out.push(`${species} lineage: ${added.join(", ")}`);
       // Shifter options are module rules that look for the trait by name.

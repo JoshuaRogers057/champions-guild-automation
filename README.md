@@ -3,7 +3,20 @@
 Fixes and additions for **Coven's Automation Toolkit (CAT)** on Foundry v14 / dnd5e 6. Covers spells, class features
 and items that CAT and its sources are missing or get wrong.
 
-Requires: Foundry v14 (verified 14.371), dnd5e 6.1+ (verified 6.1.2), CAT 0.1.9+, midi-qol 14.7+, DAE 14.6.10+, lib-wrapper, socketlib.
+## Supported versions
+
+One download works on both sets. Don't mix the columns: midi-qol, CAT and Tidy each belong with one dnd5e version.
+
+| | Newest | Older (dnd5e 6.0) |
+| --- | --- | --- |
+| Foundry | 14.370 or 14.371 | 14.370 |
+| dnd5e | 6.1.x (tested 6.1.2) | 6.0.6 |
+| midi-qol | 14.7+ (tested 14.7.1) | 14.6.8+ (tested 14.6.15) |
+| DAE | 14.6.10+ | 14.6.7+ (tested 14.6.10) |
+| CAT | 0.1.9+ (tested 0.1.10 and 0.1.11) | 0.1.8 |
+
+lib-wrapper and socketlib are needed on both. The Forge currently stops at Foundry 14.370, which runs either column.
+**Export Data** on 14.371 marks the file so that 14.370 can import it.
 
 ## For DMs: install (once)
 

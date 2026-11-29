@@ -98,8 +98,12 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: +WIS to Cleric cantrip damage."
+        "version": "1.0.1",
+        "notes": "Champions Guild Automation: +WIS to Cleric cantrip damage.",
+        "aliases": [
+          "potent-spellcasting"
+        ],
+        "sourceType": "class:cleric"
       }
     }
   },

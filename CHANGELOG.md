@@ -3,6 +3,32 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.52.0
+
+**One module for both version sets** (see "Supported versions" in the README): Foundry 14.370 and 14.371, with dnd5e 6.1,
+midi-qol 14.7, DAE 14.6.10 and CAT 0.1.9+, or with dnd5e 6.0.6, midi-qol 14.6.8+, DAE 14.6.7+ and CAT 0.1.8. The Forge
+stops at 14.370 for now; nobody has to update anything else for this release.
+
+- **dnd5e 6.0**: effects that ignore Resistance or Immunity (Elemental Adept, Grave Touched, Poisoner, Vorpal Sword and
+  others) work on 6.0, which doesn't know 6.1's rules for them (new `scripts/compat.js`).
+- **Characters made on dnd5e 6.0**: 6.1 renamed eight subclasses' identifiers ("devotion" is now "oath-devotion"). Features
+  of those subclasses are offered our automations under either name, also in a world that has since been updated.
+- **Exports**: Export Data on 14.371 marks the file as 14.370, so The Forge can import it. Foundry refuses a file from a
+  newer build otherwise.
+- **Magic items' spells**: CAT relinked them to the 2014 spells when it replaced an item, because its default Spell
+  Compendium order puts those first. In a world on the 2024 rules they're now linked to the 2024 spells. Items that were
+  applied before keep their link until they're applied again.
+- **CAT 0.1.11**: an item's spells could go missing from the spellbook after its all-at-once Mass Apply. They're put back.
+- **Blessed Strikes and Elemental Fury** (1.0.1): all four options got nothing on characters built with dnd5e 6.1, which
+  shortened their identifiers. Mass Apply offers them now.
+- **Efreeti Bottle** (1.0.1): its link to the Efreeti was broken.
+- **Website import on dnd5e 6.0**: a Rock Gnome no longer gets a second, empty lineage trait.
+- Known difference on dnd5e 6.0: Antimagic Field places its area but doesn't apply the Antimagic condition, which is new in
+  dnd5e 6.1.
+
+Tested by using all 1,118 items that do something on three setups with the same dice (14.370 with dnd5e 6.0.6, 14.370 with
+6.1.2 and 14.371 with 6.1.2 and CAT 0.1.11), by importing and Mass Applying website characters on each, and as a player.
+
 ## 0.51.0
 
 - **Summon Art from the website**: pictures a player sets on their character's Foundry art page come along with the
