@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-11-30",
  "feats": [
   {
    "group": "Origin",
@@ -576,6 +576,15 @@
    "priority": 1,
    "note": "Heavy Weapon Mastery: +PB damage when you hit with a Heavy weapon on your turn. Hew: after a melee crit or dropping a creature to 0 HP, offer a Bonus Action attack with the same weapon",
    "identifier": "great-weapon-master"
+  },
+  {
+   "group": "General",
+   "name": "Gunner",
+   "source": "Custom",
+   "category": "done",
+   "priority": 2,
+   "note": "CGA item (Mass Apply) since v0.54.0: the guild's custom feat (Allowed & Modified Sources page). No Disadvantage on firearm attacks with an enemy within 5 ft; works alongside Crossbow Expert, Sharpshooter and Spell Sniper. Loading isn't enforced by Foundry",
+   "identifier": "gunner"
   },
   {
    "group": "General",

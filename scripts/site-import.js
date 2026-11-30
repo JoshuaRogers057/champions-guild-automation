@@ -45,6 +45,31 @@ const SRD_SPELLS = {
   "mordenkainens-sword": "arcane-sword",
   "tashas-hideous-laughter": "hideous-laughter"
 };
+// Heroes of Faerûn feats under their Eryndor names. Our automations and rules know the book's name, so the character's
+// feat gets that identifier; it keeps its Eryndor name.
+export const ERYNDOR_FEATS = {
+  "cult-of-the-scale-initiate": "cult-of-the-dragon-initiate",
+  "verdant-accord-fledgling": "emerald-enclave-fledgling",
+  "faction-agent": "harper-agent",
+  "house-agent": "lords-alliance-agent",
+  "knightly-order-rook": "purple-dragon-rook",
+  "tyro-of-the-radiant-accord": "tyro-of-the-gauntlet",
+  "velvet-ledger-ruffian": "zhentarim-ruffian",
+  "faction-teamwork": "harper-teamwork",
+  "knightly-commandant": "purple-dragon-commandant",
+  "velvet-ledger-tactics": "zhentarim-tactics",
+  "radiant-accords-resilience": "orders-resilience"
+};
+// The identifier without the hint in brackets: "Faction Agent (Harper)" is faction-agent, or faction-agent-harper when
+// the item was made by hand.
+const eryndorFeat = (item) => item.type === "feat" && ["feat", "", undefined].includes(item.system.type?.value)
+  ? ERYNDOR_FEATS[item.system.identifier] ?? ERYNDOR_FEATS[slug(String(item.name).replace(/\s*\(.*$/, ""))] : undefined;
+/** Give the actor's Eryndor-named feats the book's identifier. Returns their names. */
+export async function renameFeats(actor) {
+  const hits = actor.items.filter((i) => eryndorFeat(i) && eryndorFeat(i) !== i.system.identifier);
+  if (hits.length) await actor.updateEmbeddedDocuments("Item", hits.map((i) => ({ _id: i.id, "system.identifier": eryndorFeat(i) })), { cgaSiteFill: true });
+  return hits.map((i) => i.name);
+}
 function canonicalIdent(item) {
   const id = item.system.identifier || slug(item.name);
   const kind = item.type === "weapon" ? "weapon"
@@ -122,7 +147,7 @@ async function lookups() {
     const pack = game.packs.get(id);
     byIdent[key] = {};
     if (!pack) continue;
-    for (const e of await pack.getIndex({ fields: ["system.identifier", "system.requirements", "system.type", "system.source.rules", "img"] })) {
+    for (const e of await pack.getIndex({ fields: ["system.identifier", "system.requirements", "system.type", "system.source", "img"] })) { // (asking for system.source.rules throws: dnd5e already indexes system.source)
       if (e.system?.source?.rules === "2014") continue; // dnd5e left a few 2014 entries in its 2024 equipment
       const ident = e.system?.identifier || slug(e.name);
       const entry = { ...e, uuid: e.uuid ?? `Compendium.${id}.Item.${e._id}` };
@@ -327,14 +352,16 @@ async function addFrom(actor, entries, siteKey) {
   return data.map((d) => d.name.replace(/^.*?:\s*/, ""));
 }
 
+// What the player picked. The website's note is lost if Mass Apply replaced the item first, but its text keeps it too.
+const choiceOf = (item) => siteFlag(item)?.choice ?? (/<strong>Chosen:<\/strong>\s*([^<]+)/i.exec(item.system.description?.value ?? "")?.[1]?.trim() || undefined);
 async function addChoices(actor) {
   const { byIdent } = await lookups();
   const out = [];
   const all = (key) => Object.values(byIdent[key] ?? {}).flat();
   // Metamagic, Eldritch Invocations, Fighting Style: option items named in the feature's chosen text.
-  for (const feat of actor.items.filter((i) => OPTION_SOURCES[i.system.identifier] && siteFlag(i)?.choice)) {
+  for (const feat of actor.items.filter((i) => OPTION_SOURCES[i.system.identifier] && choiceOf(i))) {
     const { subtype } = OPTION_SOURCES[feat.system.identifier];
-    const text = words(siteFlag(feat).choice);
+    const text = words(choiceOf(feat));
     const pool = [...all("cga"), ...all("classes"), ...all("feats")].filter((e) => e.type === "feat" && e.system?.type?.subtype === subtype);
     const seen = new Set();
     const picked = pool.filter((e) => {
@@ -348,9 +375,9 @@ async function addChoices(actor) {
     if (added.length) out.push(`${feat.name}: ${added.join(", ")}`);
   }
   // Weapon Mastery: the weapons named become the character's mastery list.
-  const wm = actor.items.filter((i) => i.system.identifier === "weapon-mastery" && siteFlag(i)?.choice);
+  const wm = actor.items.filter((i) => i.system.identifier === "weapon-mastery" && choiceOf(i));
   if (wm.length) {
-    let text = letters(wm.map((i) => siteFlag(i).choice).join(" ")).replace(/crossbowhand/g, "handcrossbow").replace(/crossbowlight/g, "lightcrossbow").replace(/crossbowheavy/g, "heavycrossbow");
+    let text = letters(wm.map((i) => choiceOf(i)).join(" ")).replace(/crossbowhand/g, "handcrossbow").replace(/crossbowlight/g, "lightcrossbow").replace(/crossbowheavy/g, "heavycrossbow");
     const keys = Object.keys(CONFIG.DND5E.weaponIds ?? {}).sort((a, b) => b.length - a.length);
     const found = [];
     for (const k of keys) if (text.includes(k)) { found.push(k); text = text.split(k).join(" "); }
@@ -364,7 +391,7 @@ async function addChoices(actor) {
   const race = actor.items.find((i) => i.type === "race");
   if (race) {
     const species = race.name;
-    const choice = siteFlag(race)?.choice ?? /<strong>Chosen:<\/strong>\s*([^<]+)/i.exec(race.system.description?.value ?? "")?.[1]?.trim() ?? "";
+    const choice = choiceOf(race) ?? "";
     if (choice) {
       const rx = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const key = choice.replace(new RegExp(`\\b(${rx(species)}|giant|elf|gnome)\\b`, "ig"), "").trim();
@@ -379,7 +406,7 @@ async function addChoices(actor) {
       const opts = SPECIES_OPTIONS[slug(species)];
       const picked = opts?.[slug(choice).split("-")[0]];
       if (opts && picked) {
-        const drop = actor.items.filter((i) => i.type === "feat" && siteFlag(i)?.kind === "species-feature"
+        const drop = actor.items.filter((i) => i.type === "feat" && (siteFlag(i)?.kind === "species-feature" || i.flags?.cat?.automation?.source)
           && Object.values(opts).some((p) => p !== picked && (i.system.identifier ?? "").startsWith(p)));
         if (drop.length) {
           await actor.deleteEmbeddedDocuments("Item", drop.map((i) => i.id), { cgaSiteFill: true });
@@ -416,6 +443,7 @@ export async function fillSiteItems(actor, { quiet = false } = {}) {
   running.add(actor.uuid);
   const filled = [], missing = [];
   try {
+    await renameFeats(actor);
     const { scales, classIdent } = await lookups();
     // Class and subclass scale values, and dnd5e's identifier (oath-devotion for "Oath of Devotion"), which its
     // features' @scale formulas use.
@@ -540,9 +568,24 @@ Hooks.on("renderActorSheetV2", (app) => {
   if (actor?.type !== "character" || !shouldRun(actor) || !needsFill(actor)) return;
   fillSiteItems(actor);
 });
+// A feat added by hand or dropped onto the sheet.
+Hooks.on("preCreateItem", (item) => {
+  const ident = item.parent instanceof Actor ? eryndorFeat(item) : undefined;
+  if (ident && ident !== item.system.identifier) item.updateSource({ "system.identifier": ident });
+});
 // Import Data runs without hooks, so also check characters that are already open or get updated.
 Hooks.on("updateActor", (actor) => { if (actor?.type === "character" && actor.sheet?.rendered && shouldRun(actor) && needsFill(actor)) fillSiteItems(actor); });
 Hooks.once("ready", () => {
   const mod = game.modules.get(MODULE_ID);
   mod.api = Object.assign(mod.api ?? {}, { fillSiteItems });
+  // Characters imported before the Eryndor names were known. (A feat taken later is caught as it's added, below.)
+  if (game.users.activeGM?.isSelf) {
+    (async () => {
+      for (const actor of game.actors) if (actor.type === "character") {
+        const done = await renameFeats(actor);
+        if (done.length) ChatMessage.create({ speaker: { alias: mod.title }, whisper: game.users.filter((u) => u.isGM).map((u) => u.id),
+          content: `<p><strong>${foundry.utils.escapeHTML(actor.name)}</strong>: ${foundry.utils.escapeHTML(done.join(", "))} can be automated now. Run <strong>Mass Apply</strong> on this character once.</p>` });
+      }
+    })().catch((err) => console.warn(`${MODULE_ID} | renaming Eryndor feats failed`, err));
+  }
 });

@@ -1,0 +1,108 @@
+{
+  "name": "Gunner",
+  "type": "feat",
+  "_id": "cgaFtGunner00000",
+  "img": "icons/weapons/guns/gun-pistol-flintlock.webp",
+  "system": {
+    "description": {
+      "value": "<p><em>Champions Guild Automation:</em> Being within 5 feet of an enemy doesn't give your firearm attacks Disadvantage. Ignoring the Loading property is up to you (Foundry doesn't enforce it).</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "Champions Guild Automation",
+      "book": "",
+      "page": "",
+      "license": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identifier": "gunner",
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {},
+    "advancement": {},
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    }
+  },
+  "effects": [
+    {
+      "_id": "cgaGunnerFx00000",
+      "name": "Gunner",
+      "img": "icons/weapons/guns/gun-pistol-flintlock.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "description": "",
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "statuses": [],
+      "showIcon": 0,
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.ignoreNearbyFoes",
+            "value": "(activity?.actionType === \"rwak\" && items.some((i) => i.identifier === \"sharpshooter\")) || (activity?.actionType === \"rsak\" && items.some((i) => i.identifier === \"spell-sniper\")) || (/crossbow/.test(workflow?.item?.system?.type?.baseItem ?? \"\") && items.some((i) => i.identifier === \"crossbow-expert\")) || ((workflow?.item?.system?.properties?.has?.(\"fir\") || /pistol|musket|revolver|rifle|shotgun|blunderbuss/.test((workflow?.item?.system?.type?.baseItem ?? \"\") + \" \" + (workflow?.item?.identifier ?? \"\"))) && items.some((i) => i.identifier === \"gunner\"))",
+            "priority": 21,
+            "type": "override",
+            "phase": "initial",
+            "_id": "cgaFtChgGunner00",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "flags": {
+        "dae": {
+          "specialDuration": [],
+          "stackable": "noneName",
+          "transfer": true,
+          "showIcon": false
+        }
+      },
+      "start": null,
+      "origin": null,
+      "tint": "#ffffff",
+      "folder": null,
+      "sort": 0
+    }
+  ],
+  "flags": {
+    "midi-qol": {},
+    "dnd5e": {},
+    "cat": {
+      "automation": {
+        "version": "1.0.0",
+        "notes": "Champions Guild Automation: No Disadvantage on firearm attacks with an enemy within 5 ft. Loading isn't enforced by Foundry."
+      }
+    }
+  }
+}

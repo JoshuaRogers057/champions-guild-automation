@@ -1,7 +1,7 @@
 # Champions Guild Automation - feat tracker (2024 Player's Handbook + Arcana Unleashed, Heroes of Faerûn, Astarion's Book of Hungers, Lorwyn, Ravenloft)
 # One feat per line: group | name | source | category | priority | note
 #   group:    Origin | General | Fighting Style | Epic Boon
-#   source:   SRD = in the free dnd5e 2024 compendium, PHB = Player's Handbook only, AU = Arcana Unleashed, FR = Heroes of Faerûn, AB = Astarion's Book of Hungers, LW = Lorwyn, RV = Ravenloft
+#   source:   SRD = in the free dnd5e 2024 compendium, PHB = Player's Handbook only, AU = Arcana Unleashed, FR = Heroes of Faerûn, AB = Astarion's Book of Hungers, LW = Lorwyn, RV = Ravenloft, Custom = the guild's own
 #   category: done | midi (midi-qol ships a CAT automation - verify it) | verify (compendium effect looks right, test it) |
 #             build (needs automation work) | skip (choices/proficiencies the sheet already handles, or roleplay / DM-handled)
 #   priority: 1 = common in combat, do first; 2 = regular; 3 = rare / epic
@@ -71,6 +71,7 @@ General|Fey Touched|PHB|done|2|CGA item (Mass Apply) since v0.46.0: built for th
 General|Genie Magic|FR|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Extra spells cast without a slot - from the sheet
 General|Grappler|SRD|done|2|Advantage on attacks against a creature you are grappling (compendium has none; an older v13 fix exists in Macros). Punch and Grab / Fast Wrestler are manual
 General|Great Weapon Master|PHB|done|1|Heavy Weapon Mastery: +PB damage when you hit with a Heavy weapon on your turn. Hew: after a melee crit or dropping a creature to 0 HP, offer a Bonus Action attack with the same weapon
+General|Gunner|Custom|done|2|CGA item (Mass Apply) since v0.54.0: the guild's custom feat (Allowed & Modified Sources page). No Disadvantage on firearm attacks with an enemy within 5 ft; works alongside Crossbow Expert, Sharpshooter and Spell Sniper. Loading isn't enforced by Foundry
 General|Harper Teamwork|FR|done|3|CGA item + module rule: Withering Wordplay Help activity (Disadvantage on the enemy's next save); Inspiring Willpower offered when your Frightened/Paralyzed save effect ends
 General|Heavily Armored|PHB|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Armor training from the advancement
 General|Heavy Armor Master|PHB|done|1|While wearing Heavy armor, Bludgeoning/Piercing/Slashing damage from an attack that hits you is reduced by PB

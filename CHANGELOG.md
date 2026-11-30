@@ -3,6 +3,22 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.54.0
+
+- **Website import fixed.** 0.53.0 broke it: characters imported with that version got no rules data, scale values, picks or
+  Unarmed Strike. Opening such a character's sheet once (as GM, or as its owner when no GM is on) now fills it in, also if it
+  was already Mass Applied; then run Mass Apply again. Picks (Metamagic, Invocations, Fighting Style, Weapon Mastery) are
+  read from the item's text when Mass Apply had dropped the website's note.
+- **Gunner** (1.0.0, new): the guild's custom feat. Being within 5 feet of an enemy doesn't give firearm attacks Disadvantage.
+  Works alongside Crossbow Expert, Sharpshooter and Spell Sniper. Foundry doesn't enforce Loading.
+- **Eryndor-named feats** from Heroes of Faerûn got none of our automation, which knows the book names: Cult of the Scale
+  Initiate, Verdant Accord Fledgling, Faction Agent, House Agent, Knightly Order Rook, Tyro of the Radiant Accord, Velvet
+  Ledger Ruffian, Faction Teamwork, Knightly Commandant, Velvet Ledger Tactics and Radiant Accord's Resilience. They're
+  recognised now and keep their Eryndor names. Characters that have one are updated when a GM loads the world (the GM gets a
+  whisper); run Mass Apply on those once.
+
+Tested on 14.370 with dnd5e 6.0.6, 14.370 with 6.1.2, and 14.371 with 6.1.2 and CAT 0.1.11, with full website imports.
+
 ## 0.53.0
 
 **2024 content only.** Nothing the module ships, or that CAT looks up for it, leads to the 2014 SRD any more. New script
