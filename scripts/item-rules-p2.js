@@ -14,14 +14,14 @@
 //    a saved spell of level 7 or lower has no effect), Periapt of Wound Closure (death saves of 9 or lower count as
 //    10, Hit Point Dice heal double), Sword of Answering (Reaction attack with Advantage at a creature that damages you).
 import { MODULE_ID, askOwner, askChoice, edgeDistance, isIncapacitated, turnKey, reduceDamage } from "./main.js";
-import { isMagicItem, magicItem, attuned, creatureType, spendUse, canReact, useReaction, say, chg, tokenOf, isGM,
+import { isMagicItem, wasThrown, magicItem, attuned, creatureType, spendUse, canReact, useReaction, say, chg, tokenOf, isGM,
   ON_HIT, PASSIVES, ITEM_TOGGLES, wearsArmor } from "./item-rules.js";
 
 const hasType = (actor, t) => new RegExp(`\\b${t}`).test(creatureType(actor));
 const hits = (workflow) => Array.from(workflow?.hitTargets ?? []).map(tokenOf).filter((t) => t?.actor);
 const natural20 = (workflow) => workflow?.attackRoll?.dice?.[0]?.results?.find((r) => r.active && !r.discarded)?.result === 20;
-const isMelee = (workflow) => ["mwak", "msak"].includes(workflow?.activity?.actionType) && workflow?.attackMode !== "thrown";
-const isRanged = (workflow) => ["rwak", "rsak"].includes(workflow?.activity?.actionType) || workflow?.attackMode === "thrown";
+const isMelee = (workflow) => ["mwak", "msak"].includes(workflow?.activity?.actionType) && !wasThrown(workflow);
+const isRanged = (workflow) => ["rwak", "rsak"].includes(workflow?.activity?.actionType) || wasThrown(workflow);
 const weaponType = (workflow) => workflow?.damageRolls?.[0]?.options?.type ?? "slashing";
 const usesLeft = (item) => (item?.system?.uses?.max ? Number(item.system.uses.value ?? 0) : Infinity);
 async function gmUpdateActor(actor, updates) {
@@ -147,7 +147,7 @@ Hooks.on("midi-qol.RollComplete", async (workflow) => {
       }
     }
     // Hammer of Thunderbolts: a hurled hit - the target and every creature within 30 ft of it (not you): CON 17 or Stunned.
-    if (isMagicItem(item, "hammer-of-thunderbolts") && attuned(item) && targets.length && (/hurl/i.test(workflow.activity.name ?? "") || workflow.attackMode === "thrown")) {
+    if (isMagicItem(item, "hammer-of-thunderbolts") && attuned(item) && targets.length && (/hurl/i.test(workflow.activity.name ?? "") || wasThrown(workflow))) {
       const center = targets[0];
       const me = tokenOf(workflow.token);
       for (const t of (center.parent?.tokens ?? []).filter((x) => x.actor && x !== me && (x === center || edgeDistance(center, x, center.parent) <= 30))) {

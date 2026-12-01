@@ -248,21 +248,35 @@ Hooks.on("dnd5e.restCompleted", async (actor, result, config) => {
   } catch (err) { console.warn(`${MODULE_ID} | Luck Blade reset failed`, err); }
 });
 
+// Was a Thrown weapon really thrown? dnd5e remembers a weapon's last attack mode and uses it again, so after one throw every
+// melee swing says "thrown" too. The distance tells: at a target within reach it's a melee attack.
+export function wasThrown(workflow, target) {
+  const item = workflow?.item, act = workflow?.activity;
+  if (act?.actionType !== "mwak" || !item?.system?.properties?.has?.("thr")) return false;
+  const from = tokenOf(workflow.rangeDetails?.attackingToken ?? workflow.token), to = tokenOf(target ?? Array.from(workflow.targets ?? [])[0]);
+  if (!from?.parent || from.parent !== to?.parent) return String(workflow.attackMode ?? "").startsWith("thrown");
+  const feet = Math.max(edgeDistance(from, to, from.parent), Math.abs(Number(from.elevation ?? 0) - Number(to.elevation ?? 0)));
+  return feet > Math.max(5, Number(item.system.range?.reach ?? 0) || 5);
+}
+/** An attack roll made with a Ranged weapon, or with a Thrown weapon that was thrown. */
+export function isMissile(workflow, target) {
+  const act = workflow?.activity;
+  if (!act?.attack) return false;
+  return act.actionType === "rwak" || wasThrown(workflow, target);
+}
+
 // ------------------------------------------------------------------ Gloves of Missile Snaring
 Hooks.on("midi-qol.preTargetDamageApplication", async (token, { ditem, workflow }) => {
   try {
     const actor = token?.actor;
     if (!actor || !ditem || (ditem.hpDamage ?? 0) + (ditem.tempDamage ?? 0) <= 0) return;
     const tokenDoc = tokenOf(token);
-    const act = workflow?.activity;
-    const ranged = act?.actionType === "rwak" || workflow?.attackMode === "thrown" || act?.attack?.type?.value === "ranged";
-    const weapon = act?.attack?.type?.classification === "weapon" || workflow?.item?.type === "weapon" || ["mwak", "rwak"].includes(act?.actionType);
-    if (!act?.attack || !ranged || !weapon) return;
+    if (!isMissile(workflow, tokenDoc)) return;
     if (!Array.from(workflow.hitTargets ?? []).some((t) => tokenOf(t) === tokenDoc)) return;
     if (!magicItem(actor, "gloves-of-missile-snaring") || !canReact(actor)) return;
     const dex = Number(actor.system.abilities.dex?.mod ?? 0);
     const dealt = Math.max(0, (ditem.hpDamage ?? 0) + (ditem.tempDamage ?? 0));
-    if (!(await askOwner(actor, `Gloves of Missile Snaring: ${actor.name}`, `<p>${workflow.actor?.name ?? "A ranged attack"} hits ${actor.name} for ${dealt} damage. Use your Reaction to reduce it by 1d10 + ${dex}?</p>`))) return;
+    if (!(await askOwner(actor, `Gloves of Missile Snaring: ${actor.name}`, `<p>${workflow.actor?.name ?? "A ranged attack"} hits ${actor.name} for ${dealt} damage. Use your Reaction (and a free hand) to reduce it by 1d10 + ${dex}?</p>`))) return;
     const roll = await new Roll(`1d10 + ${dex}`).evaluate();
     const cut = reduceDamage(ditem, Math.max(0, roll.total));
     await useReaction(actor);

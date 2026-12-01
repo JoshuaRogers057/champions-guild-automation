@@ -163,7 +163,7 @@ Hooks.on("midi-qol.preAttackRollConfig", async (workflow) => {
     const atkDoc = tokenOf(workflow?.token);
     if (!tr || !atkDoc) return;
     // midi has worked out Advantage/Disadvantage by preAttackRollConfig (not yet at preAttackRoll).
-    const adv = !!workflow.advantage || !!tr.advantage?.isActive?.(), dis = !!workflow.disadvantage || !!tr.disadvantage?.isActive?.();
+    const adv = !!workflow.advantage || !!tr.advantage?.isActive, dis = !!workflow.disadvantage || !!tr.disadvantage?.isActive;
     if (adv === dis) return;
     for (const s of atkDoc.parent?.tokens ?? []) {
       if (!s.actor || !hasFeat(s.actor, "restore-balance") || !canReact(s.actor) || s === atkDoc) continue;

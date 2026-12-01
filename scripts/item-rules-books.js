@@ -227,7 +227,7 @@ Hooks.on("midi-qol.preTargetDamageApplication", async (token, { ditem, workflow 
 Hooks.on("midi-qol.preAttackRollConfig", async (workflow) => {
   try {
     const tr = workflow?.attackRollModifierTracker, atk = tokenOf(workflow?.token);
-    if (!tr || !atk || tr.disadvantage?.isActive?.()) return;
+    if (!tr || !atk || tr.disadvantage?.isActive) return;
     // Martialist's Quarterstaff Trip: Advantage
     if (workflow.activity?.midiProperties?.identifier === "martialist-trip") tr.advantage?.add?.("martialist-trip", "Trip");
     for (const h of sceneTokens(atk)) {

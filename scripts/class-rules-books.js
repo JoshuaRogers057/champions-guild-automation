@@ -551,7 +551,7 @@ Hooks.on("midi-qol.preTargetDamageApplication", async (token, { ditem, workflow 
 Hooks.on("midi-qol.preAttackRollConfig", async (workflow) => {
   try {
     const tr = workflow?.attackRollModifierTracker, atk = tokenOf(workflow?.token), tDoc = targetsOf(workflow)[0];
-    if (!tr || !atk || !tDoc || tr.disadvantage?.isActive?.()) return;
+    if (!tr || !atk || !tDoc || tr.disadvantage?.isActive) return;
     for (const d of sceneTokens(atk)) {
       if (d === tDoc || d === atk || !d.actor || summonOrigin(d.actor)?.system?.identifier !== "steel-defender") continue;
       if (!hostile(d, atk) || !canReact(d.actor) || edgeDistance(d, atk, d.parent) > 5) continue;

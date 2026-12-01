@@ -14,12 +14,12 @@
 //  - Talisman of Pure Good / Ultimate Evil: a failed save against the fissure destroys the target (Fiends/Undead, or
 //    Celestials, roll with Disadvantage); a success takes the 4d6 Psychic.
 import { MODULE_ID, askOwner, askChoice, edgeDistance, isIncapacitated, reduceDamage } from "./main.js";
-import { isMagicItem, magicItem, attuned, creatureType, spendUse, canReact, useReaction, say, chg, tokenOf, isGM,
+import { isMagicItem, wasThrown, magicItem, attuned, creatureType, spendUse, canReact, useReaction, say, chg, tokenOf, isGM,
   ON_HIT, PASSIVES, ITEM_AURAS } from "./item-rules.js";
 
 const hasType = (actor, t) => new RegExp(`\\b${t}`).test(creatureType(actor));
 const usesLeft = (item) => (item?.system?.uses?.max ? Number(item.system.uses.value ?? 0) : Infinity);
-const isRangedWeapon = (wf) => wf?.activity?.actionType === "rwak" || (wf?.attackMode === "thrown" && wf?.item?.type === "weapon");
+const isRangedWeapon = (wf) => wf?.activity?.actionType === "rwak" || wasThrown(wf);
 async function addEffect(actor, effect) {
   return MidiQOL.socket().executeAsGM("createEffects", { actorUuid: actor.uuid, effects: [effect] }).catch((err) => console.warn(`${MODULE_ID} | effect failed`, err));
 }

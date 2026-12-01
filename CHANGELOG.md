@@ -3,6 +3,29 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.56.0
+
+No Mass Apply needed for any of this.
+
+- **Conditions and Dodge affect rolls by themselves** (2024 rules), however they were applied: Token HUD, a spell's effect, a
+  monster's attack. Attacks against and by creatures that are Prone, Blinded, Restrained, Paralyzed, Petrified, Stunned,
+  Unconscious, Poisoned, Frightened, Grappled or Dodging; critical hits within 5 ft on Paralyzed and Unconscious creatures;
+  failed STR and DEX saves; Frightened ability checks; a question before attacking your charmer. Dodge put on from the Token
+  HUD ends at the start of the creature's next turn. New script `scripts/conditions.js`; the module setting "Conditions affect
+  rolls" turns it off.
+- **Familiars have a Help action** (new item, 1.0.0): Advantage on the next attack by an ally against an enemy within 5 ft of the
+  familiar. It's added when a familiar is summoned, and to familiars already on a scene when a GM opens it.
+- **Gloves of Missile Snaring** only ask for Ranged weapons and weapons that were really thrown. Foundry keeps using a weapon's last
+  attack mode, so after one throw every melee swing counted as thrown; and spell attacks from a weapon item counted too. A
+  Thrown weapon used within its reach is now a melee attack. The same goes for Arrow-Catching Shield, Shield of Missile
+  Attraction, Dwarven Thrower and Hammer of Thunderbolts.
+- **Tiny creatures** next to something counted as 10 ft away, which kept familiars' 5-ft features (Helpful Friend, Intercept
+  Attack, Soothing Familiar ...) from working.
+- **Restore Balance** never asked; **Shadowy Dodge**, **Improved Duplicity**, **Deflect Attack** and **Staff of Skulls** failed on attacks
+  that already had Disadvantage (midi-qol 14.7).
+
+Tested on 14.370 with CAT 0.1.10 and 14.371 with CAT 0.1.11 (dnd5e 6.1.2), with website imports.
+
 ## 0.55.0
 
 **Needs Foundry 14.370 or newer and dnd5e 6.1 or newer.** dnd5e 6.0 is no longer supported.

@@ -161,7 +161,7 @@ Hooks.on("midi-qol.preAttackRollConfig", async (workflow) => {
     const tDoc = tokenOf(Array.from(workflow?.targets ?? [])[0]);
     if (!tr || !atkDoc || !tDoc?.actor) return;
     const target = tDoc.actor;
-    if (hasFeat(target, "shadowy-dodge") && canReact(target) && workflow.actor !== target && !tr.disadvantage?.isActive?.()
+    if (hasFeat(target, "shadowy-dodge") && canReact(target) && workflow.actor !== target && !tr.disadvantage?.isActive
       && await askOwner(target, `Shadowy Dodge: ${tDoc.name}`, `<p>${atkDoc.name} attacks you. Use your Reaction to give the attack Disadvantage (and teleport up to 30 ft afterwards - move your token)?</p>`)) {
       await useReaction(target);
       tr.disadvantage?.add?.("shadowy-dodge", "Shadowy Dodge");

@@ -416,6 +416,10 @@ const auraUsed = new Set();
 export function edgeDistance(a, b, scene) {
   // Distance between two token footprints in feet (grid squares, diagonals count as 5 ft), from top-left positions.
   const g = scene.grid.size, d = scene.grid.distance;
+  // A Tiny creature takes up part of a square: it's as far away as the square it's in.
+  const square = (t) => (t.width >= 1 && t.height >= 1) || !scene.grid.type ? t
+    : { x: t.width >= 1 ? t.x : Math.floor((t.x + (t.width * g) / 2) / g) * g, y: t.height >= 1 ? t.y : Math.floor((t.y + (t.height * g) / 2) / g) * g, width: Math.max(1, t.width), height: Math.max(1, t.height) };
+  a = square(a); b = square(b);
   const ca = { x: a.x + (a.width * g) / 2, y: a.y + (a.height * g) / 2 }, cb = { x: b.x + (b.width * g) / 2, y: b.y + (b.height * g) / 2 };
   const dx = Math.max(0, Math.abs(ca.x - cb.x) - ((a.width + b.width) * g) / 2);
   const dy = Math.max(0, Math.abs(ca.y - cb.y) - ((a.height + b.height) * g) / 2);
