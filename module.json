@@ -7,7 +7,7 @@
     { "name": "Champions Guild" }
   ],
   "compatibility": {
-    "minimum": "14",
+    "minimum": "14.370",
     "verified": "14.371",
     "maximum": "14"
   },
@@ -31,6 +31,8 @@
     "scripts/item-rules-books.js",
     "scripts/item-rules-dmg.js",
     "scripts/site-import.js",
+    "scripts/character-rules.js",
+    "scripts/polymorph.js",
     "scripts/bug-report.js",
     "scripts/summon-art.js"
   ],
@@ -39,7 +41,7 @@
       {
         "id": "dnd5e",
         "type": "system",
-        "compatibility": { "minimum": "6.0.6", "verified": "6.1.2" }
+        "compatibility": { "minimum": "6.1.0", "verified": "6.1.2" }
       }
     ],
     "requires": [
@@ -47,11 +49,11 @@
         "manifest": "https://github.com/farling42/foundryvtt-socketlib/releases/download/v1.1.4/module.json" },
       { "id": "lib-wrapper", "type": "module",
         "manifest": "https://github.com/ruipin/fvtt-lib-wrapper/releases/download/v1.13.5.1/module.json" },
-      { "id": "dae", "type": "module", "compatibility": { "minimum": "14.6.7", "verified": "14.6.10" },
+      { "id": "dae", "type": "module", "compatibility": { "minimum": "14.6.10", "verified": "14.6.10" },
         "manifest": "https://github.com/tposney/dae/releases/download/v14.6.10/module.json" },
-      { "id": "midi-qol", "type": "module", "compatibility": { "minimum": "14.6.8", "verified": "14.7.1" },
+      { "id": "midi-qol", "type": "module", "compatibility": { "minimum": "14.7.0", "verified": "14.7.1" },
         "manifest": "https://github.com/tposney/midi-qol/releases/download/v14.7.1/module.json" },
-      { "id": "cat", "type": "module", "compatibility": { "minimum": "0.1.8", "verified": "0.1.11" },
+      { "id": "cat", "type": "module", "compatibility": { "minimum": "0.1.9", "verified": "0.1.11" },
         "manifest": "https://github.com/chrisk123999/covens-automation-toolkit/releases/download/0.1.11/module.json" }
     ]
   },

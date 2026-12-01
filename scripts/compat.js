@@ -1,67 +1,12 @@
-// One module for two sets of versions:
-//  - dnd5e 6.0.6 with midi-qol 14.6.8+, DAE 14.6.7+ and CAT 0.1.8
-//  - dnd5e 6.1+ with midi-qol 14.7+, DAE 14.6.10+ and CAT 0.1.9+
-// both on Foundry 14.370 (as far as The Forge goes) and 14.371. The compendiums are written for dnd5e 6.1; what 6.0
-// lacks is filled in here, so there is only one set of items and one download.
-// See the README ("Supported versions") before using anything newer than these in an item or a rule.
+// Foundry 14.370 (as far as The Forge goes) and newer, dnd5e 6.1 and newer: what differs between hosts, or is left over
+// from characters made on older versions.
 
-import { isLegacyLink, modernRules, modernUuid } from "./only-2024.js";
+import { isLegacy, modernRules, modernUuid } from "./only-2024.js";
 
 const MODULE_ID = "champions-guild-automation";
 
 // The newest Foundry build that every supported host runs. Exports are stamped with it at most.
 export const OLDEST_CORE = "14.370";
-
-/* ---------------------------------------- Damage rules on dnd5e 6.0 ---------------------------------------- */
-
-// dnd5e 6.1 has effect rules for ignoring Resistance and Immunity. 6.0 doesn't know those types, so the effect would do
-// nothing; midi-qol 14.6 reads the same thing from the attacker's system.traits.idr / idv instead. For Immunity midi
-// 14.6's idi only turns it into Resistance, so that one is set on the damage itself.
-const ignoreImmunity = new WeakMap(); // Actor -> damage types, rebuilt whenever its effects are applied
-const IGNORE_TRAITS = {
-  "dnd5e.damage.ignore.resistance": ["idr", "Ignore Resistance"],
-  "dnd5e.damage.ignore.immunity": ["immunity", "Ignore Immunity"],
-  "dnd5e.damage.ignore.vulnerability": ["idv", "Ignore Vulnerability"]
-};
-
-// Registered on init: Foundry builds its list of change types the first time anything asks for it, and keeps that list.
-Hooks.once("init", () => {
-  const types = CONFIG.ActiveEffect.changeTypes;
-  for (const [type, [trait, label]] of Object.entries(IGNORE_TRAITS)) {
-    if (!types || types[type]) continue;
-    types[type] = {
-      label,
-      defaultPriority: 100,
-      handler: (target, change) => {
-        const traits = target?.system?.traits;
-        if (!traits || change.key !== "damage" || !change.value) return;
-        if (trait === "immunity") {
-          const kept = ignoreImmunity.get(target);
-          const types = kept?.traits === traits ? kept.types : new Set(); // new traits object: the data was prepared again
-          ignoreImmunity.set(target, { traits, types: types.add(String(change.value)) });
-          return;
-        }
-        if (!(traits[trait]?.value instanceof Set)) traits[trait] = { value: new Set(), all: false };
-        traits[trait].value.add(String(change.value));
-      }
-    };
-  }
-});
-Hooks.on("dnd5e.preCalculateDamage", (actor, damages, options) => {
-  const source = options?.midi?.sourceActorUuid ? fromUuidSync(options.midi.sourceActorUuid) : null;
-  const kept = source && ignoreImmunity.get(source);
-  if (!kept || kept.traits !== source.system.traits || options.ignore === true) return;
-  options.ignore ??= {};
-  if (options.ignore.immunity === true) return;
-  if (!(options.ignore.immunity instanceof Set)) options.ignore.immunity = new Set(options.ignore.immunity ?? []);
-  for (const type of kept.types) options.ignore.immunity.add(type);
-});
-Hooks.once("setup", () => {
-  const known = foundry.documents.ActiveEffect.CHANGE_TYPES;
-  for (const type of Object.keys(IGNORE_TRAITS)) {
-    if (!known?.[type]) console.warn(`${MODULE_ID} | ${type} was registered too late: effects that ignore resistance won't work`);
-  }
-});
 
 /* ---------------------------------------- CAT lookups ---------------------------------------- */
 
@@ -90,7 +35,7 @@ Hooks.once("catReady", () => {
     const original = compendiumUtils.getSpellUuid;
     compendiumUtils.getSpellUuid = async (identifier, options) => {
       const uuid = await original(identifier, options);
-      return isLegacyLink(uuid) && modernRules() && !options?.packIds?.length ? modernUuid(uuid) : uuid;
+      return modernRules() && !options?.packIds?.length && await isLegacy(uuid) ? modernUuid(uuid) : uuid;
     };
   }
 });

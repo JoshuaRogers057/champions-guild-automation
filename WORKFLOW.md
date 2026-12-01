@@ -31,8 +31,8 @@
    the spell. Test with midi's "Auto apply item effects" and "Auto check saves" turned on (a brand-new world has
    both off, so effects and save damage silently don't happen).
    Always import a website character and Mass Apply it **after the last code change** (0.53.0 shipped a broken import).
-   Test on **both** version sets in the README: dnd5e 6.1 and dnd5e 6.0.6. Items are written for 6.1; what 6.0 lacks is
-   filled in by `scripts/compat.js`. Keep `CORE_VERSION` in `tools/build.mjs` at the oldest supported Foundry build.
+   Test on Foundry 14.370 (The Forge) and the newest build, both with dnd5e 6.1. Keep `CORE_VERSION` in
+   `tools/build.mjs` at the oldest supported Foundry build.
 6. **Release:** commit your fix, add a `## <new version>` section to CHANGELOG.md, then run
    `.\tools\release.ps1 -Version <new version>`. It stamps the version into module.json, builds, zips (with
    Linux-safe paths), commits, tags `v<version>`, pushes, and creates the GitHub release with `module.zip` +

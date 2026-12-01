@@ -5,17 +5,15 @@ and items that CAT and its sources are missing or get wrong.
 
 ## Supported versions
 
-One download works on both sets. Don't mix the columns: midi-qol, CAT and Tidy each belong with one dnd5e version.
+| | Version |
+| --- | --- |
+| Foundry | 14.370 or newer (tested 14.370 and 14.371) |
+| dnd5e | 6.1 or newer (tested 6.1.2) |
+| midi-qol | 14.7 or newer (tested 14.7.1) |
+| DAE | 14.6.10 or newer |
+| CAT | 0.1.9 or newer (tested 0.1.10 and 0.1.11) |
 
-| | Newest | Older (dnd5e 6.0) |
-| --- | --- | --- |
-| Foundry | 14.370 or 14.371 | 14.370 |
-| dnd5e | 6.1.x (tested 6.1.2) | 6.0.6 |
-| midi-qol | 14.7+ (tested 14.7.1) | 14.6.8+ (tested 14.6.15) |
-| DAE | 14.6.10+ | 14.6.7+ (tested 14.6.10) |
-| CAT | 0.1.9+ (tested 0.1.10 and 0.1.11) | 0.1.8 |
-
-lib-wrapper and socketlib are needed on both. The Forge currently stops at Foundry 14.370, which runs either column.
+lib-wrapper and socketlib are also needed. dnd5e 6.0 is no longer supported. The Forge runs Foundry 14.370.
 **Export Data** on 14.371 marks the file so that 14.370 can import it.
 
 ## For DMs: install (once)

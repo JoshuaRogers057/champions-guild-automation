@@ -15,7 +15,7 @@ import { fileURLToPath } from "url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FOUNDRY_APP = process.env.FOUNDRY_APP || "E:/Foundry/Foundry Virtual Tabletop/resources/app";
 const CORE_VERSION = "14.370";
-const SYSTEM_VERSION = "6.0.6";
+const SYSTEM_VERSION = "6.1.0";
 const checkOnly = process.argv.includes("--check");
 
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "module.json"), "utf8"));

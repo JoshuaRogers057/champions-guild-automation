@@ -809,6 +809,7 @@ function saveHasAdvantage(actor, config, message) {
 }
 async function luckyBeforeSave(actor, config, message) {
   if (!actor || config?.cgaLucky !== undefined) return config;
+  if (actor.effects.some((e) => e.flags?.world?.cgaPolymorphWilling)) return config; // failing on purpose (polymorph.js)
   const lucky = actor.items?.find((i) => i.system?.identifier === "lucky");
   const left = Number(lucky?.system?.uses?.value ?? 0);
   if (!lucky || left <= 0 || saveHasAdvantage(actor, config, message)) return config;

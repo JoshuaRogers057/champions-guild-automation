@@ -2,7 +2,7 @@
   "name": "Polymorph",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> WIS save or the creature turns into a Beast of your choice (CR no higher than its own CR or level) for up to an hour while you concentrate, gaining Temporary Hit Points equal to the Beast's Hit Points; the spell ends when they're gone. On a failure the creature is marked Polymorphed: the DM drags the Beast onto its sheet to transform it, and reverts it when the mark ends.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> on a failed WIS save (a willing creature may choose to fail) you pick a Beast of a CR no higher than the target's level or CR. It transforms, keeps its own Hit Points and gains Temporary Hit Points equal to the Beast's; it changes back when those are gone or your concentration ends.</p>",
       "chat": ""
     },
     "source": {
@@ -187,8 +187,8 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: WIS save; a failure marks the creature Polymorphed (ends with your concentration). Transform it with dnd5e's transformation (drag the Beast onto its sheet)."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: WIS save, pick a Beast (CR up to the target's level or CR), transforms and changes back by itself. A GM must be online."
       }
     }
   }

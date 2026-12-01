@@ -3,6 +3,27 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.55.0
+
+**Needs Foundry 14.370 or newer and dnd5e 6.1 or newer.** dnd5e 6.0 is no longer supported.
+
+- **Polymorph** (1.1.0): on a failed save the caster picks a Beast of a CR no higher than the target's level (or CR), 2024 ones
+  only. The target transforms, gains Temporary Hit Points equal to the Beast's, and changes back when they're gone or
+  concentration ends. A willing ally's player is asked whether to fail the save on purpose. Also for the items and features
+  that cast it. New script `scripts/polymorph.js`.
+- **Hit Points follow Constitution items** (Amulet of Health, Belts, Ioun Stones ...) on website characters: 1 HP per level for
+  each point of Constitution modifier, going on and off with the item. Existing characters are put right when a GM loads the
+  world (the GM gets a whisper). A maximum typed by hand is kept. New script `scripts/character-rules.js`.
+- **Power of Shadow** gives Darkvision 120 ft and Blindsight 10 ft without needing Mass Apply.
+- **Attunement survives Mass Apply.** CAT un-attuned every attunement item it replaced.
+- **Spells cast from items** (Instruments of the Bards and others): items still linked to a 2014 spell (Barkskin with AC 16 and
+  Concentration) are relinked whenever the world loads or the sheet is opened, also to 2014 spells in D&D Beyond compendiums,
+  and get their automation without a second Mass Apply.
+- **Shape-Shifter** (1.0.2): a Transmuter polymorphing itself keeps its mind, proficiencies, class features and feats.
+- **Gem of Seeing** (1.0.1): its Truesight did nothing (misspelled in dnd5e's own item).
+
+Tested on 14.370 with CAT 0.1.10 and 14.371 with CAT 0.1.11 (dnd5e 6.1.2), with full website imports.
+
 ## 0.54.0
 
 - **Website import fixed.** 0.53.0 broke it: characters imported with that version got no rules data, scale values, picks or

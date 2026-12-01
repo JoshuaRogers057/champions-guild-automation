@@ -1,12 +1,13 @@
 // Champions Guild Automation - things CAT's Mass Apply / Update loses when it replaces an item.
 //
 // CAT replaces the whole item with the automation's data, then copies back a list of "kept" fields - but only the ones
-// that aren't empty, and never the activities. That loses two things, whichever source (CGA, midi-qol ...) is applied:
+// that aren't empty, and never the activities. That loses three things, whichever source (CGA, midi-qol ...) is applied:
 //  1. Limited-use spells (Fey-Touched, Shadow-Touched, species spells, magic-item spells ...): system.uses is kept, but
 //     the step that spends a use is in the activities, so the spell could be cast without limit.
 //  2. Loose gear: an item in no container has nothing to copy back, so a container id left in the automation stays, and
 //     the sheet hides the item inside a container the character doesn't have.
-// Both are put right in preUpdateItem, before the update is saved. A GM's client also repairs items that were applied
+//  3. Attunement: "attuned" isn't one of the kept fields, so every attuned item stopped working until attuned again.
+// All are put right in preUpdateItem, before the update is saved. A GM's client also repairs items that were applied
 // by an earlier version, once per world.
 
 const MODULE_ID = "champions-guild-automation";
@@ -67,13 +68,14 @@ Hooks.on("preUpdateItem", (item, changes, options) => {
     if (options?.recursive !== false || !changes?.flags?.cat?.automation?.source || !changes.system) return; // only CAT replacing an item
     const before = item._source.system;
     if (!before.container && changes.system.container) changes.system.container = null;
+    if (before.attuned && (changes.system.attunement ?? before.attunement)) changes.system.attuned = true;
     if (item.type === "spell" && changes.system.activities) {
       addSpellUses(changes.system.activities, spellUseTargets(before), item.system.identifier);
     }
   } catch (err) { console.warn(`${MODULE_ID} | couldn't keep ${item?.name}'s uses or container`, err); }
 });
 
-// 3. CAT 0.1.11 replaces all of an actor's items in one update. dnd5e then deletes the copy of an item's spell whose link
+// 4. CAT 0.1.11 replaces all of an actor's items in one update. dnd5e then deletes the copy of an item's spell whose link
 //    changed, once per item in that update, so every time after the first fails before the new copy is made. The spell
 //    still casts, but is missing from the spellbook until then. Once the update has settled, make what's missing.
 const settling = new Map(); // actor uuid -> timeout
@@ -102,6 +104,13 @@ export async function restoreItemSpells(actor) {
   const data = missing.filter((d) => d && !actor.items.some((i) => i.flags.dnd5e?.cachedFor === d.flags?.dnd5e?.cachedFor
     && i._stats?.compendiumSource === d._stats?.compendiumSource)); // not made meanwhile
   if (data.length) await actor.createEmbeddedDocuments("Item", data);
+  // An item's spells are made after Mass Apply has gone through the list, so the first time they'd be without their
+  // automation until it was run again.
+  for (const item of [...actor.items]) {
+    const activity = item.flags.dnd5e?.cachedFor && !item.flags.cat?.automation?.source ? item.system.linkedActivity : null;
+    if (!activity?.item.flags.cat?.automation?.source || activity.cachedSpell?.id !== item.id || !actor.items.has(item.id)) continue;
+    await globalThis.cat?.utils?.automationUtils?.updateItem(item)?.catch?.((err) => console.warn(`${MODULE_ID} | couldn't automate ${item.name}`, err));
+  }
   return data.length;
 }
 
