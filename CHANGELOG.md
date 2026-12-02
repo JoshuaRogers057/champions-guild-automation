@@ -3,6 +3,21 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.58.1
+
+No Mass Apply needed.
+
+- **No more repeated "An active GM user may be required" warnings for players.** With no GM online, CAT showed this
+  warning on every item, effect and combatant change, also for things that need no GM (a player running Mass Apply on
+  their own character, for one). It now only appears when an automation really needs a GM: an effect on a creature the
+  player doesn't own, a summon, moving someone else's token.
+- **Players can Mass Apply their own characters**: in CAT's settings, **Configure Permissions → Automation Tab**, pick
+  the lowest role that may use it (it starts as Gamemaster). The module's rules that keep a sheet up to date (Martial
+  Arts, movement bonuses, passive item effects and the like) still wait for a GM to be online.
+
+Tested on 14.371 with CAT 0.1.11 (dnd5e 6.1.2): a player with no GM online editing and Mass Applying a compendium-built
+character, and a GM on the same character. Not tested on 14.370 with CAT 0.1.10, or with a website import.
+
 ## 0.58.0
 
 Run **Mass Apply** once on each character.
