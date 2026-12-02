@@ -8,8 +8,7 @@
 //    by base item, so "Longsword +1" becomes a Longsword with its +1). The site's name, text, quantity, equipped,
 //    attuned, prepared and magic bonus are kept.
 //  - an Unarmed Strike if the character has none.
-// It runs once per item when the character's sheet is opened (by the GM, or the owner when no GM is on), then says
-// so in chat. Mass Apply afterwards swaps in the CAT / CGA versions where they exist.
+// It runs when someone clicks Mass Apply on the character (mass-apply.js), just before CAT swaps in the CGA versions.
 import { MODULE_ID } from "./main.js";
 import { SITE_ICONS, WORD_ICONS } from "./site-icons.js";
 
@@ -48,7 +47,8 @@ const SRD_SPELLS = {
 // Items the book names differently from dnd5e's free compendium.
 const SRD_ITEMS = { "hewards-handy-haversack": "handy-haversack" };
 // What a magic bag holds, where dnd5e's item leaves it blank.
-const CAPACITY = { "hewards-handy-haversack": { count: null, volume: { value: 12, units: "cubicFoot" }, weight: { value: 120, units: "lb" } } };
+// The guild's haversack: a 500 lb central pouch and two 200 lb side pouches.
+const CAPACITY = { "hewards-handy-haversack": { count: null, volume: { value: null, units: "cubicFoot" }, weight: { value: 900, units: "lb" } } };
 // Magic bags the site lists as Wondrous Items. They're containers in Foundry.
 const CONTAINERS = new Set(["bag-of-holding", "hewards-handy-haversack"]);
 // Heroes of Faerûn feats under their Eryndor names. Our automations and rules know the book's name, so the character's
@@ -453,7 +453,7 @@ async function addChoices(actor) {
 
 const running = new Set();
 const tried = new Set(); // item uuids with no compendium match this session
-export async function fillSiteItems(actor, { quiet = false } = {}) {
+export async function fillSiteItems(actor, { quiet = true } = {}) {
   if (!actor?.flags?.[MODULE_ID]?.export || running.has(actor.uuid)) return null;
   running.add(actor.uuid);
   const filled = [], missing = [];
@@ -567,29 +567,14 @@ export async function fillSiteItems(actor, { quiet = false } = {}) {
   return { filled, missing };
 }
 
-// One client does it: the active GM, or an owner when no GM is on.
-function shouldRun(actor) {
-  if (!actor?.flags?.[MODULE_ID]?.export) return false;
-  const gm = game.users.activeGM;
-  if (gm) return gm.isSelf;
-  const owner = game.users.find((u) => u.active && actor.testUserPermission(u, "OWNER"));
-  return owner?.isSelf ?? false;
-}
 const needsFill = (actor) => actor.getFlag(MODULE_ID, "siteFilled") !== (actor.flags[MODULE_ID].export.exportedAtUtc ?? "1") || actor.items.some((i) => siteFlag(i) && !siteFlag(i).filled && !tried.has(i.uuid)
   && ["class", "subclass", "race", "background", "feat", "spell", "weapon", "equipment", "consumable", "tool", "loot", "container"].includes(i.type))
   || !actor.items.some((i) => i.type === "weapon" && i.system.identifier === "unarmed-strike");
-Hooks.on("renderActorSheetV2", (app) => {
-  const actor = app.document;
-  if (actor?.type !== "character" || !shouldRun(actor) || !needsFill(actor)) return;
-  fillSiteItems(actor);
-});
 // A feat added by hand or dropped onto the sheet.
 Hooks.on("preCreateItem", (item) => {
   const ident = item.parent instanceof Actor ? eryndorFeat(item) : undefined;
   if (ident && ident !== item.system.identifier) item.updateSource({ "system.identifier": ident });
 });
-// Import Data runs without hooks, so also check characters that are already open or get updated.
-Hooks.on("updateActor", (actor) => { if (actor?.type === "character" && actor.sheet?.rendered && shouldRun(actor) && needsFill(actor)) fillSiteItems(actor); });
 // ------------------------------------------------------------------ items an earlier import left wrong
 //  - Bag of Holding / Heward's Handy Haversack as a plain wondrous item (Mass Apply can't change an item's type): it
 //    becomes the CGA container, keeping its name, text and what it holds.
@@ -627,20 +612,9 @@ export async function repairItems(actor) {
   return done;
 }
 
+// Nothing here runs by itself: mass-apply.js calls these when someone clicks Mass Apply on the character.
+export const needsSiteFill = (actor) => !!actor?.flags?.[MODULE_ID]?.export && needsFill(actor);
 Hooks.once("ready", () => {
   const mod = game.modules.get(MODULE_ID);
   mod.api = Object.assign(mod.api ?? {}, { fillSiteItems, repairItems });
-  // Characters imported before the Eryndor names were known. (A feat taken later is caught as it's added, below.)
-  if (game.users.activeGM?.isSelf) {
-    (async () => {
-      for (const actor of game.actors) if (actor.type === "character") {
-        const fixed = await repairItems(actor).catch((err) => { console.warn(`${MODULE_ID} | repairing ${actor.name}'s items failed`, err); return []; });
-        if (fixed.length) ChatMessage.create({ speaker: { alias: mod.title }, whisper: game.users.filter((u) => u.isGM).map((u) => u.id),
-          content: `<p><strong>${foundry.utils.escapeHTML(actor.name)}</strong>: ${foundry.utils.escapeHTML(fixed.join("; "))}.</p>` });
-        const done = await renameFeats(actor);
-        if (done.length) ChatMessage.create({ speaker: { alias: mod.title }, whisper: game.users.filter((u) => u.isGM).map((u) => u.id),
-          content: `<p><strong>${foundry.utils.escapeHTML(actor.name)}</strong>: ${foundry.utils.escapeHTML(done.join(", "))} can be automated now. Run <strong>Mass Apply</strong> on this character once.</p>` });
-      }
-    })().catch((err) => console.warn(`${MODULE_ID} | renaming Eryndor feats failed`, err));
-  }
 });

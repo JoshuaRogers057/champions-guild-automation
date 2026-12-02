@@ -5,7 +5,7 @@
 //    of Health, Belt of Dwarvenkind, an Ioun Stone ...) adds or takes away is worth 1 HP per level, as on the website. It
 //    follows the item being put on, taken off or attuned. A maximum typed in by hand is kept exactly as typed.
 //  - Power of Shadow: Darkvision 120 ft and Blindsight 10 ft, whether or not Mass Apply has been run.
-import { MODULE_ID } from "./main.js";
+import { MODULE_ID, automated } from "./main.js";
 
 const CON_FLAG = "hpCon"; // the Constitution modifier already counted in the typed maximum
 const BONUS_FLAG = "hpBonus"; // what items added when the current HP were last put right
@@ -76,7 +76,7 @@ const keeper = (actor) => {
  * @returns {Promise<{from: number, to: number}|null>}  The old and new maximum when it changed.
  */
 export async function syncHitPoints(actor) {
-  if (!fromSite(actor) || typedMax(actor) === null) return null;
+  if (!fromSite(actor) || typedMax(actor) === null || !automated(actor)) return null;
   const typed = typedMax(actor), before = actor.flags[MODULE_ID][BONUS_FLAG];
   let bonus = conHitPoints(actor);
   if (before === undefined && bonus && actor.flags[MODULE_ID][CON_FLAG] === undefined) {
@@ -109,16 +109,12 @@ function queue(doc) {
 for (const hook of ["createActor", "createItem", "updateItem", "deleteItem", "createActiveEffect", "updateActiveEffect", "deleteActiveEffect", "updateActor"]) Hooks.on(hook, queue);
 // Import Data runs without hooks: catch up when the sheet is opened.
 Hooks.on("renderActorSheetV2", (app) => queue(app.document));
+Hooks.on("champions-guild-automation.applied", queue);
 
+// Characters that changed while no GM was on catch up when the world loads (quietly).
 Hooks.once("ready", async () => {
   if (!game.users.activeGM?.isSelf) return;
-  const lines = [];
   for (const actor of game.actors) {
-    try {
-      const done = fromSite(actor) ? await syncHitPoints(actor) : null;
-      if (done) lines.push(`<li><strong>${foundry.utils.escapeHTML(actor.name)}</strong>: ${done.from} is now ${done.to}</li>`);
-    } catch (err) { console.warn(`${MODULE_ID} | couldn't put ${actor.name}'s Hit Points right`, err); }
+    if (fromSite(actor)) await syncHitPoints(actor).catch((err) => console.warn(`${MODULE_ID} | couldn't put ${actor.name}'s Hit Points right`, err));
   }
-  if (lines.length) ChatMessage.create({ whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id), speaker: { alias: game.modules.get(MODULE_ID).title },
-    content: `<p>Hit Point maximums now count Constitution from items (Amulet of Health and the like):</p><ul>${lines.join("")}</ul><p>If you had already raised one by hand, type the right maximum on that sheet again and it stays.</p>` });
 });

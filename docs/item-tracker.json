@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "items": [
   {
    "group": "Magic armor and shields",
@@ -978,7 +978,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "Checked in v0.24.0 - midi-qol's sample adds +3d6 vs Dragons (it adds its +1 to hit twice)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - Checked in v0.24.0 - midi-qol's sample adds +3d6 vs Dragons (it adds its +1 to hit twice)",
    "identifier": "dragon-slayer"
   },
   {
@@ -1218,7 +1218,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "Checked in v0.25.0 - midi-qol's sample opens/closes the smoke",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - Checked in v0.25.0 - midi-qol's sample opens/closes the smoke",
    "identifier": "eversmoking-bottle"
   },
   {
@@ -1638,7 +1638,7 @@
    "source": "DMG",
    "category": "done",
    "priority": 3,
-   "note": "CGA item since v0.46.0, a container since v0.57.0 (no Mass Apply): holds 120 lb (12 cubic feet), always weighs 5 lb - was: Utility, narrative or DM-run - nothing to automate",
+   "note": "CGA item since v0.46.0, a container since v0.57.0: holds 900 lb (500 lb central pouch, two 200 lb side pouches; v0.58.0), always weighs 5 lb - was: Utility, narrative or DM-run - nothing to automate",
    "identifier": "hewards-handy-haversack"
   },
   {
@@ -2028,7 +2028,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "midi-qol sample works: +2d6 Radiant vs Fiends/Undead, destroy save at 25 HP or fewer",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample works: +2d6 Radiant vs Fiends/Undead, destroy save at 25 HP or fewer",
    "identifier": "mace-of-disruption"
   },
   {
@@ -5208,7 +5208,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "Checked in v0.25.0 - midi-qol's sample lights the token (2024 radii)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - Checked in v0.25.0 - midi-qol's sample lights the token (2024 radii)",
    "identifier": "torch"
   },
   {
@@ -5218,7 +5218,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "Checked in v0.25.0 - midi-qol's sample lights the token (2024 radii)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - Checked in v0.25.0 - midi-qol's sample lights the token (2024 radii)",
    "identifier": "lamp"
   },
   {
@@ -5228,7 +5228,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "Checked in v0.25.0 - midi-qol's sample lights the token (2024 radii)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - Checked in v0.25.0 - midi-qol's sample lights the token (2024 radii)",
    "identifier": "lantern-bullseye"
   },
   {
@@ -5238,7 +5238,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "Checked in v0.25.0 - midi-qol's sample lights the token (2024 radii)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - Checked in v0.25.0 - midi-qol's sample lights the token (2024 radii)",
    "identifier": "lantern-hooded"
   },
   {
@@ -5248,7 +5248,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "Checked in v0.25.0 - midi-qol's sample lights the token (2024 radii)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - Checked in v0.25.0 - midi-qol's sample lights the token (2024 radii)",
    "identifier": "candle"
   },
   {

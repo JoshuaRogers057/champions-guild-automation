@@ -10,7 +10,7 @@
 //  Escape (1 HP + mist), Poison Mastery (maximize Poison), Revelry / Iron Mind (Concentration kept through damage),
 //  Terror (Flee, Fools!), Bright Sun (Fortifying Light), Furious Storm (Disadvantage on saves vs your Lightning/Thunder
 //  spells), Soul Drinker (Siphon Life), Dimensional Travel (Teleport activity makes the next move a teleport).
-import { MODULE_ID, askOwner, askChoice, edgeDistance, isIncapacitated, turnKey, reduceDamage } from "./main.js";
+import { MODULE_ID, askOwner, askChoice, edgeDistance, isIncapacitated, turnKey, reduceDamage, automated } from "./main.js";
 import { canReact, useReaction, say, tokenOf, isGM, chg } from "./item-rules.js";
 import { feat, prof, usesLeft, spend } from "./background-feats.js";
 import { blinkNextMove } from "./background-feats-p2.js";
@@ -375,6 +375,7 @@ const BLOODIED_FX = [
     changes: () => [chg("system.traits.di.value", "lightning", "add"), chg("system.traits.di.value", "thunder", "add")] }
 ];
 async function syncBloodied(actor) {
+  if (!automated(actor)) return;
   for (const b of BLOODIED_FX) {
     const has = feat(actor, b.ident);
     const cur = actor.effects.filter((e) => e.flags?.[MODULE_ID]?.bloodiedFx === b.key);
@@ -393,6 +394,7 @@ Hooks.on("updateActor", (actor, changes, options) => {
   } catch (err) { console.warn(`${MODULE_ID} | P3 HP rules failed`, err); }
 });
 Hooks.on("preUpdateActor", (actor, changes, options) => { if (foundry.utils.hasProperty(changes, "system.attributes.hp.value")) options.cgaOldHP = Number(actor.system.attributes.hp.value ?? 0); });
+Hooks.on("champions-guild-automation.applied", (actor) => { if (isGM()) syncBloodied(actor); });
 for (const h of ["createItem", "deleteItem"]) Hooks.on(h, (item) => { if (isGM() && item.parent instanceof Actor && /^boon of (desperate|the furious)/i.test(item.name ?? "")) syncBloodied(item.parent); });
 
 // ------------------------------------------------------------------ A creature drops to 0: Killer's Fortune, Siphon Life

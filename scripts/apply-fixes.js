@@ -139,19 +139,5 @@ export async function repairAppliedItems() {
 }
 
 Hooks.once("init", () => game.settings.register(MODULE_ID, REPAIR_FLAG, { scope: "world", config: false, type: Boolean, default: false }));
-Hooks.once("ready", async () => {
-  if (!game.users.activeGM?.isSelf || game.settings.get(MODULE_ID, REPAIR_FLAG)) return;
-  try {
-    const fixed = await repairAppliedItems();
-    await game.settings.set(MODULE_ID, REPAIR_FLAG, true);
-    if (!fixed.length) return;
-    const esc = foundry.utils.escapeHTML;
-    await ChatMessage.create({
-      whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id),
-      speaker: { alias: game.modules.get(MODULE_ID).title },
-      content: `<p>Repaired items an earlier Mass Apply had changed: limited-use spells spend their uses again, and gear hidden in a `
-        + `missing container is back in the inventory.</p><ul>`
-        + fixed.map((f) => `<li><strong>${esc(f.actor)}</strong>: ${esc(f.items.join(", "))}</li>`).join("") + "</ul>"
-    });
-  } catch (err) { console.warn(`${MODULE_ID} | repairing applied items failed`, err); }
-});
+// repairUpdate() runs when Mass Apply is clicked on a character (mass-apply.js).
+

@@ -260,8 +260,8 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: Battle Medic activity (uses a Healer's Kit use and one of the target's Hit Dice; heals the die + PB). 1s on your spells' healing dice are rerolled."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: Battle Medic activity (uses a Healer's Kit use and one of the target's Hit Dice; heals the die, rerolling a 1, + PB). The creature must be within 5 ft - with no target you pick one (yourself included). 1s on your spells' healing dice are rerolled."
       }
     }
   },

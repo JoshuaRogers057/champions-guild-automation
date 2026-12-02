@@ -1,0 +1,505 @@
+{
+  "_id": "cgaMqdivineword0",
+  "name": "Divine Word",
+  "type": "spell",
+  "folder": null,
+  "img": "icons/magic/holy/projectiles-blades-salvo-yellow.webp",
+  "system": {
+    "description": {
+      "value": "<p>You utter a word imbued with power from the Upper Planes. Each creature of your choice in range makes a Charisma saving throw. On a failed save, a target that has 50 Hit Points or fewer suffers an effect based on its current Hit Points:</p>\n<table><thead><tr><td>Hit Points</td><td>Effect</td></tr></thead><tbody><tr><td>0-20</td><td>The target dies.</td></tr><tr><td>21-30</td><td>Blinded, Deafened, and Stunned for 1 hour.</td></tr><tr><td>31-40</td><td>Blinded and Deafened for 10 minutes.</td></tr><tr><td>41-50</td><td>Deafened for 1 minute.</td></tr></tbody></table>\n<p>Regardless of HP, a Celestial, Elemental, Fey, or Fiend that fails is forced back to its plane of origin.</p><div class=\"cat-description\"><p><strong>midi-qol</strong>: Automates the CHA save. On failure, an ItemMacro checks each target's HP and applies the appropriate condition effects. Targets over 50 HP are unaffected. Extraplanar creature banishment is notified but not mechanically enforced. The kill effect sets HP to 0.</p></div>",
+      "chat": "<p>You utter a word imbued with power from the Upper Planes. Each creature of your choice in range makes a Charisma saving throw. On a failed save, a target that has 50 Hit Points or fewer suffers an effect based on its current Hit Points:</p>\n<table><thead><tr><td>Hit Points</td><td>Effect</td></tr></thead><tbody><tr><td>0-20</td><td>The target dies.</td></tr><tr><td>21-30</td><td>Blinded, Deafened, and Stunned for 1 hour.</td></tr><tr><td>31-40</td><td>Blinded and Deafened for 10 minutes.</td></tr><tr><td>41-50</td><td>Deafened for 1 minute.</td></tr></tbody></table>\n<p>Regardless of HP, a Celestial, Elemental, Fey, or Fiend that fails is forced back to its plane of origin.</p>"
+    },
+    "source": {
+      "custom": "midi-qol sample",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "bonus",
+      "condition": "",
+      "value": 1
+    },
+    "duration": {
+      "value": "",
+      "units": "inst",
+      "expiry": null
+    },
+    "target": {
+      "affects": {
+        "type": "creature",
+        "count": "",
+        "choice": false,
+        "special": "each creature of your choice within range"
+      },
+      "template": {
+        "units": "ft",
+        "contiguous": false,
+        "stationary": false
+      }
+    },
+    "range": {
+      "value": "30",
+      "units": "ft",
+      "special": ""
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "ability": "",
+    "level": 7,
+    "school": "evo",
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "vocal"
+    ],
+    "activities": {
+      "dnd5eactivity000": {
+        "_id": "dnd5eactivity000",
+        "type": "save",
+        "activation": {
+          "type": "bonus",
+          "value": null,
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "override": false,
+          "units": "self"
+        },
+        "target": {
+          "prompt": true,
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "type": "creature",
+            "count": "",
+            "choice": false
+          },
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": [],
+          "critical": {
+            "allow": false
+          }
+        },
+        "save": {
+          "ability": [
+            "cha"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          },
+          "visible": true
+        },
+        "name": "",
+        "sort": 0,
+        "useConditionText": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "confirmTargets": "always",
+          "automationOnly": false,
+          "identifier": "",
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "otherActivityAsParentType": true,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "targetMustBeSeen": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "statuses": []
+        },
+        "useConditionReason": "",
+        "otherActivityId": "",
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true,
+        "friendlySave": "default"
+      }
+    },
+    "identifier": "divine-word",
+    "method": "spell",
+    "prepared": 0
+  },
+  "effects": [
+    {
+      "_id": "dvnWrdDeafened00",
+      "disabled": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "transfer": false,
+      "flags": {
+        "dae": {
+          "stackable": "none",
+          "macroRepeat": "none",
+          "specialDuration": [],
+          "transfer": false,
+          "dontApply": false
+        }
+      },
+      "name": "Divine Word (Deafened)",
+      "description": "<p>Deafened by Divine Word for 1 minute (41-50 HP when struck).</p>",
+      "statuses": [
+        "deafened"
+      ],
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "4.3.6",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "exportSource": null
+      },
+      "img": "icons/magic/holy/projectiles-blades-salvo-yellow.webp",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "sort": 0,
+      "showIcon": 2,
+      "start": null,
+      "origin": null,
+      "tint": "#ffffff",
+      "folder": null
+    },
+    {
+      "_id": "dvnWrdBlndDeaf00",
+      "disabled": false,
+      "duration": {
+        "value": 600,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "transfer": false,
+      "flags": {
+        "dae": {
+          "stackable": "none",
+          "macroRepeat": "none",
+          "specialDuration": [],
+          "transfer": false,
+          "dontApply": false
+        }
+      },
+      "name": "Divine Word (Blinded & Deafened)",
+      "description": "<p>Blinded and Deafened by Divine Word for 10 minutes (31-40 HP when struck).</p>",
+      "statuses": [
+        "blinded",
+        "deafened"
+      ],
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "4.3.6",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "exportSource": null
+      },
+      "img": "icons/magic/holy/projectiles-blades-salvo-yellow.webp",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "sort": 0,
+      "showIcon": 2,
+      "start": null,
+      "origin": null,
+      "tint": "#ffffff",
+      "folder": null
+    },
+    {
+      "_id": "dvnWrdAllThree00",
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "transfer": false,
+      "flags": {
+        "dae": {
+          "stackable": "none",
+          "macroRepeat": "none",
+          "specialDuration": [],
+          "transfer": false,
+          "dontApply": false
+        }
+      },
+      "name": "Divine Word (Blinded, Deafened & Stunned)",
+      "description": "<p>Blinded, Deafened, and Stunned by Divine Word for 1 hour (21-30 HP when struck).</p>",
+      "statuses": [
+        "blinded",
+        "deafened",
+        "stunned"
+      ],
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "4.3.6",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "exportSource": null
+      },
+      "img": "icons/magic/holy/projectiles-blades-salvo-yellow.webp",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "sort": 0,
+      "showIcon": 2,
+      "start": null,
+      "origin": null,
+      "tint": "#ffffff",
+      "folder": null
+    }
+  ],
+  "flags": {
+    "midiProperties": {
+      "magicdam": false,
+      "magiceffect": true,
+      "nodam": false,
+      "fulldam": false,
+      "halfdam": false,
+      "autoFailFriendly": false,
+      "autoSaveFriendly": false,
+      "rollOther": false,
+      "critOther": false,
+      "offHandWeapon": false,
+      "concentration": false,
+      "toggleEffect": false,
+      "ignoreTotalCover": false,
+      "confirmTargets": "default",
+      "noConcentrationCheck": false,
+      "idr": false,
+      "idi": false,
+      "idv": false,
+      "ida": false
+    },
+    "midi-qol": {
+      "onUseMacroName": "[postActiveEffects]ItemMacro",
+      "rollAttackPerTarget": "default",
+      "itemCondition": "",
+      "effectCondition": "",
+      "reactionCondition": "",
+      "otherCondition": "",
+      "removeAttackDamageButtons": "default"
+    },
+    "itemacro": {
+      "macro": {
+        "name": "Divine Word",
+        "type": "script",
+        "img": "icons/svg/dice-target.svg",
+        "scope": "global",
+        "command": "// Divine Word — apply HP-threshold effects to targets that failed their save\nconst failedTargets = workflow.failedSaves.documents;\nif (!failedTargets.length) return;\n\nfor (const token of failedTargets) {\n  const hp = token.actor?.system?.attributes?.hp?.value ?? 0;\n  if (hp <= 0) continue;\n\n  if (hp <= 20) {\n    // 0-20 HP: the target dies\n    await token.actor.update({\"system.attributes.hp.value\": 0});\n    await MidiQOL.applyTokenDamage([{damage: hp, type: \"none\"}], hp, new Set([token]), workflow.item, new Set(), {forceApply: true});\n  } else if (hp <= 30) {\n    // 21-30 HP: Blinded, Deafened, and Stunned for 1 hour\n    const effect = workflow.item.effects.find(e => e._id === \"dvnWrdAllThree00\" || e.name.includes(\"Stunned\"));\n    if (effect) await MidiQOL.socket().executeAsGM(\"createEffects\", {actorUuid: token.actor.uuid, effects: [effect.toObject()]});\n  } else if (hp <= 40) {\n    // 31-40 HP: Blinded and Deafened for 10 minutes\n    const effect = workflow.item.effects.find(e => e._id === \"dvnWrdBlndDeaf00\" || (e.name.includes(\"Blinded\") && !e.name.includes(\"Stunned\")));\n    if (effect) await MidiQOL.socket().executeAsGM(\"createEffects\", {actorUuid: token.actor.uuid, effects: [effect.toObject()]});\n  } else if (hp <= 50) {\n    // 41-50 HP: Deafened for 1 minute\n    const effect = workflow.item.effects.find(e => e._id === \"dvnWrdDeafened00\" || (e.name.includes(\"Deafened\") && !e.name.includes(\"Blinded\")));\n    if (effect) await MidiQOL.socket().executeAsGM(\"createEffects\", {actorUuid: token.actor.uuid, effects: [effect.toObject()]});\n  }\n  // 51+ HP: no effect\n\n  // Extraplanar creatures (Celestial, Elemental, Fey, Fiend) are forced back to their plane\n  const creatureType = token.actor?.system?.details?.type?.value?.toLowerCase() ?? \"\";\n  if ([\"celestial\", \"elemental\", \"fey\", \"fiend\"].includes(creatureType)) {\n    const td = token;\n    await td.update({hidden: true});\n    ui.notifications.info(`${token.name} (${creatureType}) is banished back to its plane of origin by Divine Word and cannot return for 24 hours!`);\n  }\n}",
+        "sort": 0,
+        "ownership": {
+          "default": 3
+        },
+        "flags": {},
+        "_stats": {
+          "systemId": null,
+          "systemVersion": null,
+          "coreVersion": null,
+          "createdTime": null,
+          "modifiedTime": null,
+          "lastModifiedBy": null
+        },
+        "_id": null,
+        "folder": null
+      }
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": []
+      }
+    },
+    "cat": {
+      "automation": {
+        "version": "1.0.0",
+        "notes": "Champions Guild Automation: midi-qol's automation (its sample item, midi-qol 14.7), checked - kept here so Mass Apply needs no other source. midi-qol: Automates the CHA save. On failure, an ItemMacro checks each target's HP and applies the appropriate condition effects. Targets over 50 HP are unaffected. Extraplanar creature banishment is notified but not mechanically enforced. The kill effect sets HP to 0."
+      },
+      "macros": {
+        "item": [
+          {
+            "source": "midi-qol",
+            "rules": "all",
+            "identifier": "automation-notes"
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": "Compendium.midi-qol.midiqol-sample-items.Item.DivineWord000000",
+    "duplicateSource": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "4.3.6",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

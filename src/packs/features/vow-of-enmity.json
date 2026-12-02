@@ -1,0 +1,612 @@
+{
+  "_id": "cgaMqvowofenmity",
+  "name": "Vow of Enmity",
+  "type": "feat",
+  "folder": null,
+  "img": "icons/magic/fire/explosion-embers-evade-silhouette.webp",
+  "system": {
+    "description": {
+      "value": "<div class=\"cat-description\"><p><em>midi-qol: Utter Vow gives you advantage on attack rolls against the creature for 1 minute; Transfer Vow moves the vow to another creature within 30 feet when the first drops to 0 hit points, keeping the time left. Uses are tracked on this item: on a 2024 Paladin, point Utter Vow's consumption at your Channel Divinity feature.</em></p><p><em>No rules text (not SRD; Player's Handbook (2024)): give the character your own copy and apply this automation to it with CAT's CatKit, which keeps your copy's description.</em></p></div>",
+      "chat": ""
+    },
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "Player's Handbook (2024)",
+      "page": "",
+      "custom": "midi-qol sample",
+      "license": ""
+    },
+    "activities": {
+      "vowMakeVowAct000": {
+        "type": "utility",
+        "_id": "vowMakeVowAct000",
+        "name": "Utter Vow",
+        "sort": 0,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": true,
+          "condition": "When you take the Attack action"
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "units": "minute",
+          "value": "1",
+          "concentration": false,
+          "override": true,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "vowSelfAdvant000",
+            "uuid": null,
+            "level": {}
+          },
+          {
+            "_id": "vowTargetMark000",
+            "uuid": null,
+            "level": {}
+          }
+        ],
+        "range": {
+          "units": "ft",
+          "value": "30",
+          "override": true,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "count": "1",
+            "type": "creature",
+            "special": ""
+          },
+          "override": true,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "midiProperties": {
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "",
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": false,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "toggleEffect": false,
+          "forceConsumeDialog": "never",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "autoConsume": false,
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "otherActivityAsParentType": true,
+          "chooseEffects": false,
+          "ignoreFullCover": false,
+          "targetMustBeSeen": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "statuses": []
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "otherActivityId": null,
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true
+      },
+      "vowSwapVowAct000": {
+        "type": "utility",
+        "_id": "vowSwapVowAct000",
+        "name": "Transfer Vow",
+        "sort": 1,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": true,
+          "condition": "When the vowed creature drops to 0 hit points (no action required)"
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "duration": {
+          "units": "minute",
+          "value": "1",
+          "concentration": false,
+          "override": true,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "vowTargetMark000",
+            "uuid": null,
+            "level": {}
+          }
+        ],
+        "range": {
+          "units": "ft",
+          "value": "30",
+          "override": true,
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "count": "1",
+            "type": "creature",
+            "special": ""
+          },
+          "override": true,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "midiProperties": {
+          "confirmTargets": "default",
+          "automationOnly": false,
+          "identifier": "",
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": false,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "toggleEffect": false,
+          "forceConsumeDialog": "never",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "autoConsume": false,
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "otherActivityAsParentType": true,
+          "chooseEffects": false,
+          "ignoreFullCover": false,
+          "targetMustBeSeen": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "statuses": []
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "otherActivityId": null,
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true
+      }
+    },
+    "uses": {
+      "max": "1",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "sr",
+          "type": "recoverAll",
+          "formula": ""
+        }
+      ]
+    },
+    "type": {
+      "value": "class",
+      "subtype": "channelDivinity"
+    },
+    "requirements": "Oath of Vengeance Paladin 3",
+    "properties": [],
+    "identifier": "vow-of-enmity",
+    "prerequisites": {
+      "level": null,
+      "repeatable": false,
+      "items": []
+    },
+    "advancement": {},
+    "crewed": false,
+    "enchant": {}
+  },
+  "effects": [
+    {
+      "_id": "vowSelfAdvant000",
+      "name": "Vow of Enmity",
+      "img": "icons/magic/fire/explosion-embers-evade-silhouette.webp",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "origin": null,
+      "duration": {
+        "value": 10,
+        "units": "rounds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "description": "",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "disableIncapacitated": false,
+          "selfTarget": true,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "stackable": "noneName",
+          "showIcon": false,
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "specialDuration": [],
+          "enableCondition": "",
+          "disableCondition": ""
+        }
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.advantage.attack.all",
+            "value": "targetUuid === \"\"",
+            "priority": 20,
+            "type": "custom",
+            "phase": "initial",
+            "_id": "w6aaAECkJbDOO0qV",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "start": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null
+    },
+    {
+      "_id": "vowTargetMark000",
+      "name": "Marked by Vow of Enmity",
+      "img": "icons/magic/fire/explosion-embers-evade-silhouette.webp",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "origin": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "disableIncapacitated": false,
+          "selfTarget": false,
+          "selfTargetAlways": false,
+          "dontApply": false,
+          "stackable": "noneName",
+          "showIcon": false,
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "specialDuration": [],
+          "enableCondition": "",
+          "disableCondition": ""
+        }
+      },
+      "system": {
+        "changes": [],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "dnd5e",
+        "systemVersion": "5.3.3",
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "start": null,
+      "tint": "#ffffff",
+      "showIcon": 1,
+      "folder": null
+    }
+  ],
+  "flags": {
+    "dae": {
+      "macro": {
+        "name": "Vow of Enmity",
+        "type": "script",
+        "img": "icons/svg/dice-target.svg",
+        "scope": "global",
+        "command": "const version = \"13.0.64\";\ntry {\n  if (args[0].macroPass !== \"postActiveEffects\") return;\n  const target = workflow.targets.documents[0];\n  if (!target) return;\n  const ADV = \"flags.midi-qol.advantage.attack.all\";\n  const markName = \"Marked by Vow of Enmity\";\n  const mine = ef => MidiQOL.getItemFromEffectOrigin(ef.origin ?? \"\")?.uuid === macroItem.uuid;\n  const isTransfer = rolledActivity?.id === \"vowSwapVowAct000\";\n\n  const selfEffect = actor.effects.find(ef => ef.name === macroItem.name && mine(ef));\n  if (!selfEffect) {\n    if (isTransfer) {\n      ui.notifications?.warn(`${macroItem.name}: no active vow to transfer.`);\n      workflow.aborted = true;\n    }\n    return;\n  }\n\n  // RAW the vow only transfers once the vowed creature is at 0 HP.\n  if (isTransfer) {\n    const prevUuid = selfEffect.system.changes.find(c => c.key === ADV)?.value?.match(/\"([^\"]+)\"/)?.[1];\n    const prev = prevUuid ? await fromUuid(prevUuid) : null;\n    if (prev && (prev.actor?.system?.attributes?.hp?.value ?? 0) > 0) {\n      const ok = await foundry.applications.api.DialogV2.confirm({\n        window: { title: macroItem.name },\n        content: `<p>${prev.name} still has hit points - the vow transfers only when the vowed creature drops to 0. Transfer anyway?</p>`,\n        rejectClose: false\n      });\n      if (!ok) { workflow.aborted = true; return; }\n    }\n  }\n\n  // The advantage lives on the paladin; only the stored uuid changes.\n  const changes = selfEffect.system.changes.map(c => c.key === ADV\n    ? { ...c, value: `targetUuid === \"${target.uuid}\"` }\n    : c);\n  await selfEffect.update({ \"system.changes\": changes });\n\n  for (const t of canvas.tokens?.placeables ?? []) {\n    if (t.document === target) continue;\n    for (const ef of (t.actor?.effects ?? []).filter(ef => ef.name === markName && mine(ef))) await ef.delete();\n  }\n  const marker = target.actor?.effects?.find(ef => ef.name === markName && mine(ef));\n  if (marker) await MidiQOL.addDependent(selfEffect, marker);\n} catch (err) {\n  console.error(`${macroItem?.name} ${version}`, err);\n}\n",
+        "sort": 0,
+        "ownership": {
+          "default": 0
+        },
+        "flags": {},
+        "_stats": {}
+      }
+    },
+    "midiProperties": {
+      "nodam": false,
+      "fulldam": false,
+      "halfdam": false,
+      "rollOther": false,
+      "critOther": false,
+      "magicdam": false,
+      "magiceffect": false,
+      "concentration": false,
+      "toggleEffect": false,
+      "autoFailFriendly": false,
+      "offHandWeapon": false,
+      "ignoreTotalCover": false,
+      "autoSaveFriendly": false,
+      "confirmTargets": "default",
+      "noConcentrationCheck": false,
+      "idr": false,
+      "idi": false,
+      "idv": false,
+      "ida": false
+    },
+    "midi-qol": {
+      "effectActivation": false,
+      "rollAttackPerTarget": "default",
+      "itemCondition": "",
+      "reactionCondition": "",
+      "effectCondition": "",
+      "otherCondition": "",
+      "AoETargetType": "any",
+      "AoETargetTypeIncludeSelf": true,
+      "autoTarget": "default",
+      "removeAttackDamageButtons": "default",
+      "onUseMacroName": "[postActiveEffects]ItemMacro"
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": [],
+        "effect": []
+      }
+    },
+    "cat": {
+      "automation": {
+        "version": "1.0.0",
+        "notes": "Champions Guild Automation: midi-qol's automation (its sample item, midi-qol 14.7), checked - kept here so Mass Apply needs no other source. midi-qol: Utter Vow gives you advantage on attack rolls against the creature for 1 minute; Transfer Vow moves the vow to another creature within 30 feet when the first drops to 0 hit points, keeping the time left. Uses are tracked on this item: on a 2024 Paladin, point Utter Vow's consumption at your Channel Divinity feature. No rules text (not SRD; Player's Handbook (2024)): give the character your own copy and apply this automation to it with CAT's CatKit, which keeps your copy's description."
+      },
+      "macros": {
+        "item": [
+          {
+            "source": "midi-qol",
+            "rules": "all",
+            "identifier": "automation-notes"
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": "Compendium.midi-qol.midiqol-sample-items.Item.vowOfEnmity00000",
+    "duplicateSource": null,
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "5.3.3",
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

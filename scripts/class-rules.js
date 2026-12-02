@@ -9,7 +9,7 @@
 //  - Rage upkeep: a Rage that wasn't extended this turn (attack, forced save or the Bonus Action) ends at the end of the
 //    Barbarian's turn (not from level 15, Persistent Rage).
 //  - Martial Arts: Monk weapons and the Unarmed Strike get the Finesse property (an enchantment on each weapon).
-import { MODULE_ID, reduceDamage, hasFeat, askOwner, edgeDistance, isIncapacitated, turnKey } from "./main.js";
+import { MODULE_ID, reduceDamage, hasFeat, askOwner, edgeDistance, isIncapacitated, turnKey, automated } from "./main.js";
 
 export const classLevel = (actor, cls) => Number(actor?.classes?.[cls]?.system?.levels ?? 0);
 export const featItem = (actor, identifier) => actor?.items?.find((i) => i.system?.identifier === identifier);
@@ -283,7 +283,7 @@ const maChanges = (actor) => {
     { key: "activities[attack].attack.ability", value: best, type: "override", priority: 20, phase: "initial" }];
 };
 async function ensureMartialArts(actor) {
-  if (!isGM() || !actor?.items || martialBusy.has(actor.uuid)) return;
+  if (!isGM() || !actor?.items || martialBusy.has(actor.uuid) || !automated(actor)) return;
   // Dazzling Footwork (College of Dance) gives the Unarmed Strike the same Dexterity option.
   const feature = featItem(actor, "martial-arts") ?? featItem(actor, "dazzling-footwork");
   if (!feature) return;
@@ -306,6 +306,7 @@ async function ensureMartialArts(actor) {
 Hooks.on("createItem", (item) => { if (item.parent instanceof Actor) ensureMartialArts(item.parent); });
 Hooks.on("updateActor", (actor, changes) => { if (foundry.utils.hasProperty(changes, "system.abilities.dex") || foundry.utils.hasProperty(changes, "system.abilities.str")) ensureMartialArts(actor); });
 Hooks.once("ready", () => { if (isGM()) for (const a of game.actors) if (a.type === "character") ensureMartialArts(a); });
+Hooks.on("champions-guild-automation.applied", (actor) => ensureMartialArts(actor));
 
 // ------------------------------------------------------------------ Starry Form light, Primal Companion, browser
 // Starry Form sheds light while active: put the token's light back when the form's effect ends.

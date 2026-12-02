@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-12-02",
  "features": [
   {
    "group": "Artificer",
@@ -1714,7 +1714,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "midi-qol sample item checked (activities run)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run)",
    "identifier": "preserve-life"
   },
   {
@@ -1725,7 +1725,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "midi-qol sample item checked (activities run)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run)",
    "identifier": "blessed-healer"
   },
   {
@@ -1769,7 +1769,7 @@
    "source": "PHB",
    "category": "done",
    "priority": 1,
-   "note": "midi-qol sample item checked (activities run)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run)",
    "identifier": "warding-flare"
   },
   {
@@ -2088,7 +2088,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol sample item checked (activities run)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run)",
    "identifier": "natures-ward"
   },
   {
@@ -3496,7 +3496,7 @@
    "source": "PHB",
    "category": "done",
    "priority": 1,
-   "note": "midi-qol sample item checked (activities run)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run)",
    "identifier": "elemental-attunement"
   },
   {
@@ -4090,7 +4090,7 @@
    "source": "PHB",
    "category": "done",
    "priority": 1,
-   "note": "midi-qol sample item checked (activities run)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run)",
    "identifier": "vow-of-enmity"
   },
   {
@@ -4772,7 +4772,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "midi-qol sample item checked (activities run)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run)",
    "identifier": "uncanny-dodge"
   },
   {
@@ -5498,7 +5498,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)",
    "identifier": "careful-spell"
   },
   {
@@ -5509,7 +5509,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)",
    "identifier": "distant-spell"
   },
   {
@@ -5520,7 +5520,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)",
    "identifier": "empowered-spell"
   },
   {
@@ -5531,7 +5531,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)",
    "identifier": "extended-spell"
   },
   {
@@ -5542,7 +5542,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)",
    "identifier": "heightened-spell"
   },
   {
@@ -5553,7 +5553,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)",
    "identifier": "quickened-spell"
   },
   {
@@ -5564,7 +5564,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)",
    "identifier": "seeking-spell"
   },
   {
@@ -5575,7 +5575,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)",
    "identifier": "subtle-spell"
   },
   {
@@ -5586,7 +5586,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)",
    "identifier": "transmuted-spell"
   },
   {
@@ -5597,7 +5597,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)",
    "identifier": "twinned-spell"
   },
   {
@@ -6653,7 +6653,7 @@
    "source": "PHB",
    "category": "done",
    "priority": 1,
-   "note": "midi-qol sample item checked (activities run) - midi ships Arcane Ward; an older one-character fix exists in Macros (Ambrose)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi ships Arcane Ward; an older one-character fix exists in Macros (Ambrose)",
    "identifier": "arcane-ward"
   },
   {

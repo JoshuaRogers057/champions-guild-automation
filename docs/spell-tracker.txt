@@ -15,7 +15,7 @@
 0|Fire Bolt|SRD|done|1|
 0|Friends|PHB|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item
 0|Guidance|SRD|done|1|Skill picker, +1d4
-0|Light|SRD|midi|3|midi-qol's CAT automation (Mass Apply offers it); no CGA copy so midi's version stays in charge
+0|Light|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's CAT automation (Mass Apply offers it); checked in v0.58.0
 0|Mage Hand|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 0|Mending|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 0|Message|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
@@ -30,7 +30,7 @@
 0|Shillelagh|SRD|done|1|Spellcasting ability + bigger damage die on the club/staff
 0|Shocking Grasp|SRD|done|1|No reactions until its next turn
 0|Sorcerous Burst|SRD|done|2|Damage dice explode on 8s, up to spellcasting-modifier extra dice
-0|Spare the Dying|SRD|done|2|midi-qol's sample item, checked in the test world: Stable
+0|Spare the Dying|SRD|done|2|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: Stable
 0|Starry Wisp|SRD|done|2|Target can't be invisible until end of your next turn
 0|Thaumaturgy|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 0|Thorn Whip|PHB|done|1|Melee spell attack; pull Large or smaller 10 ft toward you (no token spin)
@@ -55,13 +55,13 @@
 1|Create or Destroy Water|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 1|Cure Wounds|SRD|done|1|
 1|Detect Evil and Good|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
-1|Detect Magic|SRD|midi|3|midi-qol's CAT automation (Mass Apply offers it); no CGA copy so midi's version stays in charge
+1|Detect Magic|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's CAT automation (Mass Apply offers it); checked in v0.58.0
 1|Detect Poison and Disease|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 1|Disguise Self|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 1|Dissonant Whispers|SRD|done|2|Half on save; the forced Reaction move is DM-handled
 1|Divine Favor|SRD|done|1|+1d4 radiant on weapon hits
 1|Divine Smite|SRD|done|1|Via Paladin's Smite prompt
-1|Ensnaring Strike|SRD|done|2|midi-qol's sample item, checked in the test world: cast after a hit: Restrained, 1d6 Piercing per turn, Athletics to escape
+1|Ensnaring Strike|SRD|done|2|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: cast after a hit: Restrained, 1d6 Piercing per turn, Athletics to escape
 1|Entangle|SRD|done|2|Restrained on failed STR save; action STR check to escape; difficult terrain
 1|Expeditious Retreat|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 1|Faerie Fire|SRD|done|1|Outlined creatures: attacks against them have advantage, no invisibility
@@ -74,12 +74,12 @@
 1|Guiding Bolt|SRD|done|1|CGA item (Mass Apply) since v0.45.0: midi-qol 14.7 removed its sample item, so the module keeps that version - 4d6 Radiant + Advantage on the next attack against it
 1|Hail of Thorns|PHB|done|2|Next ranged weapon hit: DEX save in a 5-ft area around the target
 1|Healing Word|SRD|done|1|
-1|Hellish Rebuke|SRD|done|1|midi-qol's sample item, checked in the test world: DEX save 2d10 Fire (Reaction)
+1|Hellish Rebuke|SRD|done|1|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: DEX save 2d10 Fire (Reaction)
 1|Heroism|SRD|done|2|Temp HP = spellcasting mod at the start of each turn; immune to Frightened
 1|Hex|SRD|done|1|+1d6 on hits, Curse New Creature
 1|Hunter's Mark|SRD|done|1|+1d6 on hits, Move Mark
 1|Ice Knife|SRD|done|1|Attack, then DEX save for everything within 5 ft
-1|Identify|SRD|midi|3|midi-qol's CAT automation (Mass Apply offers it); no CGA copy so midi's version stays in charge
+1|Identify|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's CAT automation (Mass Apply offers it); checked in v0.58.0
 1|Illusory Script|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 1|Inflict Wounds|SRD|done|1|2024: CON save, half on success
 1|Jump|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
@@ -94,7 +94,7 @@
 1|Shield|SRD|done|1|CGA item (Mass Apply) since v0.45.0: midi-qol 14.7 removed its sample item, so the module keeps that version - +5 AC until your next turn, Magic Missile immunity
 1|Shield of Faith|SRD|done|1|+2 AC (concentration)
 1|Silent Image|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
-1|Sleep|SRD|done|1|midi-qol's sample item, checked in the test world: WIS save, Incapacitated then Unconscious
+1|Sleep|SRD|done|1|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: WIS save, Incapacitated then Unconscious
 1|Speak with Animals|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 1|Spellfire Flare|FR|done|1|CGA item: one ranged spell attack per blast (+1 per slot level above 1), 2d10 Radiant; ignores Half/Three-Quarters Cover during its attacks (module rule)
 1|Tasha's Hideous Laughter|SRD|done|2|aka Hideous Laughter. Prone + Incapacitated; repeat save end of turn and on damage (with advantage)
@@ -142,9 +142,9 @@
 2|Heat Metal|SRD|done|2|Bonus action to repeat damage; drop the object or disadvantage
 2|Hold Person|SRD|done|1|Paralyzed; repeat WIS save end of each turn; extra target per slot
 2|Homunculus Servant|EB|done|2|CGA item + summon actor: HP 5 + 5/level, Force Strike (melee/30 ft) at your spell attack; replacing an old homunculus is by hand
-2|Invisibility|SRD|done|1|midi-qol's sample item, checked in the test world: Invisible while you concentrate
+2|Invisibility|SRD|done|1|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: Invisible while you concentrate
 2|Knock|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
-2|Lesser Restoration|SRD|done|2|midi-qol's sample item, checked in the test world: removes the chosen condition
+2|Lesser Restoration|SRD|done|2|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: removes the chosen condition
 2|Levitate|SRD|done|3|
 2|Locate Animals or Plants|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 2|Locate Object|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
@@ -157,7 +157,7 @@
 2|Moonbeam|SRD|done|1|Zone: CON save radiant on entering/starting turn; move the beam as a bonus action
 2|Nystul's Magic Aura|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: aka Arcanist's Magic Aura
 2|Pass without Trace|SRD|done|2|CGA item (Mass Apply) since v0.45.0: midi-qol 14.7 removed its sample item, so the module keeps that version - +10 Stealth aura
-2|Phantasmal Force|SRD|done|3|midi-qol's sample item, checked in the test world: Seeing Illusions
+2|Phantasmal Force|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: Seeing Illusions
 2|Prayer of Healing|SRD|done|2|
 2|Protection from Poison|SRD|done|2|
 2|Ray of Enfeeblement|SRD|done|2|Weaker damage + STR disadvantage; repeat save end of each turn
@@ -174,7 +174,7 @@
 2|Summon Beast|PHB|done|2|Spirits in the CGA: Summoned Creatures compendium
 2|Uncertain Footing|AU|done|1|CGA item: up to 3 creatures INT save or Speed halved / no Dash; repeat save at the end of each turn
 2|Warding Bond|SRD|done|2|+1 AC/saves, resistance; caster takes the same damage
-2|Web|SRD|done|2|midi-qol's sample item, checked in the test world: DEX save or Restrained
+2|Web|SRD|done|2|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: DEX save or Restrained
 2|Wither and Bloom|AU|done|1|CGA item (from an earlier release): choose wither targets and the bloom creature; Hit Point Dice healing applied
 2|Zone of Truth|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 3|Animate Dead|SRD|done|2|Summon skeletons/zombies; command as bonus action
@@ -261,7 +261,7 @@
 4|Freedom of Movement|SRD|done|3|
 4|Giant Insect|SRD|done|3|Summon
 4|Grasping Vine|PHB|done|3|Pull 30 ft on a failed save; bonus action each turn
-4|Greater Invisibility|SRD|done|2|midi-qol's sample item, checked in the test world: Invisible while you concentrate
+4|Greater Invisibility|SRD|done|2|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: Invisible while you concentrate
 4|Guardian of Faith|SRD|done|2|Guardian deals 20 radiant on entering/starting turn, up to 60 total
 4|Hallucinatory Terrain|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 4|Ice Storm|SRD|done|2|
@@ -305,7 +305,7 @@
 5|Enervation|AU|done|2|CGA item: DEX save 6d8 Necrotic, Bonus Action Drain 2d8; you heal half the Necrotic, a success ends it (module rule)
 5|Flame Strike|SRD|done|1|
 5|Geas|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
-5|Grave Ground|AU|done|2|CGA item: up to four 10-ft squares placed one by one (v0.57.0; module rule) for enemies, STR save 6d6 Necrotic and -1d6 to their damage rolls, Difficult Terrain
+5|Grave Ground|AU|done|2|CGA item: up to four 10-ft squares placed one by one, each touching at least one other (v0.58.0; module rule checks it), Difficult Terrain for enemies only (v0.58.0); enemies there when it appears, entering or ending a turn there: STR save 6d6 Necrotic and -1d6 to their damage rolls; Concentration, up to 1 minute
 5|Greater Restoration|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 5|Hallow|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 5|Hold Monster|SRD|done|1|Paralyzed; repeat WIS save end of each turn
@@ -350,25 +350,25 @@
 6|Disintegrate|SRD|done|2|Dust at 0 HP
 6|Drawmij's Instant Summons|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: aka Instant Summons
 6|Elminster’s Effulgent Spheres|FR|done|3|CGA item + module rule: spheres as uses (6 +1/level), Energy Blast activity, Absorb Energy offered on elemental damage, ends when empty
-6|Eyebite|SRD|done|3|midi-qol's sample item, checked in the test world: choose Asleep / Panicked / Sickened
+6|Eyebite|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: choose Asleep / Panicked / Sickened
 6|Find the Path|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
-6|Flesh to Stone|SRD|done|3|midi-qol's sample item, checked in the test world: Restrained, turning to stone
+6|Flesh to Stone|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: Restrained, turning to stone
 6|Forbiddance|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 6|Globe of Invulnerability|SRD|done|3|Blocks spells of 5th level and lower
 6|Guards and Wards|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
-6|Harm|SRD|done|2|midi-qol's sample item, checked in the test world: CON save 14d6 Necrotic and lower HP maximum
+6|Harm|SRD|done|2|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: CON save 14d6 Necrotic and lower HP maximum
 6|Heal|SRD|done|2|
 6|Heroes' Feast|SRD|done|3|
 6|Magic Jar|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 6|Mass Suggestion|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 6|Move Earth|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 6|Otiluke's Freezing Sphere|SRD|done|3|aka Freezing Sphere
-6|Otto's Irresistible Dance|SRD|done|3|midi-qol's sample item, checked in the test world: Charmed dancing
+6|Otto's Irresistible Dance|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: Charmed dancing
 6|Planar Ally|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 6|Programmed Illusion|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 6|Summon Dinosaur|AU|done|3|CGA item + 3 summon actors (Ankylosaur / Triceratops / Tyrannosaur) scaling with the slot
 6|Summon Fiend|PHB|done|2|Spirits in the CGA: Summoned Creatures compendium
-6|Sunbeam|SRD|done|2|midi-qol's sample item, checked in the test world: CON save 6d8 Radiant + Blinded, new beam activity
+6|Sunbeam|SRD|done|2|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: CON save 6d8 Radiant + Blinded, new beam activity
 6|Tasha's Bubbling Cauldron|PHB|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item
 6|Transport via Plants|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 6|True Seeing|SRD|done|3|
@@ -378,10 +378,10 @@
 6|Word of Recall|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 7|Aura of Evasion|AU|done|3|CGA item: ally aura - Advantage on DEX saves and Evasion
 7|Conjure Celestial|SRD|done|3|2024: light aura heals or damages
-7|Delayed Blast Fireball|SRD|done|3|midi-qol's sample item, checked in the test world: charging bead
-7|Divine Word|SRD|done|3|midi-qol's sample item, checked in the test world: condition by remaining HP
+7|Delayed Blast Fireball|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: charging bead
+7|Divine Word|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: condition by remaining HP
 7|Etherealness|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
-7|Finger of Death|SRD|done|3|midi-qol's sample item, checked in the test world: 7d8 + 30 Necrotic
+7|Finger of Death|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: 7d8 + 30 Necrotic
 7|Fire Storm|SRD|done|3|
 7|Forcecage|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 7|Fractured Awareness|AU|done|3|CGA item: INT save 12d10 Psychic + Disadvantage on D20 Tests, repeat save each turn
@@ -391,11 +391,11 @@
 7|Plane Shift|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 7|Power Word Fortify|PHB|done|3|Split 120 temp HP between creatures
 7|Power Word Pain|AU|done|3|CGA item + module rule: 6d8 Force; at 100 HP or fewer Charmed (Speed 10, Disadvantage except CON saves, CON save to cast), repeat save
-7|Prismatic Spray|SRD|done|3|midi-qol's sample item, checked in the test world: random ray effect
+7|Prismatic Spray|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: random ray effect
 7|Project Image|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
-7|Regenerate|SRD|done|3|midi-qol's sample item, checked in the test world: 4d8 + 15 and 1 HP per turn
+7|Regenerate|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: 4d8 + 15 and 1 HP per turn
 7|Resurrection|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
-7|Reverse Gravity|SRD|done|3|midi-qol's sample item, checked in the test world: the save only; falling and positioning by hand
+7|Reverse Gravity|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: the save only; falling and positioning by hand
 7|Reweave Fate|AU|done|3|CGA item + module rule: offered on an ally's failed save or missed attack within 60 ft - reroll with Advantage, success gives 6d10 temp HP
 7|Sequester|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 7|Simbul’s Synostodweomer|FR|done|3|CGA item + module rule: the target casting with a slot is offered Hit Dice healing + your modifier
@@ -406,7 +406,7 @@
 8|Animal Shapes|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 8|Antimagic Field|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 8|Antipathy/Sympathy|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
-8|Befuddlement|SRD|done|3|midi-qol's sample item, checked in the test world: 10d12 Psychic + Befuddled
+8|Befuddlement|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: 10d12 Psychic + Befuddled
 8|Clone|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 8|Control Weather|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 8|Demiplane|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
@@ -423,29 +423,29 @@
 8|Maze|SRD|done|3|
 8|Mind Blank|SRD|done|3|
 8|Moment of Prescience|AU|done|3|CGA item + module rule: offered when you fail a save (becomes 20) or are hit (attack becomes 1)
-8|Power Word Stun|SRD|done|3|midi-qol's sample item, checked in the test world: Stunned at 150 HP or fewer
+8|Power Word Stun|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: Stunned at 150 HP or fewer
 8|Sunburst|SRD|done|3|Blinded with repeat saves
 8|Telepathy|PHB|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item
 8|Tsunami|SRD|done|3|Moving wall
 9|Astral Projection|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 9|Blade of Disaster|FR|done|3|CGA item: melee spell attacks 10d6 Force, Critical Hit on 18-20; Rift Attack activity for the other attacks
 9|Detonate|AU|done|3|CGA item + module rule: Explosive Seed CON save 10d10 Fire, Explosion activity DEX save 10d10 (Disadvantage if the seed dropped the target)
-9|Foresight|SRD|done|3|midi-qol's sample item, checked in the test world: Advantage on D20 Tests, attacks against it at Disadvantage
+9|Foresight|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: Advantage on D20 Tests, attacks against it at Disadvantage
 9|Gate|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 9|Hindsight|AU|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Divination visions - roleplay
-9|Imprisonment|SRD|done|3|midi-qol's sample item, checked in the test world: Restrained + Incapacitated
+9|Imprisonment|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: Restrained + Incapacitated
 9|Invulnerability|AU|done|3|CGA item: Immunity to all damage while concentrating
-9|Mass Heal|SRD|done|3|midi-qol's sample item, checked in the test world: 700 HP distribution dialog
-9|Meteor Swarm|SRD|done|3|midi-qol's sample item, checked in the test world: 20d6 Fire + 20d6 Bludgeoning
+9|Mass Heal|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: 700 HP distribution dialog
+9|Meteor Swarm|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: 20d6 Fire + 20d6 Bludgeoning
 9|Power Word Heal|SRD|done|3|
 9|Power Word Kill|SRD|done|3|Dies at 100 HP or less, otherwise 12d12 psychic
 9|Prismatic Wall|SRD|done|3|Layered wall effects
-9|Shapechange|SRD|done|3|midi-qol's sample item, checked in the test world: dnd5e transform - choose the creature in the Compendium Browser
-9|Storm of Vengeance|SRD|done|3|midi-qol's sample item, checked in the test world: round-by-round storm activities
+9|Shapechange|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: dnd5e transform - choose the creature in the Compendium Browser
+9|Storm of Vengeance|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: round-by-round storm activities
 9|Time Stop|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
-9|True Polymorph|SRD|done|3|midi-qol's sample item, checked in the test world: willing transform or unwilling save, then the Compendium Browser
-9|True Resurrection|SRD|done|3|midi-qol's sample item, checked in the test world: full HP, Exhaustion and death saves reset (the module also ends Poisoned/Diseased/Cursed)
+9|True Polymorph|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: willing transform or unwilling save, then the Compendium Browser
+9|True Resurrection|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: full HP, Exhaustion and death saves reset (the module also ends Poisoned/Diseased/Cursed)
 9|Vision of Elapsing Eons|AU|done|3|CGA item + module rule: INT save or 10d12 Psychic + Paralyzed; failed repeat saves add Exhaustion
 9|Wail of the Banshee|AU|done|3|CGA item + module rule: 50 HP or fewer die; others CON save 12d10 Psychic + Deafened
-9|Weird|SRD|done|3|midi-qol's sample item, checked in the test world: 10d10 Psychic + Frightened
+9|Weird|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: 10d10 Psychic + Frightened
 9|Wish|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)

@@ -15,7 +15,7 @@
 //  - Holy Water only harms Fiends and Undead. Dagger of Venom: a coated blade rolls its Poison Save on the next hit.
 //  - Passive effects: Mantle of Spell Resistance, Adamantine Armor (no crits against you), Bracers of Defense (off in
 //    armor or with a Shield). Boots of Speed: Opportunity Attacks against you have Disadvantage while they are active.
-import { MODULE_ID, reduceDamage, askOwner, askChoice, edgeDistance, isIncapacitated, turnKey } from "./main.js";
+import { MODULE_ID, reduceDamage, askOwner, askChoice, edgeDistance, isIncapacitated, turnKey, automated } from "./main.js";
 
 export const isGM = () => game.users.activeGM?.isSelf;
 export const tokenOf = (t) => t?.document ?? t;
@@ -362,6 +362,7 @@ function schedulePassives(actor) {
   passiveTimers.set(actor.uuid, setTimeout(() => syncPassives(actor).catch((err) => console.warn(`${MODULE_ID} | passive item sync failed`, err)), 300));
 }
 async function syncPassives(actor) {
+  if (!automated(actor)) return;
   for (const p of PASSIVES) {
     const cur = actor.effects.filter((e) => e.flags?.[MODULE_ID]?.passive === p.key);
     const want = p.active(actor);
@@ -393,6 +394,7 @@ Hooks.on("updateItem", (item, changes) => { if (["system.equipped", "system.attu
 // An enchantment applied to (or removed from) an item can change what it grants.
 for (const h of ["createActiveEffect", "deleteActiveEffect", "updateActiveEffect"]) Hooks.on(h, (e) => { if (e.parent instanceof Item && e.parent.parent instanceof Actor) schedulePassives(e.parent.parent); });
 Hooks.once("ready", () => { if (isGM()) for (const a of game.actors.filter((x) => x.type === "character")) schedulePassives(a); });
+Hooks.on("champions-guild-automation.applied", (actor) => schedulePassives(actor));
 
 // ------------------------------------------------------------------ Boots of Speed: Opportunity Attacks against you have Disadvantage
 Hooks.on("midi-qol.preAttackRollConfig", (workflow) => {

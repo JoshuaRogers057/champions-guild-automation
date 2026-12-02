@@ -11,7 +11,7 @@
 //  - Cosmic Omen (Weal/Woe) rolled on every Long Rest; Improved Warding Flare recharges on a Short Rest.
 //  - Psi-Bolstered Knack and Ambush: optional-bonus effects sized to your current die.
 //  - Rage riders (Fanatical Focus) end with the Rage.
-import { MODULE_ID, reduceDamage, hasFeat, askOwner, askChoice, edgeDistance, isIncapacitated, turnKey } from "./main.js";
+import { MODULE_ID, reduceDamage, hasFeat, askOwner, askChoice, edgeDistance, isIncapacitated, turnKey, automated } from "./main.js";
 import { classLevel, featItem, superiorityDie, psionicDie, rageEffect } from "./class-rules.js";
 
 const isGM = () => game.users.activeGM?.isSelf;
@@ -319,7 +319,7 @@ Hooks.on("dnd5e.transformActor", (original, source, data) => {
 // ------------------------------------------------------------------ Optional-bonus effects sized to the current die
 const dieBusy = new Set();
 async function ensureDieEffects(actor) {
-  if (!isGM() || !actor?.items || dieBusy.has(actor.uuid)) return;
+  if (!isGM() || !actor?.items || dieBusy.has(actor.uuid) || !automated(actor)) return;
   dieBusy.add(actor.uuid);
   try {
     const want = [];
@@ -364,3 +364,4 @@ async function ensureDieEffects(actor) {
 for (const h of ["createItem", "deleteItem"]) Hooks.on(h, (item) => { if (item.parent instanceof Actor) ensureDieEffects(item.parent); });
 Hooks.on("updateItem", (item, changes) => { if (item.parent instanceof Actor && item.type === "class" && foundry.utils.hasProperty(changes, "system.levels")) ensureDieEffects(item.parent); });
 Hooks.once("ready", () => { if (isGM()) for (const a of game.actors) if (a.type === "character") ensureDieEffects(a); });
+Hooks.on("champions-guild-automation.applied", (actor) => ensureDieEffects(actor));

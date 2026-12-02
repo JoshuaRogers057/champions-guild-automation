@@ -33,6 +33,7 @@
     "scripts/item-rules-books.js",
     "scripts/item-rules-dmg.js",
     "scripts/site-import.js",
+    "scripts/mass-apply.js",
     "scripts/character-rules.js",
     "scripts/polymorph.js",
     "scripts/bug-report.js",

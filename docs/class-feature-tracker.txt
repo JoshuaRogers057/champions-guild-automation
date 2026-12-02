@@ -159,12 +159,12 @@ Cleric|Knowledge Domain|6|Unfettered Mind|FR|done|3|CGA item (Mass Apply) since 
 Cleric|Knowledge Domain|17|Divine Foreknowledge|FR|done|3|BA: Advantage on D20 Tests for 1 hour (1/LR, or a level 6+ slot)
 Cleric|Life Domain|3|Disciple of Life|SRD|done|1|Slot healing spells add 2 + slot level automatically
 Cleric|Life Domain|3|Life Domain Spells|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: Sheet/advancement or manual
-Cleric|Life Domain|3|Preserve Life|SRD|done|2|midi-qol sample item checked (activities run)
-Cleric|Life Domain|6|Blessed Healer|SRD|done|2|midi-qol sample item checked (activities run)
+Cleric|Life Domain|3|Preserve Life|SRD|done|2|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run)
+Cleric|Life Domain|6|Blessed Healer|SRD|done|2|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run)
 Cleric|Life Domain|17|Supreme Healing|SRD|done|3|Healing dice maximized on your spells and Channel Divinity.
 Cleric|Light Domain|3|Light Domain Spells|PHB|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Sheet/advancement or manual
 Cleric|Light Domain|3|Radiance of the Dawn|PHB|done|2|Channel Divinity 30-ft emanation CON save, 2d10 + Cleric level Radiant (half).
-Cleric|Light Domain|3|Warding Flare|PHB|done|1|midi-qol sample item checked (activities run)
+Cleric|Light Domain|3|Warding Flare|PHB|done|1|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run)
 Cleric|Light Domain|6|Improved Warding Flare|PHB|done|2|Warding Flare recharges on Short Rests (module rule); temp HP prompt after using it.
 Cleric|Light Domain|17|Corona of Light|PHB|done|3|Light and an enemy save-Disadvantage aura for 1 minute (module rule).
 Cleric|Trickery Domain|3|Blessing of the Trickster|PHB|done|2|Activity effect: Advantage on Stealth until a Long Rest.
@@ -193,7 +193,7 @@ Druid||20|Archdruid|SRD|done|3|Fixed copy: Spends the other feature's uses by id
 Druid|Circle of the Land|3|Circle of the Land Spells|SRD|done|2|Choose Land activity adds the land's spells (always prepared) and removes the old ones.
 Druid|Circle of the Land|3|Land’s Aid|SRD|done|2|Fixed copy: Spends the other feature's uses by identifier, so it works on imported characters. Dice worked out from your Druid level.
 Druid|Circle of the Land|6|Natural Recovery|SRD|done|2|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium activities
-Druid|Circle of the Land|10|Nature’s Ward|SRD|done|3|midi-qol sample item checked (activities run)
+Druid|Circle of the Land|10|Nature’s Ward|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run)
 Druid|Circle of the Land|14|Nature’s Sanctuary|SRD|done|3|Fixed copy: Spends the other feature's uses by identifier, so it works on imported characters.
 Druid|Circle of the Moon|3|Circle Forms|PHB|done|1|Wild Shape (Circle Forms) transform: CR level/3, AC 13 + WIS, temp HP 3x Druid level, Moon spells castable; spends a Wild Shape use
 Druid|Circle of the Moon|3|Circle of the Moon Spells|PHB|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Sheet/advancement or manual
@@ -321,7 +321,7 @@ Monk|Warrior of Shadow|3|Shadow Arts|PHB|done|2|Darkvision effect; Darkness (1 F
 Monk|Warrior of Shadow|6|Shadow Step|PHB|done|2|Bonus Action Advantage on your next melee attack this turn.
 Monk|Warrior of Shadow|11|Improved Shadow Step|PHB|done|3|Reminder (spend the Focus and make the strike yourself).
 Monk|Warrior of Shadow|17|Cloak of Shadows|PHB|done|3|Invisible effect for 1 minute (3 Focus).
-Monk|Warrior of the Elements|3|Elemental Attunement|PHB|done|1|midi-qol sample item checked (activities run)
+Monk|Warrior of the Elements|3|Elemental Attunement|PHB|done|1|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run)
 Monk|Warrior of the Elements|3|Manipulate Elements|PHB|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Sheet/advancement or manual
 Monk|Warrior of the Elements|6|Elemental Burst|PHB|done|2|20-ft sphere DEX save, 3 Martial Arts dice of the chosen element (half).
 Monk|Warrior of the Elements|11|Stride of the Elements|PHB|done|3|Fly and swim speed effect for 10 minutes.
@@ -375,7 +375,7 @@ Paladin|Oath of the Noble Genies|7|Aura of Elemental Shielding|FR|done|2|Chosen 
 Paladin|Oath of the Noble Genies|15|Elemental Rebuke|FR|done|3|Reaction when hit: halve the damage and the attacker makes a DEX save, 2d10 + CHA of a chosen type (CHA uses/LR)
 Paladin|Oath of the Noble Genies|20|Noble Scion|FR|done|3|BA 10 minutes: Fly 60 ft hover; Minor Wish Reaction turns a failed D20 Test into a success for you or an ally in the aura (1/LR or a level 5 slot)
 Paladin|Oath of Vengeance|3|Oath of Vengeance Spells|PHB|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Sheet/advancement or manual
-Paladin|Oath of Vengeance|3|Vow of Enmity|PHB|done|1|midi-qol sample item checked (activities run)
+Paladin|Oath of Vengeance|3|Vow of Enmity|PHB|done|1|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run)
 Paladin|Oath of Vengeance|7|Relentless Avenger|PHB|done|2|Opportunity Attack hit: target's Speed 0 this turn.
 Paladin|Oath of Vengeance|15|Soul of Vengeance|PHB|done|3|Reaction activity: melee attack against the targeted creature.
 Paladin|Oath of Vengeance|20|Avenging Angel|PHB|done|3|Fly 60 effect; frightful aura at enemy turn starts (module rule).
@@ -437,7 +437,7 @@ Rogue||3|Rogue Subclass|PHB|done|3|CGA item (Mass Apply) since v0.46.0: built fo
 Rogue||3|Steady Aim|SRD|done|2|Activity effects: Advantage on the next attack this turn, Speed 0.
 Rogue||4|Ability Score Improvement|PHB|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: Sheet/advancement or manual
 Rogue||5|Cunning Strike|SRD|done|1|Choice in the Sneak Attack prompt (Poison/Trip/Withdraw; Daze/Obscure/Knock Out at 14); saves run automatically
-Rogue||5|Uncanny Dodge|SRD|done|1|midi-qol sample item checked (activities run)
+Rogue||5|Uncanny Dodge|SRD|done|1|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run)
 Rogue||7|Evasion|SRD|done|1|superSaver/semiSuperSaver on DEX (not while Incapacitated)
 Rogue||7|Reliable Talent|SRD|done|2|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium flag
 Rogue||11|Improved Cunning Strike|SRD|done|3|Second Cunning Strike effect in the Sneak Attack prompt.
@@ -503,16 +503,16 @@ Sorcerer|Draconic Sorcery|3|Draconic Spells|SRD|done|3|CGA item (Mass Apply) sin
 Sorcerer|Draconic Sorcery|6|Elemental Affinity|SRD|done|2|Choose Type sets resistance; +CHA to spell damage of that type.
 Sorcerer|Draconic Sorcery|14|Dragon Wings|SRD|done|3|Fixed copy: Spends the other feature's uses by identifier, so it works on imported characters.
 Sorcerer|Draconic Sorcery|18|Dragon Companion|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: Summon Dragon without concentration - manual
-Sorcerer|Metamagic||Careful Spell|SRD|done|1|midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)
-Sorcerer|Metamagic||Distant Spell|SRD|done|2|midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)
-Sorcerer|Metamagic||Empowered Spell|SRD|done|2|midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)
-Sorcerer|Metamagic||Extended Spell|SRD|done|2|midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)
-Sorcerer|Metamagic||Heightened Spell|SRD|done|1|midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)
-Sorcerer|Metamagic||Quickened Spell|SRD|done|1|midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)
-Sorcerer|Metamagic||Seeking Spell|SRD|done|2|midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)
-Sorcerer|Metamagic||Subtle Spell|SRD|done|1|midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)
-Sorcerer|Metamagic||Transmuted Spell|SRD|done|2|midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)
-Sorcerer|Metamagic||Twinned Spell|SRD|done|1|midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)
+Sorcerer|Metamagic||Careful Spell|SRD|done|1|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)
+Sorcerer|Metamagic||Distant Spell|SRD|done|2|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)
+Sorcerer|Metamagic||Empowered Spell|SRD|done|2|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)
+Sorcerer|Metamagic||Extended Spell|SRD|done|2|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)
+Sorcerer|Metamagic||Heightened Spell|SRD|done|1|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)
+Sorcerer|Metamagic||Quickened Spell|SRD|done|1|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)
+Sorcerer|Metamagic||Seeking Spell|SRD|done|2|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)
+Sorcerer|Metamagic||Subtle Spell|SRD|done|1|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)
+Sorcerer|Metamagic||Transmuted Spell|SRD|done|2|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)
+Sorcerer|Metamagic||Twinned Spell|SRD|done|1|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi-qol ships it (verify with 2024 costs)
 Sorcerer|Shadow Sorcery|3|Shadow Spells|RV|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Always-prepared spells from the sheet
 Sorcerer|Shadow Sorcery|3|Power of Shadow|RV|done|1|Darkvision 120 / Blindsight 10; Strength of the Grave - dropping to 0 HP asks for a CHA save (DC 5 + damage) to stay at CHA + level HP (1/LR)
 Sorcerer|Shadow Sorcery|6|Beasts of Ill Omen|RV|done|2|3 Sorcery Points: Summon Beast as a BA without a slot (optional no-Concentration 1-minute version); enemies within 5 ft of the beast have Disadvantage on saves vs your spells
@@ -608,7 +608,7 @@ Wizard||18|Spell Mastery|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd
 Wizard||19|Epic Boon|SRD|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Sheet/advancement or manual
 Wizard||20|Signature Spells|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium
 Wizard|Abjurer|3|Abjuration Savant|PHB|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Sheet/advancement or manual
-Wizard|Abjurer|3|Arcane Ward|PHB|done|1|midi-qol sample item checked (activities run) - midi ships Arcane Ward; an older one-character fix exists in Macros (Ambrose)
+Wizard|Abjurer|3|Arcane Ward|PHB|done|1|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run) - midi ships Arcane Ward; an older one-character fix exists in Macros (Ambrose)
 Wizard|Abjurer|6|Projected Ward|PHB|done|2|Reaction prompt to absorb an ally's damage with your Arcane Ward (module rule).
 Wizard|Abjurer|10|Spell Breaker|PHB|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Sheet/advancement or manual
 Wizard|Abjurer|14|Spell Resistance|PHB|done|3|Advantage on saves vs spells; spell damage halved (module rule).

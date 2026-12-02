@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "spells": [
   {
    "level": 0,
@@ -105,9 +105,9 @@
    "level": 0,
    "name": "Light",
    "source": "SRD",
-   "category": "midi",
+   "category": "done",
    "priority": 3,
-   "note": "midi-qol's CAT automation (Mass Apply offers it); no CGA copy so midi's version stays in charge",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's CAT automation (Mass Apply offers it); checked in v0.58.0",
    "aka": null,
    "identifier": "light"
   },
@@ -257,7 +257,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "midi-qol's sample item, checked in the test world: Stable",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: Stable",
    "aka": null,
    "identifier": "spare-the-dying"
   },
@@ -505,9 +505,9 @@
    "level": 1,
    "name": "Detect Magic",
    "source": "SRD",
-   "category": "midi",
+   "category": "done",
    "priority": 3,
-   "note": "midi-qol's CAT automation (Mass Apply offers it); no CGA copy so midi's version stays in charge",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's CAT automation (Mass Apply offers it); checked in v0.58.0",
    "aka": null,
    "identifier": "detect-magic"
   },
@@ -567,7 +567,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "midi-qol's sample item, checked in the test world: cast after a hit: Restrained, 1d6 Piercing per turn, Athletics to escape",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: cast after a hit: Restrained, 1d6 Piercing per turn, Athletics to escape",
    "aka": null,
    "identifier": "ensnaring-strike"
   },
@@ -697,7 +697,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "midi-qol's sample item, checked in the test world: DEX save 2d10 Fire (Reaction)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: DEX save 2d10 Fire (Reaction)",
    "aka": null,
    "identifier": "hellish-rebuke"
   },
@@ -745,9 +745,9 @@
    "level": 1,
    "name": "Identify",
    "source": "SRD",
-   "category": "midi",
+   "category": "done",
    "priority": 3,
-   "note": "midi-qol's CAT automation (Mass Apply offers it); no CGA copy so midi's version stays in charge",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's CAT automation (Mass Apply offers it); checked in v0.58.0",
    "aka": null,
    "identifier": "identify"
   },
@@ -897,7 +897,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "midi-qol's sample item, checked in the test world: WIS save, Incapacitated then Unconscious",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: WIS save, Incapacitated then Unconscious",
    "aka": null,
    "identifier": "sleep"
   },
@@ -1377,7 +1377,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "midi-qol's sample item, checked in the test world: Invisible while you concentrate",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: Invisible while you concentrate",
    "aka": null,
    "identifier": "invisibility"
   },
@@ -1397,7 +1397,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "midi-qol's sample item, checked in the test world: removes the chosen condition",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: removes the chosen condition",
    "aka": null,
    "identifier": "lesser-restoration"
   },
@@ -1527,7 +1527,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: Seeing Illusions",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: Seeing Illusions",
    "aka": null,
    "identifier": "phantasmal-force"
   },
@@ -1697,7 +1697,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "midi-qol's sample item, checked in the test world: DEX save or Restrained",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: DEX save or Restrained",
    "aka": null,
    "identifier": "web"
   },
@@ -2567,7 +2567,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "midi-qol's sample item, checked in the test world: Invisible while you concentrate",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: Invisible while you concentrate",
    "aka": null,
    "identifier": "greater-invisibility"
   },
@@ -3007,7 +3007,7 @@
    "source": "AU",
    "category": "done",
    "priority": 2,
-   "note": "CGA item: up to four 10-ft squares placed one by one (v0.57.0; module rule) for enemies, STR save 6d6 Necrotic and -1d6 to their damage rolls, Difficult Terrain",
+   "note": "CGA item: up to four 10-ft squares placed one by one, each touching at least one other (v0.58.0; module rule checks it), Difficult Terrain for enemies only (v0.58.0); enemies there when it appears, entering or ending a turn there: STR save 6d6 Necrotic and -1d6 to their damage rolls; Concentration, up to 1 minute",
    "aka": null,
    "identifier": "grave-ground"
   },
@@ -3457,7 +3457,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: choose Asleep / Panicked / Sickened",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: choose Asleep / Panicked / Sickened",
    "aka": null,
    "identifier": "eyebite"
   },
@@ -3477,7 +3477,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: Restrained, turning to stone",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: Restrained, turning to stone",
    "aka": null,
    "identifier": "flesh-to-stone"
   },
@@ -3517,7 +3517,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "midi-qol's sample item, checked in the test world: CON save 14d6 Necrotic and lower HP maximum",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: CON save 14d6 Necrotic and lower HP maximum",
    "aka": null,
    "identifier": "harm"
   },
@@ -3587,7 +3587,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: Charmed dancing",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: Charmed dancing",
    "aka": "Irresistible Dance",
    "identifier": "ottos-irresistible-dance"
   },
@@ -3637,7 +3637,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "midi-qol's sample item, checked in the test world: CON save 6d8 Radiant + Blinded, new beam activity",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: CON save 6d8 Radiant + Blinded, new beam activity",
    "aka": null,
    "identifier": "sunbeam"
   },
@@ -3737,7 +3737,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: charging bead",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: charging bead",
    "aka": null,
    "identifier": "delayed-blast-fireball"
   },
@@ -3747,7 +3747,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: condition by remaining HP",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: condition by remaining HP",
    "aka": null,
    "identifier": "divine-word"
   },
@@ -3767,7 +3767,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: 7d8 + 30 Necrotic",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: 7d8 + 30 Necrotic",
    "aka": null,
    "identifier": "finger-of-death"
   },
@@ -3867,7 +3867,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: random ray effect",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: random ray effect",
    "aka": null,
    "identifier": "prismatic-spray"
   },
@@ -3887,7 +3887,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: 4d8 + 15 and 1 HP per turn",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: 4d8 + 15 and 1 HP per turn",
    "aka": null,
    "identifier": "regenerate"
   },
@@ -3907,7 +3907,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: the save only; falling and positioning by hand",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: the save only; falling and positioning by hand",
    "aka": null,
    "identifier": "reverse-gravity"
   },
@@ -4017,7 +4017,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: 10d12 Psychic + Befuddled",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: 10d12 Psychic + Befuddled",
    "aka": null,
    "identifier": "befuddlement"
   },
@@ -4187,7 +4187,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: Stunned at 150 HP or fewer",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: Stunned at 150 HP or fewer",
    "aka": null,
    "identifier": "power-word-stun"
   },
@@ -4257,7 +4257,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: Advantage on D20 Tests, attacks against it at Disadvantage",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: Advantage on D20 Tests, attacks against it at Disadvantage",
    "aka": null,
    "identifier": "foresight"
   },
@@ -4287,7 +4287,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: Restrained + Incapacitated",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: Restrained + Incapacitated",
    "aka": null,
    "identifier": "imprisonment"
   },
@@ -4307,7 +4307,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: 700 HP distribution dialog",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: 700 HP distribution dialog",
    "aka": null,
    "identifier": "mass-heal"
   },
@@ -4317,7 +4317,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: 20d6 Fire + 20d6 Bludgeoning",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: 20d6 Fire + 20d6 Bludgeoning",
    "aka": null,
    "identifier": "meteor-swarm"
   },
@@ -4357,7 +4357,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: dnd5e transform - choose the creature in the Compendium Browser",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: dnd5e transform - choose the creature in the Compendium Browser",
    "aka": null,
    "identifier": "shapechange"
   },
@@ -4367,7 +4367,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: round-by-round storm activities",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: round-by-round storm activities",
    "aka": null,
    "identifier": "storm-of-vengeance"
   },
@@ -4387,7 +4387,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: willing transform or unwilling save, then the Compendium Browser",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: willing transform or unwilling save, then the Compendium Browser",
    "aka": null,
    "identifier": "true-polymorph"
   },
@@ -4397,7 +4397,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: full HP, Exhaustion and death saves reset (the module also ends Poisoned/Diseased/Cursed)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: full HP, Exhaustion and death saves reset (the module also ends Poisoned/Diseased/Cursed)",
    "aka": null,
    "identifier": "true-resurrection"
   },
@@ -4427,7 +4427,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "midi-qol's sample item, checked in the test world: 10d10 Psychic + Frightened",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: 10d10 Psychic + Frightened",
    "aka": null,
    "identifier": "weird"
   },

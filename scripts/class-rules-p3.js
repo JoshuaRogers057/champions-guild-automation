@@ -6,7 +6,7 @@
 //  - Relentless Hunter (damage doesn't break Hunter's Mark concentration), Indomitable Might (STR score floor).
 //  - Rests: Celestial Resilience temp HP, Overchannel resets. Light from Corona of Light goes back when it ends.
 //  - Fast Movement, Unarmored Movement and Danger Sense effects kept up to date; Uncanny Metabolism on Initiative.
-import { MODULE_ID, reduceDamage, hasFeat, askOwner, askChoice, edgeDistance, isIncapacitated } from "./main.js";
+import { MODULE_ID, reduceDamage, hasFeat, askOwner, askChoice, edgeDistance, isIncapacitated, automated } from "./main.js";
 import { classLevel, featItem, bardicDie, rageEffect } from "./class-rules.js";
 
 const isGM = () => game.users.activeGM?.isSelf;
@@ -268,7 +268,7 @@ Hooks.on("deleteActiveEffect", async (effect) => {
 //  - Danger Sense (Barbarian 2): Advantage on DEX saves unless Incapacitated.
 const moveBusy = new Set();
 async function ensureClassEffects(actor) {
-  if (!isGM() || !actor?.items || moveBusy.has(actor.uuid)) return;
+  if (!isGM() || !actor?.items || moveBusy.has(actor.uuid) || !automated(actor)) return;
   moveBusy.add(actor.uuid);
   try {
     const armor = actor.system.attributes.ac?.equippedArmor;
@@ -298,6 +298,7 @@ for (const h of ["createItem", "deleteItem"]) Hooks.on(h, (item) => { if (item.p
 Hooks.on("updateItem", (item, changes) => { if (item.parent instanceof Actor && (foundry.utils.hasProperty(changes, "system.equipped") || foundry.utils.hasProperty(changes, "system.levels"))) ensureClassEffects(item.parent); });
 for (const h of ["createActiveEffect", "deleteActiveEffect"]) Hooks.on(h, (e) => { if (e.parent instanceof Actor && e.statuses?.size && !e.flags?.[MODULE_ID]?.classEffect) ensureClassEffects(e.parent); });
 Hooks.once("ready", () => { if (isGM()) for (const a of game.actors) if (a.type === "character") ensureClassEffects(a); });
+Hooks.on("champions-guild-automation.applied", (actor) => ensureClassEffects(actor));
 
 // Uncanny Metabolism (Monk 2): when you roll Initiative, regain all Focus and heal (once per Long Rest).
 Hooks.on("updateCombatant", async (combatant, changes) => {

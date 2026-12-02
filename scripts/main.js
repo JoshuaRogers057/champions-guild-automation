@@ -4,8 +4,8 @@
 //  - Every Item in this module's compendiums carries flags.cat.automation.version and a system.identifier
 //    (e.g. "eldritch-blast"). registerAutomationModule() tells CAT to index those compendiums as an
 //    automation source named after this module.
-//  - Each DM puts "Champions Guild Automation" first in CAT's Automation Sources list, so where we have a
-//    fix it wins, and CAT / midi-qol / dnd5e fill in everything else.
+//  - "Champions Guild Automation" goes first in CAT's Automation Sources list, and (setting "Only Champions Guild
+//    automations", mass-apply.js) the other automation sources are switched off, so Mass Apply only uses ours.
 //  - CAT's Mass Apply / Update then copies our activities, effects and flags onto matching actor items,
 //    keeping the actor's own name, description, prepared state and uses.
 //  - Macros written in CAT's own function-macro format live in scripts/fn-macros/ and are registered
@@ -14,6 +14,14 @@
 import { ownMacros, overrideMacros } from "./fn-macros/index.js";
 
 export const MODULE_ID = "champions-guild-automation";
+export const APPLIED_FLAG = "massApplied";
+/**
+ * Has someone clicked Mass Apply on this character? Until then the module leaves the sheet alone: no effects, no
+ * item changes, no Hit Point updates. (A character applied by an older version counts: it has an item of ours.)
+ * Monsters and summons aren't held back.
+ */
+export const automated = (actor) => !!actor && (actor.type !== "character" || !!actor.flags?.[MODULE_ID]?.[APPLIED_FLAG]
+  || actor.items.some((i) => i.flags?.cat?.automation?.source === MODULE_ID));
 
 Hooks.once("init", () => {
   game.settings.register(MODULE_ID, "lastSeenVersion", {
@@ -761,7 +769,7 @@ Hooks.once("init", () => {
 // Medium Armor Master: in Medium armor with DEX 16+, AC gets +1 (DEX adds 3 instead of 2). The feat's AC effect is
 // switched on and off by the active GM whenever armor, the feat or Dexterity changes.
 async function syncMediumArmorMaster(actor) {
-  if (!game.users.activeGM?.isSelf || !actor?.items) return;
+  if (!game.users.activeGM?.isSelf || !actor?.items || !automated(actor)) return;
   const feat = actor.items.find((i) => i.system?.identifier === "medium-armor-master");
   const eff = feat?.effects.find((e) => e.flags?.world?.cgaMediumArmor);
   if (!eff) return;
@@ -771,23 +779,89 @@ async function syncMediumArmorMaster(actor) {
 }
 for (const hook of ["createItem", "updateItem", "deleteItem"]) Hooks.on(hook, (item) => { if (item.parent instanceof Actor) syncMediumArmorMaster(item.parent); });
 Hooks.on("updateActor", (actor, changes) => { if (foundry.utils.hasProperty(changes, "system.abilities.dex")) syncMediumArmorMaster(actor); });
+Hooks.on("champions-guild-automation.applied", (actor) => syncMediumArmorMaster(actor));
 
-// Boon of Spell Recall - Free Casting: casting with a level 1-4 slot rolls 1d4; on a match the slot isn't expended.
-// dnd5e's consumption hook knows which slot is being spent, so the slot update is simply dropped.
 // ------------------------------------------------------------------ Areas made of several squares
-// Grave Ground is up to four 10-foot squares placed one by one. dnd5e can place several shapes as one area, but
-// midi-qol deletes an area when the activity asks for more than one, so the activity asks for one square and the other
-// three are added here, as the caster places them. (The squares must touch: that is left to the caster.)
-const SQUARE_AREAS = { "grave-ground": { count: 4, size: 10 } };
+// Grave Ground is up to four 10-foot squares placed one by one, each touching at least one other (they may make two
+// separate pairs). dnd5e can place several shapes as one area, but midi-qol deletes an area when the activity asks for
+// more than one, so the activity asks for one square and the other three are added here. A click that would leave a
+// square nothing could still touch is refused; right-click skips the rest. The area is Difficult Terrain only for the
+// caster's enemies.
+const SQUARE_AREAS = { "grave-ground": { count: 4, size: 10, enemyTerrain: true } };
+let squarePlacement = null; // the Grave Ground being placed right now: its squares so far
 Hooks.on("dnd5e.preCreateMeasuredTemplate", (activity, config) => {
   try {
     const area = SQUARE_AREAS[activity?.item?.system?.identifier];
     if (!area || !config?.shapes?.length) return;
     const size = dnd5e.utils.convertLength?.(area.size, "ft", { to: canvas.scene.grid.units, legacy: false })?.value ?? area.size;
     config.shapes = Array.fromRange(area.count).map(() => ({ ...foundry.utils.deepClone(config.shapes[0]), type: "rect", size }));
+    squarePlacement = { name: activity.item.name, squares: [] };
+    ui.notifications.info(`${activity.item.name}: place up to ${area.count} squares, each touching another one. Right-click skips a square.`);
   } catch (err) { console.warn(`${MODULE_ID} | couldn't set up ${activity?.item?.name}'s squares`, err); }
 });
+// The square's corners on the canvas.
+function squareBox(shape) {
+  const w = Number(shape.width ?? 0), h = Number(shape.height ?? w);
+  const x = Number(shape.x ?? 0) - w * Number(shape.anchorX ?? 0), y = Number(shape.y ?? 0) - h * Number(shape.anchorY ?? 0);
+  return { x, y, w, h };
+}
+/** Do two squares share part of a side (or overlap)? Touching only at a corner doesn't count. */
+export function squaresTouch(a, b) {
+  const e = 1; // px
+  const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x); // overlap along x (negative = gap)
+  const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+  return (ox > e && oy > -e) || (oy > e && ox > -e);
+}
+const lonely = (squares) => squares.filter((s, i) => !squares.some((o, j) => j !== i && squaresTouch(s, o))).length;
+Hooks.once("setup", () => {
+  const Layer = foundry.canvas?.layers?.RegionLayer;
+  if (!Layer?.prototype?.placeRegions) return;
+  const place = Layer.prototype.placeRegions;
+  Layer.prototype.placeRegions = async function (data, options = {}) {
+    const run = squarePlacement;
+    squarePlacement = null;
+    if (!run) return place.call(this, data, options);
+    const { preConfirm, preSkip } = options;
+    // Squares left after this one: each can still give a lonely square a neighbor.
+    const left = (regionIndex, regionCount) => regionCount - regionIndex - 1;
+    return place.call(this, data, { ...options,
+      preConfirm: (args) => {
+        const box = squareBox(args.shape ?? args.document?.shapes?.at(-1) ?? {});
+        const squares = [...run.squares, box];
+        if (lonely(squares) > left(args.regionIndex ?? 0, args.regionCount ?? 1)) {
+          ui.notifications.warn(`${run.name}: each square must touch at least one other square.`);
+          return false;
+        }
+        if (preConfirm?.(args) === false) return false;
+        run.squares.push(box);
+        return true;
+      },
+      preSkip: (args) => {
+        if (lonely(run.squares) > left(args.regionIndex ?? 0, args.regionCount ?? 1)) {
+          ui.notifications.warn(`${run.name}: the last square doesn't touch another one yet - place the next square next to it.`);
+          return false;
+        }
+        return preSkip?.(args);
+      }
+    });
+  };
+});
+// Difficult Terrain for the caster's enemies only: the caster's side and neutral creatures move normally.
+Hooks.on("dnd5e.postCreateMeasuredTemplate", async (activity, regions) => {
+  try {
+    if (!SQUARE_AREAS[activity?.item?.system?.identifier]?.enemyTerrain) return;
+    const D = CONST.TOKEN_DISPOSITIONS;
+    const side = activity.getUsageToken?.()?.document?.disposition ?? activity.getUsageToken?.()?.disposition ?? D.FRIENDLY;
+    const ignored = side === D.HOSTILE ? [D.HOSTILE, D.NEUTRAL] : side === D.NEUTRAL ? [D.NEUTRAL] : [D.FRIENDLY, D.NEUTRAL];
+    for (const region of regions ?? []) {
+      const updates = region.behaviors.filter((b) => b.type === "dnd5e.difficultTerrain").map((b) => ({ _id: b.id, "system.ignoredDispositions": ignored }));
+      if (updates.length) await region.updateEmbeddedDocuments("RegionBehavior", updates);
+    }
+  } catch (err) { console.warn(`${MODULE_ID} | couldn't limit ${activity?.item?.name}'s Difficult Terrain to enemies`, err); }
+});
 
+// Boon of Spell Recall - Free Casting: casting with a level 1-4 slot rolls 1d4; on a match the slot isn't expended.
+// dnd5e's consumption hook knows which slot is being spent, so the slot update is simply dropped.
 Hooks.on("dnd5e.activityConsumption", (activity, usageConfig, messageConfig, updates) => {
   try {
     const actor = activity?.actor;
@@ -866,8 +940,8 @@ Hooks.once("ready", async () => {
        <p>Next: on each player character, open the CAT shield in the sheet's title bar and click
        <b>Mass Apply / Update</b>.</p>`
     : `<h3>${mod.title} updated: ${last} &rarr; ${mod.version}</h3>
-       <p>New or changed fixes are available. On each character, open the CAT shield in the sheet's title bar and click
-       <b>Mass Apply / Update</b> to pick them up. See the module's CHANGELOG for the list.</p>`;
+       <p>Click <b>Mass Apply / Update</b> (the CAT shield in the sheet's title bar) on each character to pick up the
+       changes. See the module's CHANGELOG for the list.</p>`;
   await ChatMessage.create({
     content,
     whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id),
@@ -886,21 +960,4 @@ export async function gmUpdateTokens(scene, updates, options = {}) {
   return cgaSocket?.executeAsGM("updateTokens", scene.id, updates, options);
 }
 
-// ------------------------------------------------------------------ Items stuck on another source's broken automation
-// CAT keeps an item on the source it was first given: once a character got midi-qol's Innate Sorcery, Mass Apply only
-// ever updates it from midi, never switches it to ours. For the features below, where midi's version no longer works
-// on dnd5e 6.1, the GM's client retags such items as an out-of-date CGA automation, so CAT shows "Out of date" and
-// the next Mass Apply puts ours on.
-//  - innate-sorcery: midi's Advantage checks item.sourceClass, which dnd5e 6.1 no longer has (no Advantage at all).
-//  - goggles-of-night: midi's only changes the vision of a token that's on the scene when they're put on (the character
-//    never gets Darkvision, and a token placed later sees nothing); ours is the book item.
-const REPLACE_MIDI = new Set(["innate-sorcery", "goggles-of-night"]);
-async function retagBrokenMidi() {
-  if (!game.users.activeGM?.isSelf) return;
-  for (const actor of game.actors) {
-    const updates = actor.items.filter((i) => i.flags?.cat?.automation?.source === "midi-qol" && REPLACE_MIDI.has(i.system?.identifier))
-      .map((i) => ({ _id: i.id, "flags.cat.automation.source": MODULE_ID, "flags.cat.automation.version": "0.0.0" }));
-    if (updates.length) await actor.updateEmbeddedDocuments("Item", updates).catch((err) => console.warn(`${MODULE_ID} | retagging ${actor.name}'s items failed`, err));
-  }
-}
-Hooks.once("ready", () => { retagBrokenMidi(); });
+

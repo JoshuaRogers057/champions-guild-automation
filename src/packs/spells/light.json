@@ -1,0 +1,1275 @@
+{
+  "_id": "cgaMqlight000000",
+  "name": "Light",
+  "type": "spell",
+  "folder": null,
+  "img": "icons/sundries/lights/candle-pillar-lit-yellow.webp",
+  "system": {
+    "description": {
+      "value": "<p>You touch one Large or smaller object that isn't being worn or carried by someone else. Until the spell ends, the object sheds Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. The light can be colored as you like.</p><p>Covering the object with something opaque blocks the light. The spell ends if you cast it again.</p><div class=\"cat-description\"><p><em>midi-qol: Touch a creature (or the creature holding the object) and choose the colour; it sheds bright light 20 ft and dim 20 ft more for 1 hour.</em></p></div>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "midi-qol sample",
+      "rules": "2024",
+      "book": "SRD 5.2",
+      "license": "CC-BY-4.0",
+      "revision": 1
+    },
+    "activation": {
+      "type": "action",
+      "condition": "",
+      "value": null
+    },
+    "duration": {
+      "value": "1",
+      "units": "hour",
+      "expiry": null
+    },
+    "target": {
+      "affects": {
+        "choice": false,
+        "count": "",
+        "type": ""
+      },
+      "template": {
+        "units": "ft",
+        "contiguous": false,
+        "type": "",
+        "stationary": false
+      }
+    },
+    "range": {
+      "units": "touch",
+      "special": ""
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "level": 0,
+    "school": "evo",
+    "properties": [
+      "vocal",
+      "material"
+    ],
+    "materials": {
+      "value": "a firefly or phosphorescent moss",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "activities": {
+      "epLightCast00000": {
+        "_id": "epLightCast00000",
+        "type": "utility",
+        "name": "Cast",
+        "img": "icons/sundries/lights/candle-pillar-lit-yellow.webp",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "template": {
+            "type": "",
+            "count": "",
+            "contiguous": false,
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false
+          }
+        },
+        "range": {
+          "override": true,
+          "units": "touch"
+        },
+        "duration": {
+          "units": "hour",
+          "value": "1",
+          "override": true,
+          "concentration": false,
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "epLightWhite0000",
+            "uuid": null,
+            "level": {}
+          },
+          {
+            "_id": "epLightYellow000",
+            "uuid": null,
+            "level": {}
+          },
+          {
+            "_id": "epLightBlue00000",
+            "uuid": null,
+            "level": {}
+          },
+          {
+            "_id": "epLightGreen0000",
+            "uuid": null,
+            "level": {}
+          },
+          {
+            "_id": "epLightRed000000",
+            "uuid": null,
+            "level": {}
+          },
+          {
+            "_id": "epLightPurple000",
+            "uuid": null,
+            "level": {}
+          },
+          {
+            "_id": "epLightPink00000",
+            "uuid": null,
+            "level": {}
+          }
+        ],
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "midiProperties": {
+          "chooseEffects": true,
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "targetMustBeSeen": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "statuses": []
+        },
+        "sort": 0,
+        "behaviors": [],
+        "description": {
+          "value": ""
+        },
+        "flags": {},
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true
+      }
+    },
+    "identifier": "light",
+    "method": "spell",
+    "prepared": 2
+  },
+  "effects": [
+    {
+      "_id": "epLightWhite0000",
+      "name": "Light (White)",
+      "img": "icons/sundries/lights/candle-pillar-lit-yellow.webp",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "token.light.bright",
+            "type": "override",
+            "value": 20,
+            "phase": "final",
+            "_id": "Dx1vUqrKIazIGGPm",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.dim",
+            "type": "override",
+            "value": 40,
+            "phase": "final",
+            "_id": "2WmvnyrIOzHpS5Cz",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.color",
+            "type": "override",
+            "value": "#ffffff",
+            "phase": "final",
+            "_id": "ZRXlMx6xR3ms0tmp",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.angle",
+            "type": "override",
+            "value": 360,
+            "phase": "final",
+            "_id": "Sug9t8Ywm3BlrpHc",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.alpha",
+            "type": "override",
+            "value": 0.25,
+            "phase": "final",
+            "_id": "FamfOmS4GB5cmEVV",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.luminosity",
+            "type": "override",
+            "value": 0.5,
+            "phase": "final",
+            "_id": "C44LXMVYv2LA40Qo",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.attenuation",
+            "type": "override",
+            "value": 0.75,
+            "phase": "final",
+            "_id": "m1qg08QXswi4fVKJ",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.type",
+            "type": "override",
+            "value": "",
+            "phase": "final",
+            "_id": "tdwYbJgt0ZSu6OLV",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.speed",
+            "type": "override",
+            "value": 4,
+            "phase": "final",
+            "_id": "IRYY4rFL0SEn36wG",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.intensity",
+            "type": "override",
+            "value": 4,
+            "phase": "final",
+            "_id": "fm7PpFlwGOwvtSzc",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "type": "base",
+      "start": null,
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "epLightYellow000",
+      "name": "Light (Yellow)",
+      "img": "icons/sundries/lights/candle-pillar-lit-yellow.webp",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "token.light.bright",
+            "type": "override",
+            "value": 20,
+            "phase": "final",
+            "_id": "gVVmyjF3aXMUfvVi",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.dim",
+            "type": "override",
+            "value": 40,
+            "phase": "final",
+            "_id": "dUE68jn2lrW92pxF",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.color",
+            "type": "override",
+            "value": "#ffd84d",
+            "phase": "final",
+            "_id": "FVPShUD5gNaBzMVl",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.angle",
+            "type": "override",
+            "value": 360,
+            "phase": "final",
+            "_id": "flbfXnJMG4suDQwA",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.alpha",
+            "type": "override",
+            "value": 0.25,
+            "phase": "final",
+            "_id": "cRjsGoilbFUcBNwU",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.luminosity",
+            "type": "override",
+            "value": 0.5,
+            "phase": "final",
+            "_id": "VRO4qGRIy11ClEbc",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.attenuation",
+            "type": "override",
+            "value": 0.75,
+            "phase": "final",
+            "_id": "IIVnsTFde1w1oipG",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.type",
+            "type": "override",
+            "value": "",
+            "phase": "final",
+            "_id": "419d8Ji4oQ5Z9Asq",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.speed",
+            "type": "override",
+            "value": 4,
+            "phase": "final",
+            "_id": "KKdenFlQtutH4rRa",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.intensity",
+            "type": "override",
+            "value": 4,
+            "phase": "final",
+            "_id": "gey7XEXMCIdS839K",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "type": "base",
+      "start": null,
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "epLightBlue00000",
+      "name": "Light (Blue)",
+      "img": "icons/sundries/lights/candle-pillar-lit-yellow.webp",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "token.light.bright",
+            "type": "override",
+            "value": 20,
+            "phase": "final",
+            "_id": "M8ByYDaHBRCv7MXa",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.dim",
+            "type": "override",
+            "value": 40,
+            "phase": "final",
+            "_id": "U9i0HoKBVnjjo7JE",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.color",
+            "type": "override",
+            "value": "#4d88ff",
+            "phase": "final",
+            "_id": "lPDjiQjJc3iyoFa7",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.angle",
+            "type": "override",
+            "value": 360,
+            "phase": "final",
+            "_id": "YY6dLPDBbQpi6B6d",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.alpha",
+            "type": "override",
+            "value": 0.25,
+            "phase": "final",
+            "_id": "QOyFK1UmpNwCsU6U",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.luminosity",
+            "type": "override",
+            "value": 0.5,
+            "phase": "final",
+            "_id": "WfJo36aQJ0BnllQZ",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.attenuation",
+            "type": "override",
+            "value": 0.75,
+            "phase": "final",
+            "_id": "wydryWpaLNboDtPS",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.type",
+            "type": "override",
+            "value": "",
+            "phase": "final",
+            "_id": "ilj62fLzFdTjkRNc",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.speed",
+            "type": "override",
+            "value": 4,
+            "phase": "final",
+            "_id": "kj7lxZuC72LixCAj",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.intensity",
+            "type": "override",
+            "value": 4,
+            "phase": "final",
+            "_id": "c1IjCfesZ9TTu6qS",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "type": "base",
+      "start": null,
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "epLightGreen0000",
+      "name": "Light (Green)",
+      "img": "icons/sundries/lights/candle-pillar-lit-yellow.webp",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "token.light.bright",
+            "type": "override",
+            "value": 20,
+            "phase": "final",
+            "_id": "fZvgedZWOeytZtQB",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.dim",
+            "type": "override",
+            "value": 40,
+            "phase": "final",
+            "_id": "gXBov37diBAolRqP",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.color",
+            "type": "override",
+            "value": "#4dff88",
+            "phase": "final",
+            "_id": "A3WIPoCBtz0rXtdS",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.angle",
+            "type": "override",
+            "value": 360,
+            "phase": "final",
+            "_id": "eyke7tteKQP8qNPU",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.alpha",
+            "type": "override",
+            "value": 0.25,
+            "phase": "final",
+            "_id": "xYJWttK7wNcCElzE",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.luminosity",
+            "type": "override",
+            "value": 0.5,
+            "phase": "final",
+            "_id": "J2RnLp6GWnTVWjm7",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.attenuation",
+            "type": "override",
+            "value": 0.75,
+            "phase": "final",
+            "_id": "qvWnuVCFh24nB2lg",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.type",
+            "type": "override",
+            "value": "",
+            "phase": "final",
+            "_id": "P3Qd0g4a8KOAk3VC",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.speed",
+            "type": "override",
+            "value": 4,
+            "phase": "final",
+            "_id": "XjM0C9xeGQVRByx8",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.intensity",
+            "type": "override",
+            "value": 4,
+            "phase": "final",
+            "_id": "NyJalS85RMkJriEC",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "type": "base",
+      "start": null,
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "epLightRed000000",
+      "name": "Light (Red)",
+      "img": "icons/sundries/lights/candle-pillar-lit-yellow.webp",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "token.light.bright",
+            "type": "override",
+            "value": 20,
+            "phase": "final",
+            "_id": "iPaqxWnO79qHduKO",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.dim",
+            "type": "override",
+            "value": 40,
+            "phase": "final",
+            "_id": "lJK1dEAu0OEu1PAJ",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.color",
+            "type": "override",
+            "value": "#ff4d4d",
+            "phase": "final",
+            "_id": "Z5PfyxJMjGCEtobx",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.angle",
+            "type": "override",
+            "value": 360,
+            "phase": "final",
+            "_id": "EFC68CSxCBXj0JMQ",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.alpha",
+            "type": "override",
+            "value": 0.25,
+            "phase": "final",
+            "_id": "jKvEWVmesaytWmvs",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.luminosity",
+            "type": "override",
+            "value": 0.5,
+            "phase": "final",
+            "_id": "62OfHItsZjP0PNFi",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.attenuation",
+            "type": "override",
+            "value": 0.75,
+            "phase": "final",
+            "_id": "S2wPFL5dWri5sTKi",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.type",
+            "type": "override",
+            "value": "",
+            "phase": "final",
+            "_id": "ufzumafCdM7HDN1k",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.speed",
+            "type": "override",
+            "value": 4,
+            "phase": "final",
+            "_id": "HoQFmHCT11V8kZZ0",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.intensity",
+            "type": "override",
+            "value": 4,
+            "phase": "final",
+            "_id": "RhDxzLWq6tUgwcis",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "type": "base",
+      "start": null,
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "epLightPurple000",
+      "name": "Light (Purple)",
+      "img": "icons/sundries/lights/candle-pillar-lit-yellow.webp",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "token.light.bright",
+            "type": "override",
+            "value": 20,
+            "phase": "final",
+            "_id": "QNUMltZtp5BcYaXe",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.dim",
+            "type": "override",
+            "value": 40,
+            "phase": "final",
+            "_id": "us6Ih4GFb2zzWawb",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.color",
+            "type": "override",
+            "value": "#b04dff",
+            "phase": "final",
+            "_id": "uFlT5Ln0DwBCNIsO",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.angle",
+            "type": "override",
+            "value": 360,
+            "phase": "final",
+            "_id": "UjTIxMUGkRJgmmPF",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.alpha",
+            "type": "override",
+            "value": 0.25,
+            "phase": "final",
+            "_id": "TFJMTmHLxywM6WrF",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.luminosity",
+            "type": "override",
+            "value": 0.5,
+            "phase": "final",
+            "_id": "FXsjvZHS4wtbyVGR",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.attenuation",
+            "type": "override",
+            "value": 0.75,
+            "phase": "final",
+            "_id": "fDIoJk9yc9LyUtTB",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.type",
+            "type": "override",
+            "value": "",
+            "phase": "final",
+            "_id": "MgAnTiLIIJ9kLt9v",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.speed",
+            "type": "override",
+            "value": 4,
+            "phase": "final",
+            "_id": "P8tzrbXykO7Aq7cT",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.intensity",
+            "type": "override",
+            "value": 4,
+            "phase": "final",
+            "_id": "RJy8v4CXCKFo3Ufy",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "type": "base",
+      "start": null,
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "epLightPink00000",
+      "name": "Light (Pink)",
+      "img": "icons/sundries/lights/candle-pillar-lit-yellow.webp",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "value": 3600,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "token.light.bright",
+            "type": "override",
+            "value": 20,
+            "phase": "final",
+            "_id": "sEnkhbFiUtm3dr6x",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.dim",
+            "type": "override",
+            "value": 40,
+            "phase": "final",
+            "_id": "cZIctcBj9ltPoG1g",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.color",
+            "type": "override",
+            "value": "#ff6ec7",
+            "phase": "final",
+            "_id": "gkve0Mx7MKA4NgI0",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.angle",
+            "type": "override",
+            "value": 360,
+            "phase": "final",
+            "_id": "2uAyKcjjHyGEttCo",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.alpha",
+            "type": "override",
+            "value": 0.25,
+            "phase": "final",
+            "_id": "JbfPsJBCFUFYsmbp",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.luminosity",
+            "type": "override",
+            "value": 0.5,
+            "phase": "final",
+            "_id": "dkGn7yZSMm5CpTEG",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.attenuation",
+            "type": "override",
+            "value": 0.75,
+            "phase": "final",
+            "_id": "aiDXZsCyeBiODmJ7",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.type",
+            "type": "override",
+            "value": "",
+            "phase": "final",
+            "_id": "y7GJhkkIs1xMMfyC",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.speed",
+            "type": "override",
+            "value": 4,
+            "phase": "final",
+            "_id": "IIzZNMbPhByX73WS",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "token.light.animation.intensity",
+            "type": "override",
+            "value": 4,
+            "phase": "final",
+            "_id": "dvY1ALBsZFxhbFxE",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "type": "base",
+      "start": null,
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0
+    }
+  ],
+  "flags": {
+    "dnd5e": {
+      "riders": {
+        "activity": [],
+        "effect": []
+      }
+    },
+    "cat": {
+      "automation": {
+        "version": "1.0.0",
+        "notes": "Champions Guild Automation: midi-qol's automation (its sample item, midi-qol 14.7), checked - kept here so Mass Apply needs no other source. midi-qol: Touch a creature (or the creature holding the object) and choose the colour; it sheds bright light 20 ft and dim 20 ft more for 1 hour."
+      },
+      "macros": {
+        "item": [
+          {
+            "source": "midi-qol",
+            "rules": "all",
+            "identifier": "automation-notes"
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": "Compendium.midi-qol.midiqol-sample-items.Item.mqsLight00000000",
+    "duplicateSource": null,
+    "coreVersion": "14.371",
+    "systemId": null,
+    "systemVersion": null,
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

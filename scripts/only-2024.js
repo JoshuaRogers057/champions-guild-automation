@@ -3,7 +3,7 @@
 //    item that casts a spell (Ring of Jumping), it relinked it to the 2014 spell, which has none of our automation, and
 //    its creature pickers offered the 2014 monsters. The 2014 packs are switched off in those lists, once per world.
 //  - Characters that were applied before that are relinked.
-// A character that arrives later (Import Data, another world) is relinked when its sheet is opened or the world is loaded.
+// Characters (including ones imported later) are relinked when Mass Apply is clicked on them.
 // All of it only in worlds on the 2024 rules (dnd5e's "Rules Version" setting).
 
 import { restoreItemSpells } from "./apply-fixes.js";
@@ -118,35 +118,13 @@ async function dropStaleCopies(actor) {
   return [...new Set(stale.map((s) => s.name))];
 }
 
-const checking = new Set();
-Hooks.on("renderActorSheetV2", async (app) => {
-  const actor = app.document;
-  if (!(actor instanceof Actor) || !game.users.activeGM?.isSelf || checking.has(actor.uuid) || !modernRules()) return;
-  checking.add(actor.uuid);
-  try { await report([], await relinkActors([actor])); }
-  catch (err) { console.warn(`${MODULE_ID} | couldn't take ${actor.name} off the 2014 compendiums`, err); }
-  finally { checking.delete(actor.uuid); }
-});
-
-async function report(lines, done) {
-  if (done.length) lines.push(`<p>These items were linked to 2014 spells or creatures and now use the 2024 ones:</p><ul>${done.map(({ actor, items }) => `<li><strong>${escape(actor.name)}</strong>: ${items.map(escape).join(", ")}</li>`).join("")}</ul>`);
-  if (lines.length) await ChatMessage.create({ whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id), speaker: { alias: game.modules.get(MODULE_ID).title }, content: lines.join("") });
-}
-
 const escape = (s) => foundry.utils.escapeHTML(String(s));
+// CAT's compendium lists, once per world. Characters are relinked when Mass Apply is clicked on them (mass-apply.js).
 Hooks.once("catReady", async () => {
   try {
-    if (!game.users.activeGM?.isSelf || !modernRules()) return;
-    const lines = [];
-    if (!game.settings.get(MODULE_ID, LISTS_FLAG)) {
-      const off = await dropLegacyLists();
-      await game.settings.set(MODULE_ID, LISTS_FLAG, true);
-      if (off.length) lines.push(`<p>CAT no longer uses the 2014 compendiums (${[...new Set(off)].map((p) => escape(game.packs.get(p)?.title ?? p)).join(", ")}). You can turn them back on in CAT's settings.</p>`);
-    }
-    // Unlinked tokens only once: going through every scene takes a while. Their sheets catch up when opened.
-    const tokens = game.settings.get(MODULE_ID, REPAIR_FLAG) ? [] : game.scenes.contents.flatMap((s) => s.tokens.filter((t) => !t.actorLink && t.actor).map((t) => t.actor));
-    const done = await relinkActors([...game.actors, ...tokens]);
-    if (!game.settings.get(MODULE_ID, REPAIR_FLAG)) await game.settings.set(MODULE_ID, REPAIR_FLAG, true);
-    await report(lines, done);
-  } catch (err) { console.warn(`${MODULE_ID} | couldn't take this world off the 2014 compendiums`, err); }
+    if (!game.users.activeGM?.isSelf || !modernRules() || game.settings.get(MODULE_ID, LISTS_FLAG)) return;
+    const off = await dropLegacyLists();
+    await game.settings.set(MODULE_ID, LISTS_FLAG, true);
+    if (off.length) console.log(`${MODULE_ID} | CAT no longer uses the 2014 compendiums: ${[...new Set(off)].map((p) => escape(game.packs.get(p)?.title ?? p)).join(", ")}`);
+  } catch (err) { console.warn(`${MODULE_ID} | couldn't take CAT off the 2014 compendiums`, err); }
 });

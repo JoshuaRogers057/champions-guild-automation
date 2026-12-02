@@ -1,0 +1,79 @@
+{
+  "_id": "cgaMqmetamagicad",
+  "name": "Metamagic Adept",
+  "type": "feat",
+  "folder": null,
+  "img": "icons/magic/symbols/rune-sigil-green-purple.webp",
+  "system": {
+    "description": {
+      "value": "<div class=\"cat-description\"><p><em>midi-qol: 2 Sorcery Points, regained on a Long Rest, that midi's Metamagic options spend before any from Font of Magic. The two Metamagic options you choose are midi's Metamagic samples (sample items › Features). No rules text (not SRD): give the character your own copy of the feat and apply this automation to it with CAT's CatKit, which keeps your copy's description and advancement.</em></p><p><em>Automation requires Coven's Automation Toolkit (CAT).</em></p></div>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "midi-qol sample",
+      "rules": "2024",
+      "book": "",
+      "license": "",
+      "revision": 1
+    },
+    "uses": {
+      "max": "2",
+      "spent": 0,
+      "recovery": [
+        {
+          "period": "lr",
+          "type": "recoverAll"
+        }
+      ]
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "prerequisites": {
+      "level": 4,
+      "repeatable": false,
+      "items": []
+    },
+    "properties": [],
+    "requirements": "",
+    "activities": {},
+    "enchant": {},
+    "identifier": "metamagic-adept",
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "version": "1.0.0",
+        "notes": "Champions Guild Automation: midi-qol's automation (its sample item, midi-qol 14.7), checked - kept here so Mass Apply needs no other source. midi-qol: 2 Sorcery Points, regained on a Long Rest, that midi's Metamagic options spend before any from Font of Magic. The two Metamagic options you choose are midi's Metamagic samples (sample items › Features). No rules text (not SRD): give the character your own copy of the feat and apply this automation to it with CAT's CatKit, which keeps your copy's description and advancement. Automation requires Coven's Automation Toolkit (CAT)."
+      },
+      "macros": {
+        "item": [
+          {
+            "source": "midi-qol",
+            "rules": "all",
+            "identifier": "automation-notes"
+          }
+        ]
+      }
+    }
+  },
+  "_stats": {
+    "compendiumSource": "Compendium.midi-qol.midiqol-sample-items.Item.mqsMetamagicAdep",
+    "duplicateSource": null,
+    "coreVersion": "14.371",
+    "systemId": null,
+    "systemVersion": null,
+    "createdTime": null,
+    "modifiedTime": null,
+    "lastModifiedBy": null,
+    "exportSource": null
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  }
+}

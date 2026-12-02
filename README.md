@@ -21,10 +21,15 @@ lib-wrapper and socketlib are also needed. dnd5e 6.0 is no longer supported. The
 1. Foundry Setup screen → **Add-on Modules → Install Module** → paste the manifest URL at the bottom of this page
    into **Manifest URL** → Install.
 2. Launch your world → **Manage Modules** → enable **Champions Guild Automation**.
-3. A whispered chat message confirms it. The module puts itself at the **top of CAT's Automation Sources** list,
-   so its fixes win over other sources. It only does this once. If you reorder it in CAT's settings, it stays where
-   you put it.
+3. A whispered chat message confirms it. The module puts itself at the **top of CAT's Automation Sources** list and,
+   with the setting **Only Champions Guild automations** (on by default), switches the other automation sources off
+   (midi-qol, Chris's Premades, Gambit's Premades, MISC), so Mass Apply only uses this module's automations. Their
+   macros keep working for anything already applied. Turn the setting off to switch them back on as they were.
 4. On each player character, click the **CAT shield** in the sheet's title bar → **Mass Apply / Update**.
+
+Nothing happens to a character until someone clicks **Mass Apply** on it: no items filled in, no effects, no Hit Point
+changes, no chat messages. From then on the module's rules (effects that follow armor, Hit Points that follow
+Constitution items, Martial Arts and the like) look after it.
 
 ## Summon Art
 
@@ -47,11 +52,10 @@ can't be reached, the report is whispered to the GM instead.
 The website's **Download for Foundry** file lists what a character has, but its items carry no rules data.
 
 1. Make a blank Player Character, right-click it → **Import Data** → pick the file.
-2. Open the character's sheet (as GM, or as its owner when no GM is on). The module fills the items in from the dnd5e
-   2024 compendium, and a whispered message says what it did.
-3. Click the CAT shield → **Mass Apply / Update**, as for any other character.
+2. Click the CAT shield → **Mass Apply / Update**, as for any other character. Before CAT applies the automations,
+   the module fills the items in from the dnd5e 2024 compendium. Nothing is filled in before that click.
 
-The fill-in step covers:
+The fill-in covers:
 
 - **Classes**: scale values, such as sorcery points and rage uses.
 - **Items**: the activities, uses and effects of features, species traits, feats, spells and gear. Weapons and armor

@@ -3,6 +3,42 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.58.0
+
+Run **Mass Apply** once on each character.
+
+- **Nothing happens until Mass Apply.** The module no longer changes characters by itself when the world loads or a
+  sheet is opened. Website characters are filled in, magic bags turned into containers, shields given their +N, Eryndor
+  feats renamed and items taken off the 2014 compendiums when someone clicks **Mass Apply** on the character, just
+  before CAT applies the automations. The module's rules (effects that follow armor, Hit Points that follow
+  Constitution items, Martial Arts, Bloodied effects and the like) start looking after a character once it has been
+  Mass Applied. Characters applied with an earlier version count as applied.
+- **Far fewer chat messages.** The world-load and import notices are gone: "came from the Champions Guild website",
+  repairs, Hit Point updates, 2014 relinks. Only the one notice after a module update is left. Rule messages during play
+  are unchanged.
+- **Only Champions Guild automations** (new setting, on by default): the other automation sources in CAT (midi-qol,
+  Chris's Premades, Gambit's Premades, MISC) are switched off, so Mass Apply only uses this module. An item another
+  source automated earlier moves to ours on the next Mass Apply. Their macros stay registered, so nothing already
+  applied breaks. Turning the setting off switches them back on as they were. Monsters lose midi-qol's monster
+  automations (Pack Tactics, Parry, Regeneration ...) too while it's on.
+- **62 automations copied from midi-qol** (1.0.0) so nothing the trackers list needs midi-qol as a source: Light,
+  Detect Magic, Identify, Invisibility, Greater Invisibility, Sleep, Web and 27 other spells, the 10 Metamagic options,
+  Metamagic Adept, Uncanny Dodge, Arcane Ward, Preserve Life, Blessed Healer, Warding Flare, Nature's Ward, Elemental
+  Attunement, Vow of Enmity, Dragon Slayer, Mace of Disruption, Eversmoking Bottle and the torch, candle, lamp and lanterns.
+- **Keen Senses**: elves no longer get midi-qol's version, which is a monster feature (Advantage on Perception). The
+  2024 trait is a skill proficiency the character already has; Mass Apply removes midi's effect.
+- **Grave Ground** (1.2.0): each square must touch at least one other square (two separate pairs are fine, as the book
+  allows); a click that would break that is refused with a message, and right-click skips the rest. The area is
+  Difficult Terrain only for the caster's enemies (it slowed everyone). Concentration, up to 1 minute: the area goes
+  when it ends.
+- **Heward's Handy Haversack** (1.2.0): holds 900 lb (a 500 lb central pouch and two 200 lb side pouches), still 5 lb
+  whatever is inside.
+- **Healer** (1.1.0): Battle Medic with no target asks which creature within 5 ft you tend to (you included), instead
+  of stopping; a target farther than 5 ft is refused. Battle Medic already worked when a creature was targeted: if it
+  didn't heal, the character had another source's Healer, which the next Mass Apply replaces.
+
+Tested on 14.370 with CAT 0.1.10 and 14.371 with CAT 0.1.11 (dnd5e 6.1.2), with website imports.
+
 ## 0.57.0
 
 Run **Mass Apply** once for the spells and Goggles of Night. The bags, shields and Ioun Stones need nothing.

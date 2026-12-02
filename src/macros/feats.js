@@ -459,8 +459,21 @@ switch (id) {
     }
     if (pass !== "postActiveEffects" || activity?.item?.id !== feat.id) return;
     // Battle Medic: spend a Healer's Kit use; the target spends a Hit Die, you roll it (rerolling a 1) + your PB.
-    const target = asTokens(wf.targets)[0];
-    if (!target?.actor) return ui.notifications.warn(`${feat.name}: target the creature you're tending to first.`);
+    // The creature you tend to must be within 5 ft (you can tend to yourself). With no target, pick one.
+    const me = (wf.token?.object ?? wf.token) ?? actor.getActiveTokens()[0];
+    const near = (t) => !me || t === me || canvas.grid.measurePath([me.center, t.center]).distance <= 5 + (Math.max(t.document.width, me.document.width) - 1) * canvas.grid.distance / 2 + 0.1;
+    let target = asTokens(wf.targets).find((t) => t.actor && t.actor.type !== "vehicle");
+    if (target && !near(target)) return say(`${esc(target.name)} is more than 5 feet away.`);
+    if (!target) {
+      const options = canvas.tokens.placeables.filter((t) => t.actor && !["vehicle", "group"].includes(t.actor.type) && near(t));
+      if (options.length === 1) target = options[0];
+      else if (options.length) {
+        const id = await choose("Battle Medic", "<p>Which creature do you tend to?</p>",
+          options.map((t) => ({ action: t.id, label: t === me ? `${t.name} (yourself)` : t.name })));
+        target = options.find((t) => t.id === id);
+      }
+      if (!target) return ui.notifications.warn(`${feat.name}: no creature within 5 feet to tend to.`);
+    }
     const kit = actor.items.find((i) => i.system?.identifier === "healers-kit" || /healer'?s kit/i.test(i.name));
     const kitLeft = kit ? (kit.system.uses?.max ? Number(kit.system.uses.value ?? 0) : Number(kit.system.quantity ?? 0)) : 0;
     if (!kit || kitLeft <= 0) return say(`you need a Healer's Kit with a use left.`);

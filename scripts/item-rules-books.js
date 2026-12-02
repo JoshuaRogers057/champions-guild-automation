@@ -8,7 +8,7 @@
 //  Bands, Dream Weaver, Dissuader (aura, Repel), Workshop Wrecker, Tramontane Armor (helper feature, tendrils pull).
 //  Passives: Helm of Awareness, Idol of Good Fortunes, Wave-Swept Weapon, Diamond Staff, Staff of Skulls, Dream Weaver.
 //  Activities: Boots of the Winding Path, Orb of Sorcery, Spell-Refueling Ring.
-import { MODULE_ID, askOwner, askChoice, edgeDistance, gmRollSave } from "./main.js";
+import { MODULE_ID, askOwner, askChoice, edgeDistance, gmRollSave, automated } from "./main.js";
 import { magicItem, isMagicItem, attuned, spendUse, canReact, useReaction, say, tokenOf, isGM, chg, ON_HIT, PASSIVES, hasPart, refreshPassives } from "./item-rules.js";
 import { usesLeft, spend } from "./background-feats.js";
 import { blinkNextMove } from "./background-feats-p2.js";
@@ -369,7 +369,7 @@ Hooks.on("updateCombat", async (combat, changes) => {
 const TRAM_UUID = `Compendium.${MODULE_ID}.cga-features.Item.cgaIbTramFeat000`;
 const tramBusy = new Set();
 async function syncTramontane(actor) {
-  if (!(actor instanceof Actor) || !isGM() || tramBusy.has(actor.uuid)) return;
+  if (!(actor instanceof Actor) || !isGM() || tramBusy.has(actor.uuid) || !automated(actor)) return;
   tramBusy.add(actor.uuid);
   try {
     const want = actor.items.some((i) => i.type !== "feat" && isMagicItem(i, "tramontane-armor") && attuned(i) && i.system?.equipped !== false);
@@ -384,3 +384,4 @@ async function syncTramontane(actor) {
 for (const h of ["createItem", "deleteItem"]) Hooks.on(h, (item) => { if (item.parent instanceof Actor && item.flags?.world?.cgaGrantedBy !== "tramontane-armor") setTimeout(() => syncTramontane(item.parent), 300); });
 Hooks.on("updateItem", (item, changes) => { if (item.parent instanceof Actor && ["system.equipped", "system.attuned"].some((k) => foundry.utils.hasProperty(changes, k))) setTimeout(() => syncTramontane(item.parent), 300); });
 Hooks.once("ready", () => { if (isGM()) for (const a of game.actors) if (a.type === "character") syncTramontane(a); });
+Hooks.on("champions-guild-automation.applied", (actor) => syncTramontane(actor));

@@ -47,11 +47,11 @@
     "capacity": {
       "count": null,
       "volume": {
-        "value": 12,
+        "value": null,
         "units": "cubicFoot"
       },
       "weight": {
-        "value": 120,
+        "value": 900,
         "units": "lb"
       }
     },
@@ -61,8 +61,8 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "1.1.0",
-        "notes": "Champions Guild Automation: the dnd5e 2024 Handy Haversack - a container that holds 120 lb (12 cubic feet: the central pouch's 80 lb and the two side pouches' 20 lb each) and always weighs 5 lb.",
+        "version": "1.2.0",
+        "notes": "Champions Guild Automation: Heward's Handy Haversack - a container that holds 900 lb (the central pouch's 500 lb and the two side pouches' 200 lb each) and always weighs 5 lb, whatever is inside.",
         "aliases": [
           "handy-haversack"
         ]

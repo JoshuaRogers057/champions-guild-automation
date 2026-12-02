@@ -11,7 +11,7 @@
 //  Bloodthirst, Dread Allegiance. Shadow Sorcery: Strength of the Grave. Spellfire Sorcery: Spellfire Burst. Undead
 //  Patron: Frightful Avatar. Vestige Patron: Divine Power. Bladesinger: Bladesong. Enchanter: Hypnotic Presence.
 //  Necromancer: Undead Vitality.
-import { MODULE_ID, askOwner, askChoice, edgeDistance, isIncapacitated, turnKey, reduceDamage, gmUpdateTokens } from "./main.js";
+import { MODULE_ID, askOwner, askChoice, edgeDistance, isIncapacitated, turnKey, reduceDamage, gmUpdateTokens, automated } from "./main.js";
 import { canReact, useReaction, say, tokenOf, isGM, chg, creatureType } from "./item-rules.js";
 import { feat, spend } from "./background-feats.js";
 import { blinkNextMove } from "./background-feats-p2.js";
@@ -932,7 +932,7 @@ function scheduleIntWeapons(actor) {
 }
 const bladesongOn = (a) => a.effects.some((e) => e.flags?.world?.cgaBladesong && !e.disabled);
 async function ensureIntWeapons(actor) {
-  if (!actor?.items || intBusy.has(actor.uuid)) return;
+  if (!actor?.items || intBusy.has(actor.uuid) || !automated(actor)) return;
   const br = feat(actor, "battle-ready"), song = feat(actor, "bladesong") && bladesongOn(actor);
   intBusy.add(actor.uuid);
   try {
@@ -953,6 +953,7 @@ Hooks.on("updateItem", (item, changes) => { if (item.parent instanceof Actor && 
 Hooks.on("updateActor", (actor, changes) => { if (foundry.utils.hasProperty(changes, "system.abilities")) scheduleIntWeapons(actor); });
 Hooks.on("createActiveEffect", (effect) => { if (effect.parent instanceof Actor && effect.flags?.world?.cgaBladesong) scheduleIntWeapons(effect.parent); });
 Hooks.once("ready", () => { if (isGM()) for (const a of game.actors) if (a.type === "character" && (feat(a, "battle-ready") || feat(a, "bladesong"))) scheduleIntWeapons(a); });
+Hooks.on("champions-guild-automation.applied", (actor) => scheduleIntWeapons(actor));
 
 // ------------------------------------------------------------------ Bladesong ends early; Arcane Recovery restores a use
 const songFx = (a) => a.effects.filter((e) => e.flags?.world?.cgaBladesong && !e.disabled);

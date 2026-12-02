@@ -2,7 +2,7 @@
   "name": "Grave Ground",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Skeletal hands burst from up to four 10-ft squares within 120 ft (placed as a 20-ft square; the area is Difficult Terrain for your enemies). Any enemy there when they appear, entering, or ending its turn there makes a STR save (once per turn): on a failure 6d6 Necrotic damage and it subtracts 1d6 from its damage rolls until the end of its next turn. +1d6 per slot level above 5.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> Skeletal hands burst from up to four 10-ft squares within 120 ft, placed one by one; each square must touch at least one other (right-click skips the rest). For the duration (Concentration, up to 1 minute) the area is Difficult Terrain for your enemies. Any enemy there when the hands appear, entering the area or ending its turn there makes a STR save (once per turn): on a failure 6d6 Necrotic damage and it subtracts 1d6 from its damage rolls until the end of its next turn. +1d6 per slot level above 5.</p>",
       "chat": ""
     },
     "source": {
@@ -152,7 +152,11 @@
             "type": "difficultTerrain",
             "_id": "9juAVC9YZwqlJO2G",
             "config": {
-              "types": []
+              "types": [],
+              "ignoredDispositions": [
+                1,
+                0
+              ]
             },
             "level": {}
           }
@@ -288,7 +292,11 @@
             "type": "difficultTerrain",
             "_id": "9juAVC9YZwqlJO2G",
             "config": {
-              "types": []
+              "types": [],
+              "ignoredDispositions": [
+                1,
+                0
+              ]
             },
             "level": {}
           }
@@ -392,8 +400,8 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "1.1.0",
-        "notes": "Champions Guild Automation: 20-ft square of skeletal hands (Difficult Terrain for enemies, by hand): enemies there when it appears, entering or ending their turn make a STR save (once per turn) - 6d6 Necrotic (+1d6 per slot level above 5) and -1d6 to their damage rolls until the end of their next turn."
+        "version": "1.2.0",
+        "notes": "Champions Guild Automation: up to four 10-ft squares placed one by one, each touching another (module rule checks it); Difficult Terrain for enemies only; enemies there when it appears, entering or ending their turn make a STR save (once per turn) - 6d6 Necrotic (+1d6 per slot level above 5) and -1d6 to their damage rolls until the end of their next turn. Concentration, up to 1 minute: the area goes when it ends."
       }
     }
   }
