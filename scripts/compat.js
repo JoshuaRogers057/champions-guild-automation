@@ -24,7 +24,23 @@ const SUBCLASS_RENAMED = {
   "subclass:fiend": "subclass:fiend-patron"
 };
 
+// With no GM online, CAT's "am I the GM?" check looks the GM up, and that lookup warns "An active GM user may be
+// required to use this automation!". CAT asks on every item, effect and combatant change (and twice while the world
+// loads), so a player working alone got the warning over and over for things that need no GM. The answer without a GM
+// is "no" either way: give it without the lookup. Automations that really need a GM (gmUser / gmID) still warn.
+// Done at catInit, before CAT's own start-up asks; catReady is the fallback.
+let quieted = false;
+function quietGMCheck() {
+  const queryUtils = globalThis.cat?.utils?.queryUtils;
+  if (quieted || !queryUtils?.isTheGM) return;
+  quieted = true;
+  const original = queryUtils.isTheGM;
+  queryUtils.isTheGM = (...args) => (!game.users || game.users.activeGM ? original.apply(queryUtils, args) : false);
+}
+Hooks.once("catInit", quietGMCheck);
+
 Hooks.once("catReady", () => {
+  quietGMCheck();
   const { itemUtils, compendiumUtils } = globalThis.cat?.utils ?? {};
   if (itemUtils?.getAdvancementSourceKey) {
     const original = itemUtils.getAdvancementSourceKey;
