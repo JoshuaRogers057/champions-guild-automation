@@ -24,9 +24,9 @@
     },
     "target": {
       "affects": {
-        "choice": true,
+        "choice": false,
         "count": "",
-        "type": "creature",
+        "type": "enemy",
         "special": ""
       },
       "template": {
@@ -101,20 +101,22 @@
           "value": "10"
         },
         "target": {
-          "prompt": true,
-          "template": {
-            "contiguous": false,
-            "units": "ft",
-            "type": "",
-            "stationary": false
-          },
           "affects": {
             "choice": false,
-            "count": "1",
-            "type": "creature",
+            "count": "",
+            "type": "enemy",
             "special": ""
           },
-          "override": false
+          "template": {
+            "units": "ft",
+            "type": "radius",
+            "size": "10",
+            "contiguous": false,
+            "count": "",
+            "stationary": false
+          },
+          "override": true,
+          "prompt": true
         },
         "damage": {
           "onSave": "half",
@@ -481,7 +483,7 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: Bonus Action: 10-ft Emanation that follows you; enemies entering it or ending their turn there make a CON save (3d6 Lightning + 3d6 Thunder and Deafened for 1 minute, half only on a success); Lightning Line activity (Magic action, 60-ft Line, DEX save 6d6 Lightning)."
       }
     }

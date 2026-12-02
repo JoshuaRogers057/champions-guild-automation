@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-12-01",
  "items": [
   {
    "group": "Magic armor and shields",
@@ -228,7 +228,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: Utility, narrative or DM-run - nothing to automate",
+   "note": "CGA item since v0.46.0: the dnd5e 2024 compendium item - a container since v0.57.0 (no Mass Apply): holds 500 lb (64 cubic feet), always weighs 5 lb - was: Utility, narrative or DM-run - nothing to automate",
    "identifier": "bag-of-holding"
   },
   {
@@ -1498,7 +1498,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "Checked in v0.25.0 - the compendium goggles give Darkvision 60 ft; midi-qol's samples didn't change vision in testing",
+   "note": "CGA item (Mass Apply) since v0.57.0: the dnd5e 2024 compendium goggles (Darkvision 60 ft, or 60 ft more) in place of midi-qol's, which only changed the vision of a token already on the scene",
    "identifier": "goggles-of-night"
   },
   {
@@ -1638,7 +1638,7 @@
    "source": "DMG",
    "category": "done",
    "priority": 3,
-   "note": "CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Utility, narrative or DM-run - nothing to automate",
+   "note": "CGA item since v0.46.0, a container since v0.57.0 (no Mass Apply): holds 120 lb (12 cubic feet), always weighs 5 lb - was: Utility, narrative or DM-run - nothing to automate",
    "identifier": "hewards-handy-haversack"
   },
   {
@@ -1798,7 +1798,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "Checked in v0.24.0 - the compendium item works under midi-qol",
+   "note": "Checked in v0.24.0 - the compendium item works under midi-qol; website imports (Ioun Stones: Agility) get it since v0.57.0",
    "identifier": "agility-ioun-stone"
   },
   {
@@ -1808,7 +1808,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "Checked in v0.24.0 - the compendium item works under midi-qol",
+   "note": "Checked in v0.24.0 - the compendium item works under midi-qol; website imports (Ioun Stones: Awareness) get it since v0.57.0",
    "identifier": "awareness-ioun-stone"
   },
   {
@@ -1818,7 +1818,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "Checked in v0.24.0 - the compendium item works under midi-qol",
+   "note": "Checked in v0.24.0 - the compendium item works under midi-qol; website imports (Ioun Stones: Fortitude) get it since v0.57.0",
    "identifier": "fortitude-ioun-stone"
   },
   {
@@ -1838,7 +1838,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "Checked in v0.24.0 - the compendium item works under midi-qol",
+   "note": "Checked in v0.24.0 - the compendium item works under midi-qol; website imports (Ioun Stones: Insight) get it since v0.57.0",
    "identifier": "insight-ioun-stone"
   },
   {
@@ -1848,7 +1848,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "Checked in v0.24.0 - the compendium item works under midi-qol",
+   "note": "Checked in v0.24.0 - the compendium item works under midi-qol; website imports (Ioun Stones: Intellect) get it since v0.57.0",
    "identifier": "intellect-ioun-stone"
   },
   {
@@ -1858,7 +1858,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "Checked in v0.24.0 - the compendium item works under midi-qol",
+   "note": "Checked in v0.24.0 - the compendium item works under midi-qol; website imports (Ioun Stones: Leadership) get it since v0.57.0",
    "identifier": "leadership-ioun-stone"
   },
   {
@@ -1868,7 +1868,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "Checked in v0.24.0 - the compendium item works under midi-qol",
+   "note": "Checked in v0.24.0 - the compendium item works under midi-qol; website imports (Ioun Stones: Mastery) get it since v0.57.0",
    "identifier": "mastery-ioun-stone"
   },
   {
@@ -1878,7 +1878,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "Checked in v0.24.0 - the compendium item works under midi-qol",
+   "note": "Checked in v0.24.0 - the compendium item works under midi-qol; website imports (Ioun Stones: Protection) get it since v0.57.0",
    "identifier": "protection-ioun-stone"
   },
   {
@@ -1908,7 +1908,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "Checked in v0.24.0 - the compendium item works under midi-qol",
+   "note": "Checked in v0.24.0 - the compendium item works under midi-qol; website imports (Ioun Stones: Strength) get it since v0.57.0",
    "identifier": "strength-ioun-stone"
   },
   {
@@ -3468,7 +3468,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "Checked in v0.23.0 - the compendium item works under midi-qol (enchantment templates; D&D Beyond items carry their own bonus)",
+   "note": "Checked in v0.23.0 - the compendium item works under midi-qol (enchantment templates; D&D Beyond items carry their own bonus); website shields keep their +N since v0.57.0",
    "identifier": "shield"
   },
   {

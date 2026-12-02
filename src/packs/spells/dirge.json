@@ -24,9 +24,9 @@
     },
     "target": {
       "affects": {
-        "choice": true,
+        "choice": false,
         "count": "",
-        "type": "creature",
+        "type": "enemy",
         "special": ""
       },
       "template": {
@@ -99,20 +99,22 @@
           "value": "60"
         },
         "target": {
-          "prompt": true,
-          "template": {
-            "contiguous": false,
-            "units": "ft",
-            "type": "",
-            "stationary": false
-          },
           "affects": {
             "choice": false,
-            "count": "1",
-            "type": "creature",
+            "count": "",
+            "type": "enemy",
             "special": ""
           },
-          "override": false
+          "template": {
+            "units": "ft",
+            "type": "radius",
+            "size": "60",
+            "contiguous": false,
+            "count": "",
+            "stationary": false
+          },
+          "override": true,
+          "prompt": true
         },
         "damage": {
           "onSave": "half",
@@ -401,7 +403,7 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "1.0.1",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: 60-ft Emanation that follows you; enemies in it can't regain HP, and entering or ending a turn there means a CON save (once per turn): 3d10 Necrotic + Prone, half on a success (the half-Speed on a success and the Circle casting are by hand)."
       }
     }

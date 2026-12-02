@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-12-01",
  "spells": [
   {
    "level": 0,
@@ -1787,7 +1787,7 @@
    "source": "FR",
    "category": "done",
    "priority": 1,
-   "note": "CGA item: 10-ft Emanation following you, CON save 3d6 Thunder + Deafened on entering/ending a turn (once per turn); your Thunder Resistance and ranged-attack Disadvantage end with the concentration (module rule)",
+   "note": "CGA item: 10-ft Emanation following you, CON save 3d6 Thunder + Deafened on entering/ending a turn (once per turn); your Thunder Resistance and ranged-attack Disadvantage end with the concentration (module rule); the cast targets only enemies (v0.57.0)",
    "aka": null,
    "identifier": "cacophonic-shield"
   },
@@ -2207,7 +2207,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "Aura: WIS save on entering/starting turn; half speed for enemies",
+   "note": "Aura: WIS save on entering/ending a turn; half speed for enemies; the cast targets only enemies (v0.57.0)",
    "aka": null,
    "identifier": "spirit-guardians"
   },
@@ -2677,7 +2677,7 @@
    "source": "FR",
    "category": "done",
    "priority": 2,
-   "note": "CGA item: Cylinder zone CON save 4d10 Radiant for enemies; casting inside needs a CON save or the spell fails, slot refunded (module rule)",
+   "note": "CGA item: Cylinder zone CON save 4d10 Radiant for enemies; casting inside needs a CON save or the spell fails, slot refunded (module rule); the cast targets only enemies (v0.57.0)",
    "aka": null,
    "identifier": "spellfire-storm"
   },
@@ -3007,7 +3007,7 @@
    "source": "AU",
    "category": "done",
    "priority": 2,
-   "note": "CGA item: 20-ft square zone for enemies, STR save 6d6 Necrotic and -1d6 to their damage rolls, Difficult Terrain",
+   "note": "CGA item: up to four 10-ft squares placed one by one (v0.57.0; module rule) for enemies, STR save 6d6 Necrotic and -1d6 to their damage rolls, Difficult Terrain",
    "aka": null,
    "identifier": "grave-ground"
   },
@@ -3337,7 +3337,7 @@
    "source": "PHB",
    "category": "done",
    "priority": 3,
-   "note": "Zone: WIS save psychic, prone or pushed",
+   "note": "Zone: WIS save psychic, prone or pushed; the cast targets only enemies (v0.57.0)",
    "aka": null,
    "identifier": "yolandes-regal-presence"
   },
@@ -3417,7 +3417,7 @@
    "source": "FR",
    "category": "done",
    "priority": 3,
-   "note": "CGA item: 60-ft Emanation, no healing for enemies, CON save 3d10 Necrotic + Prone; half Speed on a success and Circle casting by hand",
+   "note": "CGA item: 60-ft Emanation, no healing for enemies, CON save 3d10 Necrotic + Prone; half Speed on a success and Circle casting by hand; the cast targets only enemies (v0.57.0)",
    "aka": null,
    "identifier": "dirge"
   },
@@ -4147,7 +4147,7 @@
    "source": "AU",
    "category": "done",
    "priority": 3,
-   "note": "CGA item: 10-ft Emanation CON save 3d6 Lightning + 3d6 Thunder + Deafened; Lightning Line activity (DEX save 6d6)",
+   "note": "CGA item: 10-ft Emanation CON save 3d6 Lightning + 3d6 Thunder + Deafened; Lightning Line activity (DEX save 6d6); the cast targets only enemies (v0.57.0)",
    "aka": null,
    "identifier": "lightning-ring"
   },

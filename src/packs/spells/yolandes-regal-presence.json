@@ -24,9 +24,9 @@
     },
     "target": {
       "affects": {
-        "choice": true,
+        "choice": false,
         "count": "",
-        "type": "creature",
+        "type": "enemy",
         "special": ""
       },
       "template": {
@@ -101,20 +101,22 @@
           "value": "15"
         },
         "target": {
-          "prompt": true,
-          "template": {
-            "contiguous": false,
-            "units": "ft",
-            "type": "",
-            "stationary": false
-          },
           "affects": {
             "choice": false,
-            "count": "1",
-            "type": "creature",
+            "count": "",
+            "type": "enemy",
             "special": ""
           },
-          "override": false
+          "template": {
+            "units": "ft",
+            "type": "radius",
+            "size": "10",
+            "contiguous": false,
+            "count": "",
+            "stationary": false
+          },
+          "override": true,
+          "prompt": true
         },
         "damage": {
           "onSave": "half",
@@ -365,7 +367,7 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: 10-ft emanation that moves with you: enemies make a WIS save when it reaches them, when they enter it or end their turn there (once per turn): 4d6 psychic, Prone and pushed 10 ft away on a failure, half damage on a success."
       }
     },

@@ -774,6 +774,20 @@ Hooks.on("updateActor", (actor, changes) => { if (foundry.utils.hasProperty(chan
 
 // Boon of Spell Recall - Free Casting: casting with a level 1-4 slot rolls 1d4; on a match the slot isn't expended.
 // dnd5e's consumption hook knows which slot is being spent, so the slot update is simply dropped.
+// ------------------------------------------------------------------ Areas made of several squares
+// Grave Ground is up to four 10-foot squares placed one by one. dnd5e can place several shapes as one area, but
+// midi-qol deletes an area when the activity asks for more than one, so the activity asks for one square and the other
+// three are added here, as the caster places them. (The squares must touch: that is left to the caster.)
+const SQUARE_AREAS = { "grave-ground": { count: 4, size: 10 } };
+Hooks.on("dnd5e.preCreateMeasuredTemplate", (activity, config) => {
+  try {
+    const area = SQUARE_AREAS[activity?.item?.system?.identifier];
+    if (!area || !config?.shapes?.length) return;
+    const size = dnd5e.utils.convertLength?.(area.size, "ft", { to: canvas.scene.grid.units, legacy: false })?.value ?? area.size;
+    config.shapes = Array.fromRange(area.count).map(() => ({ ...foundry.utils.deepClone(config.shapes[0]), type: "rect", size }));
+  } catch (err) { console.warn(`${MODULE_ID} | couldn't set up ${activity?.item?.name}'s squares`, err); }
+});
+
 Hooks.on("dnd5e.activityConsumption", (activity, usageConfig, messageConfig, updates) => {
   try {
     const actor = activity?.actor;
@@ -878,7 +892,9 @@ export async function gmUpdateTokens(scene, updates, options = {}) {
 // on dnd5e 6.1, the GM's client retags such items as an out-of-date CGA automation, so CAT shows "Out of date" and
 // the next Mass Apply puts ours on.
 //  - innate-sorcery: midi's Advantage checks item.sourceClass, which dnd5e 6.1 no longer has (no Advantage at all).
-const REPLACE_MIDI = new Set(["innate-sorcery"]);
+//  - goggles-of-night: midi's only changes the vision of a token that's on the scene when they're put on (the character
+//    never gets Darkvision, and a token placed later sees nothing); ours is the book item.
+const REPLACE_MIDI = new Set(["innate-sorcery", "goggles-of-night"]);
 async function retagBrokenMidi() {
   if (!game.users.activeGM?.isSelf) return;
   for (const actor of game.actors) {

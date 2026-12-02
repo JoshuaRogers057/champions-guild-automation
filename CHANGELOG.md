@@ -3,6 +3,31 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.57.0
+
+Run **Mass Apply** once for the spells and Goggles of Night. The bags, shields and Ioun Stones need nothing.
+
+- **Spirit Guardians** (1.1.0) targets only enemies when it's cast: no more saves for the caster and allies, and no target
+  check. The same goes for **Cacophonic Shield**, **Dirge**, **Lightning Ring**, **Yolande's Regal Presence** and **Spellfire Storm** (1.1.0).
+  Their zones already only affected enemies.
+- **Grave Ground** (1.1.0) is up to four 10-ft squares, placed one by one, instead of one 20-ft square; it targets only enemies.
+  midi-qol deletes an area when an activity asks for more than one, so the item asks for one square and the module adds
+  the other three when it's placed (works for the old item too). The caster keeps the squares touching.
+- **Goggles of Night** (new item, 1.0.0): the book goggles, Darkvision 60 ft (or 60 ft more) on the character and its tokens.
+  Mass Apply used midi-qol's, which only changed the vision of a token already on the scene. Characters that have midi's
+  are marked out of date, so the next Mass Apply swaps them.
+- **Bag of Holding** (1.1.0) and **Heward's Handy Haversack** (1.1.0) are containers: 500 lb (64 cubic feet) and 120 lb
+  (12 cubic feet), always 5 lb whatever is inside. The website sends them as Wondrous Items; the import now makes them
+  containers, and when a GM loads the world, characters that already have them as plain items get the container (name,
+  text and contents kept). Mass Apply can't change an item's type, so it never fixed these.
+- **Website imports:** "Ioun Stones: Protection" (and every other Ioun Stone) now gets the book stone, so its bonus works;
+  before, it matched nothing. **Shield +1/+2/+3** keeps its +N (it was imported as a plain Shield, +2 AC). Shields already
+  imported without it get it back when a GM loads the world; an Ioun Stone is filled in when its sheet is next opened.
+- Checked and working as written, nothing changed: **Warrior of the Gods**, **Healer** (Battle Medic and Healing Rerolls),
+  **Thunderous Greatclub** (STR 20 while attuned), **Amulet of Health** (Hit Points follow it since 0.55.0).
+
+Tested on 14.370 with CAT 0.1.10 and 14.371 with CAT 0.1.11 (dnd5e 6.1.2), with website imports.
+
 ## 0.56.0
 
 No Mass Apply needed for any of this.

@@ -183,7 +183,7 @@
 3|Bestow Curse|SRD|done|2|Pick a curse; the extra 1d8 necrotic option needs a damage rider
 3|Blinding Smite|PHB|done|2|Smite prompt; Blinded with repeat CON save
 3|Blink|SRD|done|3|d6 at end of each turn to blink to the Ethereal Plane
-3|Cacophonic Shield|FR|done|1|CGA item: 10-ft Emanation following you, CON save 3d6 Thunder + Deafened on entering/ending a turn (once per turn); your Thunder Resistance and ranged-attack Disadvantage end with the concentration (module rule)
+3|Cacophonic Shield|FR|done|1|CGA item: 10-ft Emanation following you, CON save 3d6 Thunder + Deafened on entering/ending a turn (once per turn); your Thunder Resistance and ranged-attack Disadvantage end with the concentration (module rule); the cast targets only enemies (v0.57.0)
 3|Call Lightning|SRD|done|2|Repeat the bolt as an action each turn
 3|Catnap|AU|done|2|CGA item: up to three willing creatures Unconscious 10 minutes, ends on damage; the Short Rest benefit is by hand
 3|Clairvoyance|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
@@ -225,7 +225,7 @@
 3|Slow|SRD|done|2|-2 AC/DEX saves, half speed, one action; repeat WIS save end of each turn
 3|Speak with Dead|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 3|Speak with Plants|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
-3|Spirit Guardians|SRD|done|1|Aura: WIS save on entering/starting turn; half speed for enemies
+3|Spirit Guardians|SRD|done|1|Aura: WIS save on entering/ending a turn; half speed for enemies; the cast targets only enemies (v0.57.0)
 3|Stinking Cloud|SRD|done|2|Zone: CON save at turn start or lose the action (Poisoned)
 3|Summon Fey|PHB|done|2|Spirits in the CGA: Summoned Creatures compendium
 3|Summon Undead|PHB|done|2|Spirits in the CGA: Summoned Creatures compendium
@@ -272,7 +272,7 @@
 4|Otiluke's Resilient Sphere|SRD|done|3|aka Resilient Sphere
 4|Phantasmal Killer|SRD|done|2|Frightened; repeat WIS save end of turn with psychic damage
 4|Polymorph|SRD|done|2|Transform into a beast; revert at 0 HP
-4|Spellfire Storm|FR|done|2|CGA item: Cylinder zone CON save 4d10 Radiant for enemies; casting inside needs a CON save or the spell fails, slot refunded (module rule)
+4|Spellfire Storm|FR|done|2|CGA item: Cylinder zone CON save 4d10 Radiant for enemies; casting inside needs a CON save or the spell fails, slot refunded (module rule); the cast targets only enemies (v0.57.0)
 4|Staggering Smite|PHB|done|2|Smite prompt; Stunned until end of your next turn on a failed save
 4|Stone Shape|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 4|Stoneskin|SRD|done|2|Resistance to B/P/S
@@ -305,7 +305,7 @@
 5|Enervation|AU|done|2|CGA item: DEX save 6d8 Necrotic, Bonus Action Drain 2d8; you heal half the Necrotic, a success ends it (module rule)
 5|Flame Strike|SRD|done|1|
 5|Geas|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
-5|Grave Ground|AU|done|2|CGA item: 20-ft square zone for enemies, STR save 6d6 Necrotic and -1d6 to their damage rolls, Difficult Terrain
+5|Grave Ground|AU|done|2|CGA item: up to four 10-ft squares placed one by one (v0.57.0; module rule) for enemies, STR save 6d6 Necrotic and -1d6 to their damage rolls, Difficult Terrain
 5|Greater Restoration|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 5|Hallow|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 5|Hold Monster|SRD|done|1|Paralyzed; repeat WIS save end of each turn
@@ -338,7 +338,7 @@
 5|Wall of Force|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 5|Wall of Stone|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 5|Waves of Exhaustion|AU|done|2|CGA item + module rule: Wave activity, failed CON save = +1 Exhaustion (max 4), removed when the spell ends
-5|Yolande's Regal Presence|PHB|done|3|Zone: WIS save psychic, prone or pushed
+5|Yolande's Regal Presence|PHB|done|3|Zone: WIS save psychic, prone or pushed; the cast targets only enemies (v0.57.0)
 6|Arcane Gate|PHB|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item
 6|Blade Barrier|SRD|done|2|Wall: DEX save slashing on entering/starting turn
 6|Chain Lightning|SRD|done|2|Primary target + three leaps
@@ -346,7 +346,7 @@
 6|Conjure Fey|SRD|done|3|2024: fey spirit attacks
 6|Contingency|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 6|Create Undead|SRD|done|3|Summon
-6|Dirge|FR|done|3|CGA item: 60-ft Emanation, no healing for enemies, CON save 3d10 Necrotic + Prone; half Speed on a success and Circle casting by hand
+6|Dirge|FR|done|3|CGA item: 60-ft Emanation, no healing for enemies, CON save 3d10 Necrotic + Prone; half Speed on a success and Circle casting by hand; the cast targets only enemies (v0.57.0)
 6|Disintegrate|SRD|done|2|Dust at 0 HP
 6|Drawmij's Instant Summons|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: aka Instant Summons
 6|Elminster’s Effulgent Spheres|FR|done|3|CGA item + module rule: spheres as uses (6 +1/level), Energy Blast activity, Absorb Energy offered on elemental damage, ends when empty
@@ -419,7 +419,7 @@
 8|Illusory Dragon|AU|done|3|CGA item: WIS save or Frightened; Shadow Breath activity (60-ft Cone INT save 6d6 of the chosen type); token placement by hand
 8|Incendiary Cloud|SRD|done|3|Moving zone: DEX save fire
 8|Iron Body|AU|done|3|CGA item + module rule: B/P/S/Fire Resistance, Poison immunity, Paralyzed/Petrified/Poisoned immunity (existing ones end)
-8|Lightning Ring|AU|done|3|CGA item: 10-ft Emanation CON save 3d6 Lightning + 3d6 Thunder + Deafened; Lightning Line activity (DEX save 6d6)
+8|Lightning Ring|AU|done|3|CGA item: 10-ft Emanation CON save 3d6 Lightning + 3d6 Thunder + Deafened; Lightning Line activity (DEX save 6d6); the cast targets only enemies (v0.57.0)
 8|Maze|SRD|done|3|
 8|Mind Blank|SRD|done|3|
 8|Moment of Prescience|AU|done|3|CGA item + module rule: offered when you fail a save (becomes 20) or are hit (attack becomes 1)

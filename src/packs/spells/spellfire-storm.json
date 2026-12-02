@@ -24,7 +24,8 @@
     },
     "target": {
       "affects": {
-        "choice": false
+        "choice": false,
+        "type": "enemy"
       },
       "template": {
         "units": "ft",
@@ -90,16 +91,21 @@
           "units": "self"
         },
         "target": {
-          "prompt": true,
-          "template": {
-            "contiguous": false,
-            "units": "ft",
-            "stationary": false
-          },
           "affects": {
-            "choice": false
+            "choice": false,
+            "type": "enemy",
+            "count": ""
           },
-          "override": false
+          "template": {
+            "units": "ft",
+            "type": "cylinder",
+            "size": "20",
+            "contiguous": false,
+            "stationary": false,
+            "height": "20"
+          },
+          "override": true,
+          "prompt": true
         },
         "damage": {
           "onSave": "half",
@@ -293,7 +299,7 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: 20-ft-radius Cylinder: CON save 4d10 Radiant (half on a success) when it appears and when an enemy enters or ends its turn there (once per turn); a creature inside that casts a spell makes a CON save or the spell fails and its slot isn't spent (module rule)."
       }
     }

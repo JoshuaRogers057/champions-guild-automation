@@ -45,6 +45,12 @@ const SRD_SPELLS = {
   "mordenkainens-sword": "arcane-sword",
   "tashas-hideous-laughter": "hideous-laughter"
 };
+// Items the book names differently from dnd5e's free compendium.
+const SRD_ITEMS = { "hewards-handy-haversack": "handy-haversack" };
+// What a magic bag holds, where dnd5e's item leaves it blank.
+const CAPACITY = { "hewards-handy-haversack": { count: null, volume: { value: 12, units: "cubicFoot" }, weight: { value: 120, units: "lb" } } };
+// Magic bags the site lists as Wondrous Items. They're containers in Foundry.
+const CONTAINERS = new Set(["bag-of-holding", "hewards-handy-haversack"]);
 // Heroes of Faerûn feats under their Eryndor names. Our automations and rules know the book's name, so the character's
 // feat gets that identifier; it keeps its Eryndor name.
 export const ERYNDOR_FEATS = {
@@ -76,6 +82,9 @@ function canonicalIdent(item) {
     : item.type === "equipment" && ["light", "medium", "heavy"].includes(item.system.type?.value) ? "armor"
     : item.type === "consumable" && item.system.type?.value === "ammo" ? "ammo" : null;
   if (/^ring-of-[a-z]+-resistance$/.test(id)) return "ring-of-resistance";
+  // "Ioun Stones: Protection" is the book's Ioun Stone of Protection, which dnd5e identifies as protection-ioun-stone.
+  const ioun = item.type === "equipment" ? /^ioun-stones?-(?:of-)?([a-z][a-z-]*)$/.exec(id) : null;
+  if (ioun) return `${ioun[1]}-ioun-stone`;
   if (kind === "armor" && /^armor-of-[a-z]+-resistance/.test(id)) return "armor-of-resistance";
   if (kind === "ammo" && /-of-slaying/.test(id)) return "ammunition-of-slaying";
   if (!kind) return null;
@@ -224,9 +233,12 @@ async function findSource(item, { baseOnly = false } = {}) {
     }
     case "weapon": case "equipment": case "consumable": case "tool": case "loot": case "container": {
       const gear = ["loot", "container", "equipment", "consumable", "tool"];
-      const same = (e) => e.type === item.type || (["loot", "container"].includes(item.type) && gear.includes(e.type));
+      // A magic bag the site lists as a Wondrous Item (Bag of Holding, Heward's Handy Haversack) becomes a container.
+      const same = (e) => e.type === item.type || (["loot", "container"].includes(item.type) && gear.includes(e.type))
+        || (item.type === "equipment" && item.system.type?.value === "wondrous" && e.type === "container");
       const canon = canonicalIdent(item);
-      let hit = baseOnly ? null : (canon && pick(byIdent.items[canon], same)[0]) || pick(byIdent.items[ident], same)[0];
+      let hit = baseOnly ? null : (canon && pick(byIdent.items[canon], same)[0]) || pick(byIdent.items[ident], same)[0]
+        || pick(byIdent.items[SRD_ITEMS[ident]], same)[0];
       // "Traveler's Clothes" is dnd5e's "Clothes, Traveler's": try two-word names the other way round.
       const words = String(item.name).trim().split(/\s+/);
       if (!hit && !baseOnly && words.length === 2) hit = pick(byIdent.items[slug(`${words[1]} ${words[0]}`)], same)[0];
@@ -266,6 +278,9 @@ function merge(siteItem, source) {
   if (s.weight?.value) sys.weight = s.weight;
   if (s.rarities?.length) sys.rarities = s.rarities;
   if (s.magicalBonus) sys.magicalBonus = s.magicalBonus;
+  // "Shield +2", "Chain Mail +1": the plain item, with the site's +N.
+  if (Number(s.armor?.magicalBonus) && sys.armor) sys.armor.magicalBonus = s.armor.magicalBonus;
+  if (source.type === "container" && CAPACITY[s.identifier] && !sys.capacity?.weight?.value) sys.capacity = foundry.utils.deepClone(CAPACITY[s.identifier]);
   if (s.attunement && !sys.attunement) sys.attunement = s.attunement;
   if (s.level !== undefined && siteItem.type === "spell") sys.level = s.level;
   // A named weapon or armor keeps the site's numbers when the compendium copy is a different base.
@@ -575,13 +590,53 @@ Hooks.on("preCreateItem", (item) => {
 });
 // Import Data runs without hooks, so also check characters that are already open or get updated.
 Hooks.on("updateActor", (actor) => { if (actor?.type === "character" && actor.sheet?.rendered && shouldRun(actor) && needsFill(actor)) fillSiteItems(actor); });
+// ------------------------------------------------------------------ items an earlier import left wrong
+//  - Bag of Holding / Heward's Handy Haversack as a plain wondrous item (Mass Apply can't change an item's type): it
+//    becomes the CGA container, keeping its name, text and what it holds.
+//  - "Shield +2" (and +N armor) imported as the plain item without its +N: it gets the +N back.
+export async function repairItems(actor) {
+  const done = [];
+  const containers = actor.items.filter((i) => i.type === "equipment" && CONTAINERS.has(i.system.identifier));
+  if (containers.length) {
+    const pack = game.packs.get(PACKS.cgaItems);
+    const index = await pack?.getIndex({ fields: ["system.identifier"] });
+    const create = [];
+    for (const item of containers) {
+      const entry = index?.find((e) => e.system?.identifier === item.system.identifier);
+      if (!entry) continue;
+      const data = (await pack.getDocument(entry._id)).toObject();
+      const s = item.system;
+      Object.assign(data.system, { description: s.description, quantity: s.quantity ?? 1, container: s.container ?? null });
+      if (s.price?.value) data.system.price = s.price;
+      create.push({ ...data, _id: item.id, name: item.name, sort: item.sort, folder: item.folder?.id ?? null,
+        flags: foundry.utils.mergeObject(data.flags ?? {}, { [MODULE_ID]: item.flags?.[MODULE_ID] ?? {}, cat: { automation: { source: MODULE_ID } } }),
+        _stats: { ...(data._stats ?? {}), compendiumSource: entry.uuid ?? `Compendium.${PACKS.cgaItems}.Item.${entry._id}`, duplicateSource: null } });
+      done.push(`${item.name} is a container`);
+    }
+    if (create.length) {
+      await actor.deleteEmbeddedDocuments("Item", create.map((d) => d._id), { cgaSiteFill: true });
+      await actor.createEmbeddedDocuments("Item", create, { keepId: true, cgaSiteFill: true });
+    }
+  }
+  const plus = actor.items.filter((i) => siteFlag(i) && i.type === "equipment" && ["shield", "light", "medium", "heavy"].includes(i.system.type?.value)
+    && /\+\s*([1-3])\s*$/.test(i.name) && !Number(i.system.armor?.magicalBonus));
+  if (plus.length) {
+    await actor.updateEmbeddedDocuments("Item", plus.map((i) => ({ _id: i.id, "system.armor.magicalBonus": /\+\s*([1-3])\s*$/.exec(i.name)[1] })), { cgaSiteFill: true });
+    done.push(...plus.map((i) => `${i.name} has its +${/\+\s*([1-3])\s*$/.exec(i.name)[1]}`));
+  }
+  return done;
+}
+
 Hooks.once("ready", () => {
   const mod = game.modules.get(MODULE_ID);
-  mod.api = Object.assign(mod.api ?? {}, { fillSiteItems });
+  mod.api = Object.assign(mod.api ?? {}, { fillSiteItems, repairItems });
   // Characters imported before the Eryndor names were known. (A feat taken later is caught as it's added, below.)
   if (game.users.activeGM?.isSelf) {
     (async () => {
       for (const actor of game.actors) if (actor.type === "character") {
+        const fixed = await repairItems(actor).catch((err) => { console.warn(`${MODULE_ID} | repairing ${actor.name}'s items failed`, err); return []; });
+        if (fixed.length) ChatMessage.create({ speaker: { alias: mod.title }, whisper: game.users.filter((u) => u.isGM).map((u) => u.id),
+          content: `<p><strong>${foundry.utils.escapeHTML(actor.name)}</strong>: ${foundry.utils.escapeHTML(fixed.join("; "))}.</p>` });
         const done = await renameFeats(actor);
         if (done.length) ChatMessage.create({ speaker: { alias: mod.title }, whisper: game.users.filter((u) => u.isGM).map((u) => u.id),
           content: `<p><strong>${foundry.utils.escapeHTML(actor.name)}</strong>: ${foundry.utils.escapeHTML(done.join(", "))} can be automated now. Run <strong>Mass Apply</strong> on this character once.</p>` });

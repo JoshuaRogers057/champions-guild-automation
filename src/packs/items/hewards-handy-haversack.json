@@ -1,94 +1,79 @@
 {
-  "name": "Heward’s Handy Haversack",
-  "type": "equipment",
-  "img": "icons/commodities/treasure/brooch-jewel-gold-blue.webp",
+  "_id": "cgaB00HMSIXti9Ff",
+  "name": "Heward's Handy Haversack",
+  "type": "container",
+  "folder": null,
+  "img": "icons/containers/bags/pack-leather-tan.webp",
   "system": {
-    "identifier": "hewards-handy-haversack",
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Heward’s Handy Haversack.</p>"
+      "value": "<p><em>Wondrous Item, Rare</em></p><p>This backpack has a central pouch and two side pouches, each of which is an extradimensional space. Each side pouch can hold up to 200 pounds of material, not exceeding a volume of 25 cubic feet. The central pouch can hold up to 500 pounds of material, not exceeding a volume of 64 cubic feet. The haversack always weighs 5 pounds, regardless of its contents.</p><p>Retrieving an item from the haversack requires a Utilize action or a Bonus Action (your choice). When you reach into the haversack for a specific item, the item is always magically on top.</p><p>If any of its pouches is overloaded, pierced, or torn, the haversack ruptures and is destroyed. If the haversack is destroyed, its contents are lost forever, although an Artifact always turns up again somewhere. If the haversack is turned inside out, its contents spill forth unharmed, and the haversack must be put right before it can be used again.</p><p>Each pouch of the haversack holds enough air for 10 minutes of breathing, divided by the number of breathing creatures inside.</p><p>Placing the haversack inside an extradimensional space created by a @UUID[Compendium.dnd5e.equipment24.Item.dmgBagOfHolding0]{Bag of Holding}, @UUID[Compendium.dnd5e.equipment24.Item.dmgPortableHole0]{Portable Hole}, or similar item instantly destroys both items and opens a gate to the Astral Plane. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate and not behind Total Cover is sucked through it and deposited in a random location on the Astral Plane. The gate then closes. The gate is one-way only and can't be reopened.</p>",
+      "chat": ""
     },
+    "identifier": "hewards-handy-haversack",
     "source": {
-      "rules": "2024"
+      "revision": 1,
+      "rules": "2024",
+      "book": "",
+      "license": "CC-BY-4.0"
     },
-    "rarity": "rare",
-    "attunement": "",
-    "properties": [
-      "mgc"
-    ],
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
     "quantity": 1,
     "weight": {
-      "value": 0,
+      "value": 5,
       "units": "lb"
     },
     "price": {
-      "value": 0,
+      "value": 4000,
       "denomination": "gp"
     },
-    "type": {
-      "value": "wondrous",
-      "baseItem": ""
-    },
-    "equipped": false,
+    "attunement": "",
     "attuned": false,
-    "activities": {
-      "cgaAct9635cdf341": {
-        "_id": "cgaAct9635cdf341",
-        "type": "utility",
-        "name": "",
-        "sort": 0,
-        "activation": {
-          "type": "action",
-          "value": 1,
-          "condition": "",
-          "override": false
-        },
-        "consumption": {
-          "scaling": {
-            "allowed": false
-          },
-          "spellSlot": true,
-          "targets": []
-        },
-        "duration": {
-          "units": "inst",
-          "concentration": false,
-          "override": false
-        },
-        "effects": [],
-        "range": {
-          "units": "self",
-          "override": false
-        },
-        "target": {
-          "template": {
-            "contiguous": false,
-            "units": "ft"
-          },
-          "affects": {
-            "choice": false
-          },
-          "override": false,
-          "prompt": true
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": []
-        },
-        "roll": {
-          "prompt": false,
-          "visible": false
-        }
+    "equipped": false,
+    "currency": {
+      "pp": 0,
+      "gp": 0,
+      "ep": 0,
+      "sp": 0,
+      "cp": 0
+    },
+    "properties": [
+      "mgc",
+      "weightlessContents"
+    ],
+    "capacity": {
+      "count": null,
+      "volume": {
+        "value": 12,
+        "units": "cubicFoot"
+      },
+      "weight": {
+        "value": 120,
+        "units": "lb"
       }
-    }
+    },
+    "rarities": []
   },
   "effects": [],
-  "_id": "cgaB00HMSIXti9Ff",
   "flags": {
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: built for the website import (picture, type, uses); rules text comes from the character's item."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: the dnd5e 2024 Handy Haversack - a container that holds 120 lb (12 cubic feet: the central pouch's 80 lb and the two side pouches' 20 lb each) and always weighs 5 lb.",
+        "aliases": [
+          "handy-haversack"
+        ]
       }
     }
+  },
+  "_stats": {
+    "compendiumSource": "Compendium.dnd5e.equipment24.Item.dmgHewardsHandyH"
+  },
+  "sort": 0,
+  "ownership": {
+    "default": 0
   }
 }

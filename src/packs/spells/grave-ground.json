@@ -24,13 +24,17 @@
     },
     "target": {
       "affects": {
-        "choice": false
+        "type": "enemy",
+        "count": "",
+        "choice": false,
+        "special": ""
       },
       "template": {
         "units": "ft",
         "type": "square",
-        "size": "20",
-        "contiguous": false,
+        "size": "10",
+        "count": "",
+        "contiguous": true,
         "stationary": false
       }
     },
@@ -388,7 +392,7 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: 20-ft square of skeletal hands (Difficult Terrain for enemies, by hand): enemies there when it appears, entering or ending their turn make a STR save (once per turn) - 6d6 Necrotic (+1d6 per slot level above 5) and -1d6 to their damage rolls until the end of their next turn."
       }
     }

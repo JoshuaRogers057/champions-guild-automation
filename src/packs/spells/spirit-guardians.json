@@ -24,9 +24,9 @@
     },
     "target": {
       "affects": {
-        "choice": true,
+        "choice": false,
         "count": "",
-        "type": "creature",
+        "type": "enemy",
         "special": ""
       },
       "template": {
@@ -96,20 +96,22 @@
           "value": "15"
         },
         "target": {
-          "prompt": true,
-          "template": {
-            "contiguous": false,
-            "units": "ft",
-            "type": "",
-            "stationary": false
-          },
           "affects": {
             "choice": false,
-            "count": "1",
-            "type": "creature",
+            "count": "",
+            "type": "enemy",
             "special": ""
           },
-          "override": false
+          "template": {
+            "units": "ft",
+            "type": "radius",
+            "size": "15",
+            "contiguous": false,
+            "count": "",
+            "stationary": false
+          },
+          "override": true,
+          "prompt": true
         },
         "damage": {
           "onSave": "half",
@@ -365,7 +367,7 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "1.0.2",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: 15-ft emanation that follows you; enemies entering it or ending their turn in it make the WIS save (once per turn) and have half speed inside."
       }
     }
