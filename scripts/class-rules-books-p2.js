@@ -11,7 +11,7 @@
 //  Focused Conjuration. Enchanter: Enchanting Conversationalist, Split Enchantment. Necromancer: Grave Power, Undead
 //  Thralls. Transmuter: Transmuter's Stone, Wondrous Alteration, Empowered Transmutation.
 import { MODULE_ID, askOwner, askChoice, edgeDistance, isIncapacitated, reduceDamage, turnKey } from "./main.js";
-import { canReact, useReaction, say, tokenOf, isGM, chg, creatureType } from "./item-rules.js";
+import { canReact, useReaction, say, tokenOf, isGM, chg, creatureType, spellClass } from "./item-rules.js";
 import { feat, spend, saveStatuses } from "./background-feats.js";
 import { addEffect, updateActor, usedThisTurn, markTurn, hpOf, isBloodied } from "./feat-rules-books.js";
 import { classLevel } from "./class-rules.js";
@@ -264,7 +264,7 @@ Hooks.on("midi-qol.DamageRollComplete", async (workflow) => {
       markTurn("arcane-conduit", actor); await bonusRoll(workflow, String(Math.max(1, mod(actor, "int"))), first, "Arcane Conduit");
     }
     // Power from Beyond (Empowered Channeling): +1d6 once per turn to a Bard slot spell's damage or healing
-    if (feat(actor, "empowered-channeling") && slotCast(workflow) && (item.system.sourceClass === "bard" || (!item.system.sourceClass && classLevel(actor, "bard") > 0)) && !usedThisTurn("power-from-beyond", actor)) {
+    if (feat(actor, "empowered-channeling") && slotCast(workflow) && (spellClass(item) === "bard" || (!spellClass(item) && classLevel(actor, "bard") > 0)) && !usedThisTurn("power-from-beyond", actor)) {
       markTurn("power-from-beyond", actor); await bonusRoll(workflow, "1d6", first, "Power from Beyond");
     }
     // Arcane Necrosis (Grave Touched): once per turn a damaging spell's damage can become Necrotic

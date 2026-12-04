@@ -3298,7 +3298,7 @@
    "source": "DMG",
    "category": "done",
    "priority": 1,
-   "note": "Module rule (no Mass Apply): +1/+2/+3 (from the name, else rarity) to spell attacks and spell save DC while held and attuned (all spells, not only Warlock ones); regaining a slot stays manual",
+   "note": "Module rule (no Mass Apply): +1/+2/+3 (from the name, else rarity) to the attack bonus and save DC of Warlock spells only (class Warlock or Pact Magic; no class set: a Warlock-only caster's spells), as an enchantment on each spell while the rod is equipped and attuned; regaining a slot stays manual",
    "identifier": "rod-of-the-pact-keeper"
   },
   {
@@ -3848,7 +3848,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "Module rule (no Mass Apply): 2024 version - a 20: +14 Slashing and 1 Exhaustion level. midi-qol's sample is the 2014 item",
+   "note": "Module rule (no Mass Apply): 2024 version - any weapon \"... of Sharpness\" or with the Sharpness enchantment; while attuned, a 20 on the d20 (not a 19 crit): +14 Slashing and 1 Exhaustion level. The compendium enchantment's +14 Necrotic on every crit is removed. midi-qol's sample is the 2014 item",
    "identifier": "sword-of-sharpness"
   },
   {

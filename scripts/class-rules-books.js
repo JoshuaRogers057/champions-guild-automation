@@ -12,7 +12,7 @@
 //  Patron: Frightful Avatar. Vestige Patron: Divine Power. Bladesinger: Bladesong. Enchanter: Hypnotic Presence.
 //  Necromancer: Undead Vitality.
 import { MODULE_ID, askOwner, askChoice, edgeDistance, isIncapacitated, turnKey, reduceDamage, gmUpdateTokens, automated } from "./main.js";
-import { canReact, useReaction, say, tokenOf, isGM, chg, creatureType } from "./item-rules.js";
+import { canReact, useReaction, say, tokenOf, isGM, chg, creatureType, spellClass } from "./item-rules.js";
 import { feat, spend } from "./background-feats.js";
 import { blinkNextMove } from "./background-feats-p2.js";
 import { addEffect, updateActor, usedThisTurn, markTurn, hpOf, isBloodied } from "./feat-rules-books.js";
@@ -393,7 +393,7 @@ Hooks.on("midi-qol.RollComplete", async (workflow) => {
 
 // ------------------------------------------------------------------ Damage rolls: Alchemical Savant, Arcane Firearm, Lightning Launcher, Pull of Death,
 // Polar Strikes, maximized healing (Circle of Mortality), Lunar Vitality, Path to the Grave, Arcane Shot
-const artificerSpell = (item, actor) => item?.type === "spell" && (item.system.sourceClass === "artificer" || (!item.system.sourceClass && classLevel(actor, "artificer") > 0));
+const artificerSpell = (item, actor) => item?.type === "spell" && (spellClass(item) === "artificer" || (!spellClass(item) && classLevel(actor, "artificer") > 0));
 const shotDie = (a) => { const l = classLevel(a, "fighter"); return l >= 18 ? 12 : l >= 15 ? 10 : l >= 10 ? 8 : 6; };
 const SHOTS = {
   "banishing-shot": { n: 1, type: "psychic" }, "beguiling-shot": { n: 2, type: "psychic" }, "bursting-shot": { n: 0 },

@@ -423,12 +423,39 @@ Hooks.on("midi-qol.preTargetDamageApplication", async (token, { ditem }) => {
 
 // ------------------------------------------------------------------ Sword of Life Stealing / Sword of Sharpness (2024)
 // midi-qol's sample swords are the 2014 items with their own macros: those are left alone.
+// Both trigger on a 20 on the d20 itself (the kept die), not on any critical hit: a Champion's 19 doesn't count.
 const hasMidiMacro = (item) => !!(item.flags?.["midi-qol"]?.onUseMacroName || item.flags?.dae?.macro?.command);
+// A Sharpness weapon is a Glaive, Greatsword, Longsword or Scimitar: the compendium's enchantment names it "Longsword of
+// Sharpness" and keeps the base identifier, a website or 2014 item is "Scimitar of Sharpness" - so match any weapon
+// "… of Sharpness" (identifier or name) or one carrying the Sharpness enchantment. Oil of Sharpness isn't a weapon.
+const slugOf = (s) => String(s ?? "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-");
+const SHARPNESS_FX = (e) => e.type === "enchantment" && /sharpness/i.test(e.name ?? "") && !/oil/i.test(e.name ?? "");
+const isSharpness = (item) => item?.type === "weapon" && (isMagicItem(item, "sword-of-sharpness")
+  || /(^|-)of-sharpness(-|$)/.test(item.system?.identifier ?? "") || /(^|-)of-sharpness(-|$)/.test(slugOf(item.name))
+  || !!item.effects?.some(SHARPNESS_FX));
 ON_HIT.push(
   { ident: "sword-of-life-stealing", label: "Sword of Life Stealing", builtIn: hasMidiMacro, bonus: async (wf) => (natural20(wf)
       && hits(wf).some((t) => !hasType(t.actor, "construct") && !hasType(t.actor, "undead")) ? [{ formula: "15", type: "necrotic", crit: false }] : null) },
-  { ident: "sword-of-sharpness", label: "Sword of Sharpness", builtIn: hasMidiMacro, bonus: async (wf) => (natural20(wf) ? [{ formula: "14", type: "slashing", crit: false }] : null) }
+  { ident: "sword-of-sharpness", label: "Sword of Sharpness", match: (wf) => isSharpness(wf.item) && attuned(wf.item), builtIn: hasMidiMacro,
+    bonus: async (wf) => (natural20(wf) ? [{ formula: "14", type: "slashing", crit: false }] : null) }
 );
+// dnd5e's 2024 Sword of Sharpness enchantment gives the attack "+14d1[necrotic]" on every critical hit (a 19 for a
+// Champion too, and the wrong damage type). The rule above is the extra damage, so that change is taken off the weapon.
+const CRIT_KEY = "activities[attack].damage.critical.bonus";
+async function fixSharpness(item) {
+  if (!isGM() || item?.type !== "weapon" || !(item.parent instanceof Actor)) return;
+  for (const e of item.effects.filter(SHARPNESS_FX)) {
+    const src = e._source.system?.changes ?? e._source.changes ?? [];
+    if (!src.some((c) => c.key === CRIT_KEY)) continue;
+    const keep = src.filter((c) => c.key !== CRIT_KEY);
+    await e.update(e._source.system?.changes ? { "system.changes": keep } : { changes: keep })
+      .catch((err) => console.warn(`${MODULE_ID} | Sharpness critical bonus removal failed`, err));
+  }
+}
+Hooks.on("createActiveEffect", (effect) => { if (effect.parent instanceof Item && SHARPNESS_FX(effect)) fixSharpness(effect.parent); });
+Hooks.on("createItem", (item) => fixSharpness(item));
+Hooks.once("ready", () => { if (isGM()) for (const a of game.actors) for (const i of a.items) fixSharpness(i); });
+Hooks.on(`${MODULE_ID}.applied`, (actor) => { for (const i of actor?.items ?? []) fixSharpness(i); });
 Hooks.on("midi-qol.RollComplete", async (workflow) => {
   try {
     const item = workflow?.item, actor = workflow?.actor;
@@ -437,7 +464,7 @@ Hooks.on("midi-qol.RollComplete", async (workflow) => {
     if (isMagicItem(item, "sword-of-life-stealing") && attuned(item) && targets.some((t) => !hasType(t.actor, "construct") && !hasType(t.actor, "undead"))) {
       if (Number(actor.system.attributes.hp.temp ?? 0) < 15) { await gmUpdateActor(actor, { "system.attributes.hp.temp": 15 }); say(actor, `<strong>Sword of Life Stealing:</strong> ${actor.name} gains 15 Temporary Hit Points.`); }
     }
-    if (isMagicItem(item, "sword-of-sharpness") && attuned(item)) for (const t of targets) {
+    if (isSharpness(item) && attuned(item)) for (const t of targets) {
       const lvl = Number(t.actor.system.attributes?.exhaustion ?? 0);
       if (lvl < 6) { await gmUpdateActor(t.actor, { "system.attributes.exhaustion": lvl + 1 }); say(t.actor, `<strong>Sword of Sharpness:</strong> ${t.name} gains 1 Exhaustion level.`); }
     }

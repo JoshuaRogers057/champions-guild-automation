@@ -98,7 +98,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.1",
+        "version": "1.0.2",
         "notes": "Champions Guild Automation: +WIS to Druid cantrip damage.",
         "aliases": [
           "potent-spellcasting"

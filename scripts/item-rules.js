@@ -31,6 +31,17 @@ export function isMagicItem(item, ident) {
   return id === ident || id.startsWith(`${ident}-`) || slug(item?.name).startsWith(ident);
 }
 export const attuned = (i) => i.system?.attunement !== "required" || !!i.system?.attuned;
+// The class a spell belongs to ("warlock"), "other" for a spell a feat or species grants, or "" when the spell doesn't
+// say (a website import). dnd5e 6 keeps it in sourceItem ("class:warlock", read through classIdentifier); the old
+// sourceClass field is gone (kept as a last resort for older data).
+export function spellClass(item) {
+  const sys = item?.system ?? {};
+  if (sys.classIdentifier) return sys.classIdentifier;
+  const m = /^class:(.+)$/.exec(sys.sourceItem ?? "");
+  if (m) return m[1];
+  if (sys.sourceItem) return "other";
+  return sys.sourceClass ?? "";
+}
 export const equipped = (i) => i.system?.equipped !== false;
 export function magicItem(actor, ident, { worn = true } = {}) {
   return actor?.items?.find((i) => isMagicItem(i, ident) && attuned(i) && (!worn || equipped(i)));

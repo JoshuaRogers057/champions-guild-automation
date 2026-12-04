@@ -16,7 +16,7 @@
 //  - Elven Chain: always Proficient (trained with it without armor training), +1 AC.
 import { MODULE_ID, askOwner, askChoice, edgeDistance, isIncapacitated, reduceDamage, automated } from "./main.js";
 import { isMagicItem, wasThrown, magicItem, attuned, creatureType, spendUse, canReact, useReaction, say, chg, tokenOf, isGM,
-  ON_HIT, PASSIVES, ITEM_AURAS } from "./item-rules.js";
+  ON_HIT, PASSIVES, ITEM_AURAS, spellClass } from "./item-rules.js";
 
 const hasType = (actor, t) => new RegExp(`\\b${t}`).test(creatureType(actor));
 const usesLeft = (item) => (item?.system?.uses?.max ? Number(item.system.uses.value ?? 0) : Infinity);
@@ -266,9 +266,9 @@ function pactKeeperBonus(item) {
   return m ? Number(m[1]) : ({ uncommon: 1, rare: 2, veryRare: 3, "very rare": 3 }[item.system.rarity] ?? 1);
 }
 PASSIVES.push(
-  { key: "pact-keeper", active: (a) => a.items.some((i) => pactKeeperBonus(i) > 0),
-    effect: (a) => { const n = Math.max(...a.items.map(pactKeeperBonus)); return { name: `Rod of the Pact Keeper (+${n})`, img: "icons/weapons/staves/staff-ornate-purple.webp",
-      changes: [chg("system.bonuses.msak.attack", `+${n}`, "add"), chg("system.bonuses.rsak.attack", `+${n}`, "add"), chg("system.bonuses.spell.dc", `+${n}`, "add")] }; } },
+  // The rod used to be one effect on the character (every spell); it's per Warlock spell now (below). Never active, so
+  // the passive sync takes the old effect off characters that still have it.
+  { key: "pact-keeper", active: () => false, effect: { name: "Rod of the Pact Keeper", changes: [] } },
   { key: "resistance-items", active: (a) => a.items.some((i) => resistanceOf(i)),
     effect: (a) => ({ name: "Ring / Armor of Resistance", img: "icons/equipment/finger/ring-faceted-gold-purple.webp",
       changes: [...new Set(a.items.map(resistanceOf).filter(Boolean))].map((t) => chg("system.traits.dr.value", t, "add")) }) },
@@ -276,6 +276,54 @@ PASSIVES.push(
     effect: (a) => { const n = Math.max(...a.items.map(warMageBonus)); return { name: `Wand of the War Mage (+${n})`, img: "icons/weapons/wands/wand-gem-violet.webp",
       changes: [chg("system.bonuses.msak.attack", `+${n}`, "add"), chg("system.bonuses.rsak.attack", `+${n}`, "add")] }; } }
 );
+
+// The rod's bonus is for Warlock spells only: a Warlock / Sorcerer's Sorcerer spells keep their own attack bonus and
+// DC. Each Warlock spell gets a "Rod of the Pact Keeper (+N)" enchantment adding N to its attack activities' bonus and
+// its save activities' DC bonus; it comes off when the rod is unequipped, unattuned or gone. A Warlock spell is one
+// whose class is Warlock, a Pact Magic spell, or - with no class set (website imports) - a spell of a character whose
+// only spellcasting class is Warlock (not an innate or at-will one, which come from a species or feat).
+const PK_IMG = "icons/weapons/staves/staff-ornate-purple.webp";
+const spellMethod = (s) => s.system.method ?? s.system.preparation?.mode ?? "";
+function warlockSpell(actor, s) {
+  if (s.type !== "spell") return false;
+  const src = spellClass(s);
+  if (src) return src === "warlock";
+  if (spellMethod(s) === "pact") return true;
+  const casters = Object.keys(actor.spellcastingClasses ?? {});
+  return casters.length === 1 && casters[0] === "warlock" && !["innate", "atwill"].includes(spellMethod(s));
+}
+const pkBusy = new Set(), pkTimers = new Map();
+function schedulePactKeeper(actor) {
+  if (!(actor instanceof Actor) || !isGM()) return;
+  clearTimeout(pkTimers.get(actor.uuid));
+  pkTimers.set(actor.uuid, setTimeout(() => ensurePactKeeper(actor).catch((err) => console.warn(`${MODULE_ID} | Rod of the Pact Keeper failed`, err)), 350));
+}
+async function ensurePactKeeper(actor) {
+  if (!actor?.items || pkBusy.has(actor.uuid)) return;
+  const on = automated(actor);
+  const n = on ? Math.max(0, ...actor.items.map(pactKeeperBonus)) : 0;
+  const rod = n ? actor.items.find((i) => pactKeeperBonus(i) === n) : null;
+  pkBusy.add(actor.uuid);
+  try {
+    for (const s of actor.items.filter((i) => i.type === "spell")) {
+      const mine = s.effects.filter((e) => e.flags?.[MODULE_ID]?.pactKeeper);
+      const want = n > 0 && warlockSpell(actor, s);
+      if (want && mine.length === 1 && mine[0].flags[MODULE_ID].pactKeeper === n) continue;
+      if (mine.length) await s.deleteEmbeddedDocuments("ActiveEffect", mine.map((e) => e.id)).catch(() => {});
+      if (!want) continue;
+      await s.createEmbeddedDocuments("ActiveEffect", [{ name: `Rod of the Pact Keeper (+${n})`, type: "enchantment", img: PK_IMG, transfer: true,
+        origin: rod.uuid, system: { changes: [chg("activities[attack].attack.bonus", `${n}`, "add"), chg("activities[save].save.dc.bonus", `${n}`, "add")] },
+        flags: { [MODULE_ID]: { pactKeeper: n } } }]).catch((err) => console.warn(`${MODULE_ID} | Rod of the Pact Keeper failed`, err));
+    }
+  } finally { pkBusy.delete(actor.uuid); }
+}
+const PK_KEYS = ["system.equipped", "system.attuned", "system.rarity", "name", "system.identifier", "system.sourceItem", "system.method", "system.preparation", "system.levels", "system.spellcasting"];
+for (const h of ["createItem", "deleteItem"]) Hooks.on(h, (item) => { if (item.parent instanceof Actor && (["spell", "class", "subclass"].includes(item.type) || /pact keeper/i.test(labels(item)))) schedulePactKeeper(item.parent); });
+Hooks.on("updateItem", (item, changes) => { if (item.parent instanceof Actor && PK_KEYS.some((k) => foundry.utils.hasProperty(changes, k))) schedulePactKeeper(item.parent); });
+// An enchantment that makes an item a Rod of the Pact Keeper (not this rule's own enchantments on spells).
+for (const h of ["createActiveEffect", "deleteActiveEffect"]) Hooks.on(h, (e) => { if (e.parent instanceof Item && e.parent.parent instanceof Actor && !e.flags?.[MODULE_ID]?.pactKeeper && /pact keeper/i.test(e.name ?? "")) schedulePactKeeper(e.parent.parent); });
+Hooks.once("ready", () => { if (isGM()) for (const a of game.actors) if (a.items.some((i) => i.type === "spell" && i.effects.some((e) => e.flags?.[MODULE_ID]?.pactKeeper)) || a.items.some(pactKeeperBonus)) schedulePactKeeper(a); });
+Hooks.on(`${MODULE_ID}.applied`, (actor) => schedulePactKeeper(actor));
 
 /* ---------------------------------------- Menu-only activities ---------------------------------------- */
 

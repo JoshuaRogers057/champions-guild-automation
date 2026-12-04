@@ -16,6 +16,8 @@ const actionType = activity?.actionType;
 const me = token ?? MidiQOL.tokenForActor?.(actor);
 const lvl = (cls) => Number(actor.classes?.[cls]?.system?.levels ?? 0);
 const mod = (a) => Number(actor.system.abilities?.[a]?.mod ?? 0);
+// The class a spell belongs to (dnd5e 6: sourceItem "class:wizard"), "other" for a feat or species spell, "" if unknown.
+const spellClass = (it) => { const s = it?.system ?? {}; if (s.classIdentifier) return s.classIdentifier; const m = /^class:(.+)$/.exec(s.sourceItem ?? ""); return m ? m[1] : s.sourceItem ? "other" : (s.sourceClass ?? ""); };
 const prof = Number(actor.system.attributes.prof ?? 0);
 const item = (identifier) => actor.items.find((i) => i.system?.identifier === identifier);
 const has = (identifier) => !!item(identifier);
@@ -280,7 +282,7 @@ switch (id) {
       const doc = await fromUuid(`Compendium.dnd5e.spells24.Item.${sid}`);
       if (!doc || actor.items.some((i) => i.type === "spell" && i.name === doc.name && !i.flags?.world?.cgaLandSpell)) continue;
       const d = doc.toObject();
-      d.system.prepared = 2; d.system.sourceClass = "druid";
+      d.system.prepared = 2; d.system.sourceItem = "class:druid";
       d.flags = { ...(d.flags ?? {}), world: { cgaLandSpell: pick } };
       data.push(d);
     }
@@ -504,7 +506,7 @@ switch (id) {
   }
   case "wild-magic-surge": {
     if (pass !== "postActiveEffects" || usedItem?.type !== "spell" || Number(wf.castData?.castLevel ?? 0) < 1 || !firstCall(pass)) return;
-    const src = usedItem.system.sourceClass;
+    const src = spellClass(usedItem);
     if (src && src !== "sorcerer") return;
     const tides = item("tides-of-chaos");
     const forced = !!tides?.getFlag("world", "cgaTidesUsed");
@@ -588,7 +590,7 @@ switch (id) {
   }
   case "psychic-spells": {
     if (pass !== "postDamageRoll" || usedItem?.type !== "spell" || !firstCall(pass)) return;
-    const src = usedItem.system.sourceClass;
+    const src = spellClass(usedItem);
     if (src && src !== "warlock") return;
     if (!(wf.damageRolls ?? []).some((r) => !["healing", "temphp", "psychic"].includes(r.options?.type))) return;
     if (await confirm("Psychic Spells", `<p>Change ${esc(usedItem.name)}'s damage to Psychic?</p>`)) await setType("psychic");
@@ -628,7 +630,7 @@ switch (id) {
   }
   case "empowered-evocation": {
     if (pass !== "DamageBonus" || usedItem?.type !== "spell" || usedItem.system.school !== "evo" || !firstCall(pass)) return;
-    const src = usedItem.system.sourceClass;
+    const src = spellClass(usedItem);
     if (src && src !== "wizard") return;
     if (!(wf.damageRolls ?? []).some((r) => !["healing", "temphp"].includes(r.options?.type))) return;
     return { damageRoll: `${mod("int")}`, damageType: wf.defaultDamageType, flavor: "Empowered Evocation" };

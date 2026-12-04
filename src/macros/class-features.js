@@ -20,6 +20,8 @@ const actionType = activity?.actionType;
 const me = token ?? MidiQOL.tokenForActor?.(actor);
 const lvl = (cls) => Number(actor.classes?.[cls]?.system?.levels ?? 0);
 const mod = (a) => Number(actor.system.abilities?.[a]?.mod ?? 0);
+// The class a spell belongs to (dnd5e 6: sourceItem "class:wizard"), "other" for a feat or species spell, "" if unknown.
+const spellClass = (it) => { const s = it?.system ?? {}; if (s.classIdentifier) return s.classIdentifier; const m = /^class:(.+)$/.exec(s.sourceItem ?? ""); return m ? m[1] : s.sourceItem ? "other" : (s.sourceClass ?? ""); };
 const prof = Number(actor.system.attributes.prof ?? 0);
 const item = (identifier) => actor.items.find((i) => i.system?.identifier === identifier);
 const has = (identifier) => !!item(identifier);
@@ -216,7 +218,7 @@ switch (id) {
   case "elemental-fury-potent-spellcasting": {
     if (pass !== "DamageBonus" || usedItem?.type !== "spell" || Number(usedItem.system.level) !== 0 || !firstCall(pass)) return;
     const cls = id.startsWith("blessed") ? "cleric" : "druid";
-    const src = usedItem.system.sourceClass;
+    const src = spellClass(usedItem);
     if (src && src !== cls) return;
     if (!(wf.damageRolls ?? []).some((r) => !["healing", "temphp"].includes(r.options?.type))) return;
     return { damageRoll: `${mod("wis")}`, damageType: wf.defaultDamageType, flavor: "Potent Spellcasting" };
