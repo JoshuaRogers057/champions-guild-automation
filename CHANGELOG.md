@@ -3,6 +3,54 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.58.4
+
+Run **Mass Apply** on characters with Wild Magic Surge, Psychic Spells, Empowered Evocation, Potent Spellcasting
+(Blessed Strikes or Elemental Fury) or Circle of the Land Spells. Everything else needs no Mass Apply.
+
+- **Sword of Sharpness works on every Sharpness weapon.** The rule only recognised an item called "Sword of Sharpness",
+  so a Longsword, Greatsword, Scimitar or Glaive "of Sharpness" got nothing from the module. That covers weapons made
+  with dnd5e's Sword of Sharpness enchantment, which keep their base identifier, and website or older items. Any
+  weapon "… of Sharpness" or carrying the Sharpness enchantment now counts. While you're attuned, a 20 on the d20
+  deals an extra 14 Slashing damage (not doubled) and gives the target 1 Exhaustion level. It goes by the die itself,
+  so a critical hit on a 19 (Champion) doesn't trigger it.
+- dnd5e's enchantment also gave the weapon "+14 Necrotic" on **every** critical hit. The module takes that off the
+  weapon, so the only extra damage is the 14 Slashing above.
+- **Spell areas stay on the map for everyone.** An area placed on the map (Darkness at a point, Grave Ground's
+  squares, Fog Cloud, Web and the like) was created with Foundry's default visibility. Once placed, it only showed
+  while the Regions layer was open, so players never saw it. Placed areas are now visible to everyone (or what the
+  activity's midi region settings ask for), including areas already on a scene when the world loads. They still go
+  away with the spell.
+- **A Concentration spell ends when its duration runs out.** In combat, Foundry v14 left an expired Concentration on
+  the caster, switched off. Its area stayed on the map, with its effects still working: Darkness's Blinded, Grave
+  Ground's Difficult Terrain and saves. Such a Concentration is now ended, which takes the area and its effects with
+  it. Until then, Darkness and Grave Ground hold for the whole duration: a creature entering gets the effect and one
+  leaving loses it.
+- **Darkness** isn't put on a creature immune to Blinded, as with Truesight and Devil's Sight.
+- **Rod of the Pact Keeper only boosts Warlock spells.** The +1/+2/+3 went to every spell attack and the character's
+  spell save DC, so a Warlock / Sorcerer's Sorcerer spells got it too. Each Warlock spell now gets a "Rod of the Pact
+  Keeper (+N)" enchantment that adds N to its attack bonus and save DC, while the rod is equipped and attuned. A
+  Warlock spell is one whose class is Warlock or a Pact Magic spell. With no class set (website imports), it's a
+  spell of a character whose only spellcasting class is Warlock. The old character-wide bonus is removed.
+
+- **Rules that depend on a spell's class work again for multiclass characters.** dnd5e 6 moved a spell's class to a
+  new field and the old one is always empty, so these rules treated every spell as their class's spell: Wild Magic
+  Surge checked on any spell, Psychic Spells was offered on any spell, Empowered Evocation added to any Evocation
+  spell, Potent Spellcasting added to any cantrip, and Arcane Conduit and Power from Beyond counted every spell of a
+  character with Artificer or Bard levels. They now read the new field. A spell a feat or species grants counts for
+  no class, and a spell with no class set (website imports) is handled as before. Circle of the Land spells are
+  marked as Druid spells again.
+
+Tested on 14.371 with CAT 0.1.11 (dnd5e 6.1.2, midi-qol 14.7.1):
+- Sword of Sharpness: a Longsword enchanted with the compendium's Sword of Sharpness and a website-style "Scimitar of
+  Sharpness", each with a natural 20 (attuned and not attuned), a 19 with crit on 19, and an ordinary hit.
+- Darkness (point) and Grave Ground cast in combat: visible to everyone, held through the rounds, ended with
+  Concentration at 1 minute. Darkness was also checked for entering and leaving, and for Blinded immunity.
+- A Warlock 3 / Sorcerer 2 with a +2 rod: Eldritch Blast +9 and Hold Person DC 17 against Fire Bolt +7 and
+  Thunderwave DC 15. The bonus went away when the rod was unequipped. A Magic Initiate spell got no bonus.
+- Wild Magic Surge on the same Warlock / Sorcerer: Chromatic Orb (Sorcerer) checked for a surge, and Hold Person
+  (Warlock) didn't until it was marked as a Sorcerer spell.
+
 ## 0.58.3
 
 Run **Mass Apply** on characters with any of the items below (CAT shows them as "Out of date").
