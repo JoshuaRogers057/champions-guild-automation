@@ -3,6 +3,17 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.58.2
+
+No Mass Apply needed.
+
+- **Menu-only activities.** An item can list activity ids in `flags["champions-guild-automation"].menuOnly`. Clicking
+  the item skips those activities, so a weapon with one attack and a few rarely used extras attacks at once instead of
+  asking which activity to use. The extras stay in the item's activity list on the sheet and are used from there. Needs
+  midi-qol.
+
+Not tested in Foundry yet.
+
 ## 0.58.1
 
 No Mass Apply needed.

@@ -275,3 +275,14 @@ PASSIVES.push(
     effect: (a) => { const n = Math.max(...a.items.map(warMageBonus)); return { name: `Wand of the War Mage (+${n})`, img: "icons/weapons/wands/wand-gem-violet.webp",
       changes: [chg("system.bonuses.msak.attack", `+${n}`, "add"), chg("system.bonuses.rsak.attack", `+${n}`, "add")] }; } }
 );
+
+/* ---------------------------------------- Menu-only activities ---------------------------------------- */
+
+// An item can list activities in flags["champions-guild-automation"].menuOnly (an array of activity ids). Clicking the
+// item then skips them, so an item with one attack and a few rarely used extras attacks at once instead of asking
+// which activity to use. They stay in the item's activity list on the sheet, and are used from there.
+Hooks.on("midi-qol.itemUseActivitySelect", ({ activities, item }) => {
+  const only = item?.flags?.[MODULE_ID]?.menuOnly;
+  if (!Array.isArray(only) || !only.length || !Array.isArray(activities)) return;
+  for (let i = activities.length - 1; i >= 0; i--) if (only.includes(activities[i].id)) activities.splice(i, 1);
+});
