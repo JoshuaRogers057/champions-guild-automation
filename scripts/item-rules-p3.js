@@ -13,7 +13,8 @@
 //    Rod of Alertness held: Advantage on Perception and Initiative.
 //  - Talisman of Pure Good / Ultimate Evil: a failed save against the fissure destroys the target (Fiends/Undead, or
 //    Celestials, roll with Disadvantage); a success takes the 4d6 Psychic.
-import { MODULE_ID, askOwner, askChoice, edgeDistance, isIncapacitated, reduceDamage } from "./main.js";
+//  - Elven Chain: always Proficient (trained with it without armor training), +1 AC.
+import { MODULE_ID, askOwner, askChoice, edgeDistance, isIncapacitated, reduceDamage, automated } from "./main.js";
 import { isMagicItem, wasThrown, magicItem, attuned, creatureType, spendUse, canReact, useReaction, say, chg, tokenOf, isGM,
   ON_HIT, PASSIVES, ITEM_AURAS } from "./item-rules.js";
 
@@ -286,3 +287,37 @@ Hooks.on("midi-qol.itemUseActivitySelect", ({ activities, item }) => {
   if (!Array.isArray(only) || !only.length || !Array.isArray(activities)) return;
   for (let i = activities.length - 1; i >= 0; i--) if (only.includes(activities[i].id)) activities.splice(i, 1);
 });
+
+/* ---------------------------------------- Elven Chain ---------------------------------------- */
+
+// Elven Chain (2024): +1 AC while worn, and you're trained with it even without Medium or Heavy armor training. The
+// website import makes it a plain Chain Mail or Chain Shirt (proficiency "Automatic", no bonus), so a wizard wearing it
+// is treated as untrained. The active GM sets it to Proficient and gives it its +1 (only ever upwards) and Magical.
+const elvenChain = (i) => i.type === "equipment" && ["light", "medium", "heavy"].includes(i.system.type?.value) && isMagicItem(i, "elven-chain");
+const elvenTimers = new Map();
+function scheduleElvenChain(actor) {
+  if (!(actor instanceof Actor) || !isGM()) return;
+  clearTimeout(elvenTimers.get(actor.uuid));
+  elvenTimers.set(actor.uuid, setTimeout(() => fixElvenChain(actor).catch((err) => console.warn(`${MODULE_ID} | Elven Chain failed`, err)), 300));
+}
+async function fixElvenChain(actor) {
+  if (!automated(actor)) return;
+  const updates = [];
+  for (const i of actor.items.filter(elvenChain)) {
+    const src = i.system._source ?? i.toObject().system;
+    const up = { _id: i.id };
+    if (src.proficient !== 1) up["system.proficient"] = 1;
+    if (!(Number(src.armor?.magicalBonus) >= 1)) up["system.armor.magicalBonus"] = 1;
+    const props = new Set(src.properties ?? []);
+    if (!props.has("mgc")) up["system.properties"] = [...props, "mgc"];
+    if (Object.keys(up).length > 1) updates.push(up);
+  }
+  if (updates.length) await actor.updateEmbeddedDocuments("Item", updates);
+}
+Hooks.on("createItem", (item) => { if (item.parent instanceof Actor && item.type === "equipment") scheduleElvenChain(item.parent); });
+Hooks.on("updateItem", (item, changes) => {
+  if (item.parent instanceof Actor && item.type === "equipment" && ["system.proficient", "system.armor", "system.properties", "system.type", "name", "system.identifier"]
+    .some((k) => foundry.utils.hasProperty(changes, k))) scheduleElvenChain(item.parent);
+});
+Hooks.once("ready", () => { if (isGM()) for (const a of game.actors.filter((x) => x.type === "character")) scheduleElvenChain(a); });
+Hooks.on("champions-guild-automation.applied", (actor) => scheduleElvenChain(actor));

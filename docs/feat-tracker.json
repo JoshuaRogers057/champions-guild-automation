@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-04",
  "feats": [
   {
    "group": "Origin",
@@ -1078,7 +1078,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "Compendium item + module rule: its +1 AC switches off while you wear no Light, Medium or Heavy armor",
+   "note": "CGA item (Mass Apply) since v0.58.3 + module rule: +1 AC that switches off while you wear no Light, Medium or Heavy armor",
    "identifier": "defense"
   },
   {

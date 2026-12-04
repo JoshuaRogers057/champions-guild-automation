@@ -36,7 +36,7 @@
 0|Thorn Whip|PHB|done|1|Melee spell attack; pull Large or smaller 10 ft toward you (no token spin)
 0|Thunderclap|PHB|done|1|CON save, every creature within 5 ft
 0|Toll the Dead|PHB|done|1|CGA item (Mass Apply) since v0.45.0: midi-qol 14.7 removed its sample item, so the module keeps that version - d8, d12 against wounded targets
-0|True Strike|SRD|done|1|Weapon attack with spellcasting ability; extra radiant at 5th+
+0|True Strike|SRD|done|1|Asks which equipped weapon, then makes that weapon's attack with the spellcasting ability (Radiant or the weapon's type, +1d6/2d6/3d6 Radiant at 5/11/17); nothing stays on the weapon
 0|Vicious Mockery|SRD|done|1|Failed save: disadvantage on its next attack roll
 0|Word of Radiance|PHB|done|1|CON save, creatures of your choice within 5 ft
 1|Alarm|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
@@ -92,7 +92,7 @@
 1|Sanctuary|SRD|done|2|CGA item (Mass Apply) since v0.45.0: midi-qol 14.7 removed its sample item, so the module keeps that version - Warded
 1|Searing Smite|SRD|done|1|Via Paladin's Smite prompt
 1|Shield|SRD|done|1|CGA item (Mass Apply) since v0.45.0: midi-qol 14.7 removed its sample item, so the module keeps that version - +5 AC until your next turn, Magic Missile immunity
-1|Shield of Faith|SRD|done|1|+2 AC (concentration)
+1|Shield of Faith|SRD|done|1|+2 AC (concentration); goes on the caster when nothing is targeted
 1|Silent Image|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 1|Sleep|SRD|done|1|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: WIS save, Incapacitated then Unconscious
 1|Speak with Animals|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
@@ -121,7 +121,7 @@
 2|Continual Flame|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 2|Cordon of Arrows|PHB|done|3|Trap: arrows fire at creatures entering 30 ft
 2|Crown of Madness|PHB|done|3|Charmed; forced melee attack each turn; repeat save
-2|Darkness|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
+2|Darkness|SRD|done|3|CGA item: Darkness (Point) 15-ft sphere within 60 ft or Darkness (On You), which follows the caster; creatures inside are Blinded (not those with Truesight or Devil's Sight); lighting left to the DM
 2|Darkvision|SRD|done|2|
 2|Death Armor|FR|done|1|CGA item: Advantage on Death Saves; once per turn a melee hitter within 5 ft takes 2d4 Necrotic (module rule)
 2|Deryan’s Helpful Homunculi|FR|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Crafting assistant - nothing to automate
@@ -206,7 +206,7 @@
 3|Hunger of Hadar|PHB|done|2|Zone: cold at turn start, acid at turn end, blinded inside
 3|Hypnotic Pattern|SRD|done|1|Charmed + Incapacitated; must end when the creature takes damage
 3|Inflict Doubt|AU|done|1|CGA item: WIS save or Disadvantage on D20 Tests; repeat save at the end of each turn
-3|Laeral’s Silver Lance|FR|done|1|CGA item: 120-ft Line STR save 3d10 Force (+1d10/level) + Prone, half only on a success
+3|Laeral’s Silver Lance|FR|done|1|CGA item: 120-ft Line from you, confirm which creatures in it are hit (never the caster); STR save 3d10 Force (+1d10/level) + Prone, half only on a success
 3|Leomund's Tiny Hut|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: aka Tiny Hut
 3|Lightning Arrow|PHB|done|2|Next ranged weapon attack becomes lightning + burst
 3|Lightning Bolt|SRD|done|1|

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-04",
  "spells": [
   {
    "level": 0,
@@ -317,7 +317,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "Weapon attack with spellcasting ability; extra radiant at 5th+",
+   "note": "Asks which equipped weapon, then makes that weapon's attack with the spellcasting ability (Radiant or the weapon's type, +1d6/2d6/3d6 Radiant at 5/11/17); nothing stays on the weapon",
    "aka": null,
    "identifier": "true-strike"
   },
@@ -877,7 +877,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "+2 AC (concentration)",
+   "note": "+2 AC (concentration); goes on the caster when nothing is targeted",
    "aka": null,
    "identifier": "shield-of-faith"
   },
@@ -1167,7 +1167,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)",
+   "note": "CGA item: Darkness (Point) 15-ft sphere within 60 ft or Darkness (On You), which follows the caster; creatures inside are Blinded (not those with Truesight or Devil's Sight); lighting left to the DM",
    "aka": null,
    "identifier": "darkness"
   },
@@ -2017,7 +2017,7 @@
    "source": "FR",
    "category": "done",
    "priority": 1,
-   "note": "CGA item: 120-ft Line STR save 3d10 Force (+1d10/level) + Prone, half only on a success",
+   "note": "CGA item: 120-ft Line from you, confirm which creatures in it are hit (never the caster); STR save 3d10 Force (+1d10/level) + Prone, half only on a success",
    "aka": null,
    "identifier": "laerals-silver-lance"
   },

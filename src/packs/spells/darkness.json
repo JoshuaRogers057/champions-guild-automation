@@ -5,7 +5,7 @@
   "img": "icons/magic/unholy/orb-rays-blue.webp",
   "system": {
     "description": {
-      "value": "<p>For the duration, magical &amp;Reference[darkness] spreads from a point within range and fills a 15-foot-radius Sphere. Darkvision can't see through it, and nonmagical light can't illuminate it.</p><p>Alternatively, you cast the spell on an object that isn't being worn or carried, causing the Darkness to fill a 15-foot Emanation originating from that object. Covering that object with something opaque, such as a bowl or helm, blocks the Darkness.</p><p>If any of this spell's area overlaps with an area of Bright Light or Dim Light created by a spell of level 2 or lower, that other spell is dispelled.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> Two ways to cast: Darkness (Point) fills a 15-ft-radius Sphere at a point within 60 ft; Darkness (On You) is a 15-ft Emanation that moves with you (the book's version puts it on an object nobody wears or carries). Every creature inside has the Blinded condition (its attacks have Disadvantage, attacks against it have Advantage) until it leaves; Devil's Sight and Truesight see through it, Blindsight works as usual. Ends with your Concentration. The lighting and dispelling lower-level light are by hand.</p>",
       "chat": ""
     },
     "source": {
@@ -74,14 +74,17 @@
           "scaling": {
             "allowed": false,
             "max": ""
-          }
+          },
+          "spellSlot": true
         },
         "description": {
-          "chatFlavor": ""
+          "chatFlavor": "",
+          "value": ""
         },
         "duration": {
           "units": "inst",
-          "override": false
+          "override": false,
+          "concentration": false
         },
         "effects": [],
         "range": {
@@ -91,29 +94,212 @@
           "prompt": true,
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "stationary": false
           },
           "affects": {
             "choice": false
           },
           "override": false
         },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "sort": 100,
+        "name": "Darkness (Point)",
+        "img": "",
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
         "roll": {
-          "formula": "",
-          "name": "",
           "prompt": false,
-          "visible": false
+          "visible": false,
+          "formula": "",
+          "name": ""
+        },
+        "regionBehavior": {
+          "enabled": true,
+          "dispositionFilter": 0,
+          "excludeSource": false,
+          "oncePerTurn": false,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": [
+            {
+              "trigger": "entry",
+              "action": "applyEffect",
+              "targetId": "cgaDarknessBlind"
+            },
+            {
+              "trigger": "exit",
+              "action": "removeEffect",
+              "targetId": "cgaDarknessBlind"
+            }
+          ]
+        },
+        "midiProperties": {
+          "identifier": "darkness-point"
+        }
+      },
+      "cgaDarknessOnYou": {
+        "_id": "cgaDarknessOnYou",
+        "type": "utility",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "units": "inst",
+          "override": false,
+          "concentration": false
+        },
+        "effects": [],
+        "range": {
+          "override": true,
+          "units": "self",
+          "value": null,
+          "special": ""
+        },
+        "target": {
+          "prompt": true,
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "radius",
+            "size": "15",
+            "count": "",
+            "width": "",
+            "height": "",
+            "stationary": false
+          },
+          "affects": {
+            "type": "",
+            "count": "",
+            "choice": false,
+            "special": ""
+          },
+          "override": true
         },
         "uses": {
           "spent": 0,
-          "recovery": []
+          "recovery": [],
+          "max": ""
         },
-        "sort": 0
+        "sort": 200,
+        "name": "Darkness (On You)",
+        "img": "",
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "",
+          "name": ""
+        },
+        "regionBehavior": {
+          "enabled": true,
+          "dispositionFilter": 0,
+          "excludeSource": false,
+          "oncePerTurn": false,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "caster",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": [
+            {
+              "trigger": "entry",
+              "action": "applyEffect",
+              "targetId": "cgaDarknessBlind"
+            },
+            {
+              "trigger": "exit",
+              "action": "removeEffect",
+              "targetId": "cgaDarknessBlind"
+            }
+          ]
+        },
+        "midiProperties": {
+          "identifier": "darkness-on-you"
+        }
       }
     },
     "identifier": "darkness"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "cgaDarknessBlind",
+      "name": "Darkness: Blinded",
+      "img": "icons/magic/unholy/orb-rays-blue.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "description": "<p>Inside magical Darkness: you can't see (Blinded). Devil's Sight and Truesight see through it.</p>",
+      "system": {
+        "changes": []
+      },
+      "statuses": [
+        "blinded"
+      ],
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [],
+          "showIcon": true
+        },
+        "champions-guild-automation": {
+          "darkness": true
+        }
+      }
+    }
+  ],
   "flags": {
     "dnd5e": {
       "riders": {
@@ -123,8 +309,8 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: the dnd5e 2024 compendium item (icon and rules data); nothing extra to automate."
+        "version": "1.1.1",
+        "notes": "Champions Guild Automation: Two ways to cast: Darkness (Point) fills a 15-ft-radius Sphere at a point within 60 ft; Darkness (On You) is a 15-ft Emanation that moves with you (the book's version puts it on an object nobody wears or carries). Every creature inside has the Blinded condition (its attacks have Disadvantage, attacks against it have Advantage) until it leaves; Devil's Sight and Truesight see through it, Blindsight works as usual. Ends with your Concentration. The lighting and dispelling lower-level light are by hand."
       }
     }
   }

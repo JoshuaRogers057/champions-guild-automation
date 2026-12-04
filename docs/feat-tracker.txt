@@ -126,7 +126,7 @@ General|Zhentarim Tactics|FR|done|2|CGA item + module rule: Retaliate Reaction O
 Fighting Style|Arcane Warrior|AU|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Two Wizard cantrips - from the sheet
 Fighting Style|Archery|SRD|done|1|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); Compendium item checked in the test world: +2 to ranged weapon attack rolls
 Fighting Style|Blind Fighting|PHB|done|2|Blindsight 10 ft
-Fighting Style|Defense|SRD|done|1|Compendium item + module rule: its +1 AC switches off while you wear no Light, Medium or Heavy armor
+Fighting Style|Defense|SRD|done|1|CGA item (Mass Apply) since v0.58.3 + module rule: +1 AC that switches off while you wear no Light, Medium or Heavy armor
 Fighting Style|Dueling|PHB|done|1|+2 damage with a melee weapon held in one hand when you hold no other weapon
 Fighting Style|Great Weapon Fighting|SRD|done|1|Treat 1s and 2s on damage dice as 3s for melee attacks with a Two-Handed or Versatile weapon held in two hands (compendium has none)
 Fighting Style|Interception|PHB|done|2|Reaction when a creature within 5 ft of you is hit: reduce the damage by 1d10 + PB (needs a Shield or weapon)

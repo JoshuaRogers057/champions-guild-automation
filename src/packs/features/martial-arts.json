@@ -5,7 +5,7 @@
   "img": "icons/skills/melee/maneuver-sword-katana-yellow.webp",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Martial Arts die on Unarmed Strike/Monk weapons; Finesse added to them by the module.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> With no armor and no Shield, your Unarmed Strike and Monk weapons (Simple Melee, and Martial Melee with Light) use the better of STR or DEX for attack and damage and roll the Martial Arts die (d6, d8 at 5, d10 at 11, d12 at 17) when it beats their own; Grapple and Shove use the better of STR or DEX for their DC. The module puts this on each weapon (shown on the sheet) and switches it off in armor or with a Shield.</p>",
       "chat": ""
     },
     "source": {
@@ -98,8 +98,8 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.1.0",
-        "notes": "Champions Guild Automation: Martial Arts die on Unarmed Strike/Monk weapons; Finesse added to them by the module."
+        "version": "1.2.0",
+        "notes": "Champions Guild Automation: With no armor and no Shield, your Unarmed Strike and Monk weapons (Simple Melee, and Martial Melee with Light) use the better of STR or DEX for attack and damage and roll the Martial Arts die (d6, d8 at 5, d10 at 11, d12 at 17) when it beats their own; Grapple and Shove use the better of STR or DEX for their DC. The module puts this on each weapon (shown on the sheet) and switches it off in armor or with a Shield."
       }
     }
   },

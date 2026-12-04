@@ -8,7 +8,8 @@
 //  - Portent: two (three at 14) d20s rolled on every Long Rest.
 //  - Rage upkeep: a Rage that wasn't extended this turn (attack, forced save or the Bonus Action) ends at the end of the
 //    Barbarian's turn (not from level 15, Persistent Rage).
-//  - Martial Arts: Monk weapons and the Unarmed Strike get the Finesse property (an enchantment on each weapon).
+//  - Martial Arts: Monk weapons and the Unarmed Strike get Finesse, the Martial Arts die and the better of STR/DEX
+//    (Grapple/Shove DC too), as an enchantment on each weapon that switches off in armor or with a Shield.
 import { MODULE_ID, reduceDamage, hasFeat, askOwner, edgeDistance, isIncapacitated, turnKey, automated } from "./main.js";
 
 export const classLevel = (actor, cls) => Number(actor?.classes?.[cls]?.system?.levels ?? 0);
@@ -276,35 +277,83 @@ export const rageKeyNow = turnKey;
 const monkWeapon = (i) => i.type === "weapon" && (i.system.identifier === "unarmed-strike" || /unarmed strike/i.test(i.name)
   || i.system.type?.value === "simpleM" || (i.system.type?.value === "martialM" && i.system.properties?.has("lgt")));
 const martialBusy = new Set();
-// Finesse, and the better of STR/DEX as the attack ability (the Unarmed Strike's attack is fixed to Strength otherwise).
-const maChanges = (actor) => {
+const isUnarmedStrike = (i) => i.system.identifier === "unarmed-strike" || /unarmed strike/i.test(i.name);
+const chgMA = (key, value, type = "override") => ({ key, value, type, priority: 20, phase: "initial" });
+// Martial Arts (Monk): while unarmored and without a Shield, Unarmed Strikes and Monk weapons
+//  - use the better of STR/DEX for attack and damage (Finesse; the Unarmed Strike's attack is fixed to Strength otherwise),
+//  - roll the Martial Arts die (d6, d8 at 5, d10 at 11, d12 at 17) in place of their normal damage when it's bigger,
+//  - and the Unarmed Strike's Grapple and Shove use the better of STR/DEX for their save DC.
+// Dazzling Footwork (College of Dance) only gives the Unarmed Strike the Dexterity option; its die is its own macro's.
+// The changes sit on each weapon as an enchantment, so the sheet shows the real to-hit, damage and DC.
+const maChanges = (actor, w, monk) => {
   const best = Number(actor.system.abilities.dex?.mod ?? 0) > Number(actor.system.abilities.str?.mod ?? 0) ? "dex" : "str";
-  return [{ key: "system.properties", value: "fin", type: "add", priority: 20, phase: "initial" },
-    { key: "activities[attack].attack.ability", value: best, type: "override", priority: 20, phase: "initial" }];
+  const out = [chgMA("system.properties", "fin", "add"), chgMA("activities[attack].attack.ability", best)];
+  if (!monk) return out;
+  const die = martialArtsDie(actor);
+  if (isUnarmedStrike(w)) {
+    out.push(chgMA("system.damage.base.custom.enabled", true), chgMA("system.damage.base.custom.formula", `1d${die} + @mod`),
+      chgMA("activities[save].save.dc.calculation", best));
+  } else {
+    const base = w.system._source?.damage?.base ?? w.system.damage?.base ?? {};
+    if (!base.custom?.enabled && Number(base.number ?? 1) <= 1 && Number(base.denomination ?? 0) < die) {
+      out.push(chgMA("system.damage.base.number", 1), chgMA("system.damage.base.denomination", die));
+    }
+  }
+  return out;
 };
+const sameChanges = (a, b) => JSON.stringify(a.map((c) => [c.key, String(c.value)])) === JSON.stringify(b.map((c) => [c.key, String(c.value)]));
 async function ensureMartialArts(actor) {
   if (!isGM() || !actor?.items || martialBusy.has(actor.uuid) || !automated(actor)) return;
-  // Dazzling Footwork (College of Dance) gives the Unarmed Strike the same Dexterity option.
-  const feature = featItem(actor, "martial-arts") ?? featItem(actor, "dazzling-footwork");
-  if (!feature) return;
-  const unarmedOnly = feature.system.identifier === "dazzling-footwork";
+  const monkFeature = featItem(actor, "martial-arts");
+  const feature = monkFeature ?? featItem(actor, "dazzling-footwork");
   martialBusy.add(actor.uuid);
-  const MA_CHANGES = maChanges(actor);
   try {
-    for (const w of actor.items.filter((i) => monkWeapon(i) && (!unarmedOnly || i.system.identifier === "unarmed-strike" || /unarmed strike/i.test(i.name)))) {
+    if (!feature) {
+      // The feature is gone: take its enchantments off.
+      for (const w of actor.items.filter((i) => i.type === "weapon")) {
+        const old = w.effects.filter((e) => e.flags?.[MODULE_ID]?.martialArts).map((e) => e.id);
+        if (old.length) await w.deleteEmbeddedDocuments("ActiveEffect", old).catch(() => {});
+      }
+      return;
+    }
+    const unarmedOnly = !monkFeature;
+    // No armor and no Shield (Bladesong-style check on the actor's equipped items, not the prepared AC).
+    const armored = actor.items.some((i) => i.type === "equipment" && i.system.equipped && ["light", "medium", "heavy", "shield"].includes(i.system.type?.value));
+    for (const w of actor.items.filter((i) => i.type === "weapon")) {
       const mine = w.effects.filter((e) => e.flags?.[MODULE_ID]?.martialArts);
+      const fits = monkWeapon(w) && (!unarmedOnly || isUnarmedStrike(w));
+      if (!fits) { if (mine.length) await w.deleteEmbeddedDocuments("ActiveEffect", mine.map((e) => e.id)).catch(() => {}); continue; }
       if (mine.length > 1) await w.deleteEmbeddedDocuments("ActiveEffect", mine.slice(1).map((e) => e.id)).catch(() => {});
-      if (mine.length && (mine[0].origin !== feature.uuid || !mine[0].transfer || JSON.stringify((mine[0].system?.changes ?? []).map((c) => c.value)) !== JSON.stringify(MA_CHANGES.map((c) => c.value))))
-        await mine[0].update({ origin: feature.uuid, transfer: true, "system.changes": MA_CHANGES }).catch(() => {});
-      if (mine.length || w.system.properties?.has("fin")) continue;
+      const changes = maChanges(actor, w, !unarmedOnly);
+      const name = unarmedOnly ? "Dazzling Footwork (Dexterous Attacks)" : "Martial Arts";
+      if (mine.length) {
+        const e = mine[0];
+        if (e.origin !== feature.uuid || !e.transfer || e.disabled !== armored || e.name !== name || !sameChanges(e.system?.changes ?? [], changes))
+          await e.update({ name, origin: feature.uuid, transfer: true, disabled: armored, "system.changes": changes }).catch(() => {});
+        continue;
+      }
       // dnd5e applies an enchantment to its item only when it is a transfer effect with an origin.
-      await w.createEmbeddedDocuments("ActiveEffect", [{ name: "Martial Arts (Dexterous Attacks)", type: "enchantment", img: "icons/skills/melee/unarmed-punch-fist.webp",
-        transfer: true, origin: feature.uuid, system: { changes: MA_CHANGES }, flags: { [MODULE_ID]: { martialArts: true } } }]).catch((err) => console.warn(`${MODULE_ID} | Martial Arts enchantment failed`, err));
+      await w.createEmbeddedDocuments("ActiveEffect", [{ name, type: "enchantment", img: "icons/skills/melee/unarmed-punch-fist.webp",
+        transfer: true, disabled: armored, origin: feature.uuid, system: { changes }, flags: { [MODULE_ID]: { martialArts: true } } }])
+        .catch((err) => console.warn(`${MODULE_ID} | Martial Arts enchantment failed`, err));
     }
   } finally { martialBusy.delete(actor.uuid); }
 }
-Hooks.on("createItem", (item) => { if (item.parent instanceof Actor) ensureMartialArts(item.parent); });
-Hooks.on("updateActor", (actor, changes) => { if (foundry.utils.hasProperty(changes, "system.abilities.dex") || foundry.utils.hasProperty(changes, "system.abilities.str")) ensureMartialArts(actor); });
+const maTimers = new Map();
+function scheduleMartialArts(actor) {
+  if (!(actor instanceof Actor) || !isGM()) return;
+  clearTimeout(maTimers.get(actor.uuid));
+  maTimers.set(actor.uuid, setTimeout(() => ensureMartialArts(actor), 300));
+}
+Hooks.on("createItem", (item) => { if (item.parent instanceof Actor && !item.flags?.[MODULE_ID]?.martialArts) scheduleMartialArts(item.parent); });
+Hooks.on("deleteItem", (item) => { if (item.parent instanceof Actor) scheduleMartialArts(item.parent); });
+// Armor or a Shield on or off, a new Monk level (bigger die), a weapon's own damage or properties changed.
+Hooks.on("updateItem", (item, changes) => {
+  if (!(item.parent instanceof Actor)) return;
+  if ((item.type === "equipment" && foundry.utils.hasProperty(changes, "system.equipped")) || (item.type === "class" && foundry.utils.hasProperty(changes, "system.levels"))
+    || (item.type === "weapon" && ["system.damage", "system.type", "system.properties", "name", "system.identifier"].some((k) => foundry.utils.hasProperty(changes, k)))) scheduleMartialArts(item.parent);
+});
+Hooks.on("updateActor", (actor, changes) => { if (foundry.utils.hasProperty(changes, "system.abilities.dex") || foundry.utils.hasProperty(changes, "system.abilities.str")) scheduleMartialArts(actor); });
 Hooks.once("ready", () => { if (isGM()) for (const a of game.actors) if (a.type === "character") ensureMartialArts(a); });
 Hooks.on("champions-guild-automation.applied", (actor) => ensureMartialArts(actor));
 

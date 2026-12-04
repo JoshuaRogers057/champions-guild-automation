@@ -930,7 +930,19 @@ function scheduleIntWeapons(actor) {
   clearTimeout(intTimers.get(actor.uuid));
   intTimers.set(actor.uuid, setTimeout(() => ensureIntWeapons(actor), 300));
 }
-const bladesongOn = (a) => a.effects.some((e) => e.flags?.world?.cgaBladesong && !e.disabled);
+const bladesongOn = (a) => a.effects.some((e) => e.flags?.world?.cgaBladesong && e.active);
+// The Unarmed Strike isn't a weapon for Bladesong.
+const isUnarmedStrike = (w) => w.system.identifier === "unarmed-strike" || /unarmed strike/i.test(w.name ?? "");
+// Bladesong works with weapons you're proficient with. A wizard is proficient with Simple weapons, and Training in War
+// and Song adds Martial Melee weapons without Two-Handed or Heavy - counted here even when an imported sheet is
+// missing those proficiencies. A weapon explicitly marked "not proficient" stays out.
+function bladesingerProficient(actor, w) {
+  if (w.system.proficient === 0) return false;
+  if (Number(w.system.prof?.multiplier ?? 0) > 0) return true;
+  const t = w.system.type?.value ?? "";
+  if (t === "simpleM" || t === "simpleR") return true;
+  return t === "martialM" && !w.system.properties?.has("two") && !w.system.properties?.has("hvy");
+}
 async function ensureIntWeapons(actor) {
   if (!actor?.items || intBusy.has(actor.uuid) || !automated(actor)) return;
   const br = feat(actor, "battle-ready"), song = feat(actor, "bladesong") && bladesongOn(actor);
@@ -939,7 +951,7 @@ async function ensureIntWeapons(actor) {
     const int = mod(actor, "int");
     for (const w of actor.items.filter((i) => i.type === "weapon")) {
       const usual = w.system.properties?.has("fin") ? Math.max(mod(actor, "str"), mod(actor, "dex")) : (w.system.attackType === "ranged" || /R$/.test(w.system.type?.value ?? "")) ? mod(actor, "dex") : mod(actor, "str");
-      const want = int > usual && ((br && w.system.properties?.has("mgc")) || (song && w.system.proficient !== 0 && w.system.prof?.multiplier !== 0));
+      const want = int > usual && !isUnarmedStrike(w) && ((br && w.system.properties?.has("mgc")) || (song && bladesingerProficient(actor, w)));
       const mine = w.effects.filter((e) => e.flags?.[MODULE_ID]?.intWeapon);
       if (!want && mine.length) await w.deleteEmbeddedDocuments("ActiveEffect", mine.map((e) => e.id)).catch(() => {});
       if (want && !mine.length) await w.createEmbeddedDocuments("ActiveEffect", [{ name: br && w.system.properties?.has("mgc") ? "Battle Ready (Intelligence)" : "Bladesong (Intelligence)", type: "enchantment",
@@ -952,11 +964,20 @@ Hooks.on("createItem", (item) => { if (item.parent instanceof Actor && (item.typ
 Hooks.on("updateItem", (item, changes) => { if (item.parent instanceof Actor && item.type === "weapon" && foundry.utils.hasProperty(changes, "system.properties")) scheduleIntWeapons(item.parent); });
 Hooks.on("updateActor", (actor, changes) => { if (foundry.utils.hasProperty(changes, "system.abilities")) scheduleIntWeapons(actor); });
 Hooks.on("createActiveEffect", (effect) => { if (effect.parent instanceof Actor && effect.flags?.world?.cgaBladesong) scheduleIntWeapons(effect.parent); });
+// Foundry v14 keeps an expired effect on the actor (suppressed): a Bladesong that runs out is removed here, which also
+// takes the Intelligence enchantments off the weapons.
+Hooks.on("updateActiveEffect", async (effect) => {
+  try {
+    if (!(effect.parent instanceof Actor) || !effect.flags?.world?.cgaBladesong) return;
+    scheduleIntWeapons(effect.parent);
+    if (isGM() && effect.duration?.expired) await removeEffects(effect.parent, [effect.id]);
+  } catch (err) { console.warn(`${MODULE_ID} | Bladesong expiry failed`, err); }
+});
 Hooks.once("ready", () => { if (isGM()) for (const a of game.actors) if (a.type === "character" && (feat(a, "battle-ready") || feat(a, "bladesong"))) scheduleIntWeapons(a); });
 Hooks.on("champions-guild-automation.applied", (actor) => scheduleIntWeapons(actor));
 
 // ------------------------------------------------------------------ Bladesong ends early; Arcane Recovery restores a use
-const songFx = (a) => a.effects.filter((e) => e.flags?.world?.cgaBladesong && !e.disabled);
+const songFx = (a) => a.effects.filter((e) => e.flags?.world?.cgaBladesong && e.active);
 async function endBladesong(actor, why) { const fx = songFx(actor); if (!fx.length) return; await removeEffects(actor, fx.map((e) => e.id)); say(actor, `<strong>Bladesong</strong> ends (${why}).`); }
 Hooks.on("updateItem", async (item, changes) => {
   try {

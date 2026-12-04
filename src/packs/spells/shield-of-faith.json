@@ -2,7 +2,7 @@
   "name": "Shield of Faith",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> tested with midi-qol and CAT.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> +2 AC on one creature you target within 60 ft (yourself when nothing is targeted), for 10 minutes while you concentrate.</p>",
       "chat": ""
     },
     "source": {
@@ -95,15 +95,20 @@
           "override": false
         },
         "target": {
-          "prompt": true,
+          "prompt": false,
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "type": "",
+            "stationary": false
           },
           "affects": {
-            "choice": false
+            "type": "creature",
+            "count": "1",
+            "choice": false,
+            "special": ""
           },
-          "override": false
+          "override": true
         },
         "roll": {
           "formula": "",
@@ -115,7 +120,8 @@
           "spent": 0,
           "recovery": []
         },
-        "sort": 0
+        "sort": 0,
+        "name": "Cast"
       }
     },
     "identifier": "shield-of-faith",
@@ -139,7 +145,13 @@
       "description": "<p>The target gains a +2 bonus to AC for the duration.</p>",
       "transfer": false,
       "statuses": [],
-      "flags": {},
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [],
+          "showIcon": true
+        }
+      },
       "tint": "#ffffff",
       "img": "icons/magic/defensive/shield-barrier-blue.webp",
       "type": "base",
@@ -147,8 +159,8 @@
         "changes": [
           {
             "key": "system.attributes.ac.bonus",
-            "value": 2,
-            "priority": null,
+            "value": "2",
+            "priority": 20,
             "type": "add",
             "phase": "initial",
             "_id": "QbeucgQa62CI4IpM"
@@ -171,8 +183,8 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: tested (damage, saves, scaling, effects)."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: +2 AC on one creature you target within 60 ft (yourself when nothing is targeted), for 10 minutes while you concentrate."
       }
     }
   }

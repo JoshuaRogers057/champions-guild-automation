@@ -2,7 +2,7 @@
   "name": "Laeral’s Silver Lance",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Silver energy bursts out in a 120-ft-long, 5-ft-wide Line. Each creature of your choice in it makes a STR save: 3d10 Force damage and Prone on a failure, half damage only on a success (untarget your allies before the save). +1d10 per slot level above 3.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> A 120-ft-long, 5-ft-wide Line from you, aimed where you place it. After you place it, pick which creatures in the Line are affected (creatures of your choice; you are never in it). Each makes a STR save: 3d10 Force damage and Prone on a failure, half damage only on a success. +1d10 per slot level above 3.</p>",
       "chat": ""
     },
     "source": {
@@ -24,18 +24,26 @@
     },
     "target": {
       "affects": {
-        "choice": false
+        "type": "creature",
+        "count": "",
+        "choice": true,
+        "special": ""
       },
       "template": {
         "units": "ft",
-        "width": "5",
         "type": "line",
         "size": "120",
-        "contiguous": false
+        "width": "5",
+        "contiguous": false,
+        "count": "",
+        "height": "",
+        "stationary": false
       }
     },
     "range": {
-      "units": "self"
+      "units": "self",
+      "value": null,
+      "special": ""
     },
     "uses": {
       "max": "",
@@ -89,18 +97,30 @@
           }
         ],
         "range": {
-          "override": false
+          "override": true,
+          "units": "self",
+          "value": null,
+          "special": ""
         },
         "target": {
           "prompt": true,
           "template": {
+            "units": "ft",
+            "type": "line",
+            "size": "120",
+            "width": "5",
             "contiguous": false,
-            "units": "ft"
+            "count": "",
+            "height": "",
+            "stationary": false
           },
           "affects": {
-            "choice": false
+            "type": "creature",
+            "count": "",
+            "choice": true,
+            "special": ""
           },
-          "override": false
+          "override": true
         },
         "damage": {
           "onSave": "half",
@@ -137,7 +157,12 @@
           "spent": 0,
           "recovery": []
         },
-        "sort": 0
+        "sort": 0,
+        "name": "Cast",
+        "midiProperties": {
+          "confirmTargets": "always",
+          "autoTargetType": "any"
+        }
       }
     },
     "identifier": "laerals-silver-lance",
@@ -192,8 +217,8 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.1",
-        "notes": "Champions Guild Automation: 120-ft Line, STR save, 3d10 Force (+1d10 per slot level above 3) and Prone on a failure, half damage only on a success. Untarget allies before the save (creatures of your choice)."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: A 120-ft-long, 5-ft-wide Line from you, aimed where you place it. After you place it, pick which creatures in the Line are affected (creatures of your choice; you are never in it). Each makes a STR save: 3d10 Force damage and Prone on a failure, half damage only on a success. +1d10 per slot level above 3."
       }
     }
   }

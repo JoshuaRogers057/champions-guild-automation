@@ -5,7 +5,7 @@
   "img": "icons/skills/melee/sword-twirl-orange.webp",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Bonus Action while wearing no armor and no Shield: Bladesong for 1 minute - +INT to AC (minimum +1), +10 ft Speed, Advantage on Acrobatics, +INT to Concentration saves, and your proficient weapons use Intelligence for attack and damage (the module enchants them while it lasts). It ends if you're Incapacitated, don armor or a Shield, or attack with a weapon using two hands (module). Uses = INT modifier per Long Rest; Arcane Recovery restores one (module).</p>",
+      "value": "<p><em>Champions Guild Automation:</em> Bonus Action while wearing no armor and no Shield: Bladesong for 1 minute - +INT to AC (minimum +1), +10 ft Speed, Advantage on Acrobatics, +INT to Concentration saves, and weapons you're proficient with (Simple weapons, and the Martial Melee weapons from Training in War and Song) use Intelligence for attack and damage while it lasts when that's better (the module enchants them, and takes it off when the Bladesong ends). It ends if you're Incapacitated, don armor or a Shield, or attack with a weapon using two hands. Uses = INT modifier per Long Rest; Arcane Recovery restores one.</p>",
       "chat": ""
     },
     "identifier": "bladesong",
@@ -149,7 +149,7 @@
         "changes": [
           {
             "key": "system.attributes.ac.bonus",
-            "value": "+ max(1, @abilities.int.mod)",
+            "value": "max(1, @abilities.int.mod)",
             "type": "add",
             "priority": 20,
             "phase": "initial"
@@ -193,8 +193,8 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: Bladesong effect; INT weapon attacks, ending conditions and the Arcane Recovery refund by the module."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: Bonus Action while wearing no armor and no Shield: Bladesong for 1 minute - +INT to AC (minimum +1), +10 ft Speed, Advantage on Acrobatics, +INT to Concentration saves, and weapons you're proficient with (Simple weapons, and the Martial Melee weapons from Training in War and Song) use Intelligence for attack and damage while it lasts when that's better (the module enchants them, and takes it off when the Bladesong ends). It ends if you're Incapacitated, don armor or a Shield, or attack with a weapon using two hands. Uses = INT modifier per Long Rest; Arcane Recovery restores one."
       }
     }
   }

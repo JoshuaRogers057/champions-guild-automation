@@ -28,7 +28,7 @@ const freeSlots = (a) => Object.entries(a.system.spells ?? {}).filter(([k, s]) =
 const focusItem = (a) => a?.items?.find((i) => (i.system?.identifier === "monks-focus" || /^(monk'?s focus|focus points)$/i.test(i.name)) && i.system?.uses?.max);
 const companionsOf = (owner, ident, scene) => Array.from(scene?.tokens ?? []).filter((t) => t.actor && summonOrigin(t.actor)?.system?.identifier === ident && summonerOf(t.actor) === owner);
 const formOn = (a) => a?.effects?.some((e) => e.flags?.world?.cgaFormOfDread && !e.disabled);
-const songOn = (a) => a?.effects?.some((e) => e.flags?.world?.cgaBladesong && !e.disabled);
+const songOn = (a) => a?.effects?.some((e) => e.flags?.world?.cgaBladesong && e.active);
 const wrathOn = (a) => a?.effects?.some((e) => e.flags?.world?.cgaWrathWild && !e.disabled);
 const damageTotal = (ditem) => ((ditem.calculatedDamages ?? ditem.damageDetail) ?? []).filter((x) => !["temphp", "healing"].includes(x.type) && (x.value ?? 0) > 0).reduce((s, x) => s + x.value, 0) || Math.max(0, (ditem.hpDamage ?? 0) + (ditem.tempDamage ?? 0));
 const CARTO_SPELLS = /^(faerie fire|guiding bolt|healing word|locate object|mind spike|call lightning|clairvoyance|banishment|locate creature|scrying|teleportation circle)$/i;

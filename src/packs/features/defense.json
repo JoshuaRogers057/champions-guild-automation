@@ -1,0 +1,88 @@
+{
+  "name": "Defense",
+  "type": "feat",
+  "img": "icons/equipment/chest/breastplate-gorget-steel.webp",
+  "system": {
+    "description": {
+      "value": "<p><em>Champions Guild Automation:</em> +1 AC while you wear Light, Medium or Heavy armor. The module switches the bonus off when you take your armor off (a Shield alone doesn't count).</p>",
+      "chat": ""
+    },
+    "identifier": "defense",
+    "type": {
+      "value": "feat",
+      "subtype": "fightingStyle"
+    },
+    "requirements": "Fighting Style Feature",
+    "properties": [],
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "activities": {},
+    "advancement": {},
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "source": {
+      "custom": "Champions Guild Automation",
+      "book": "",
+      "page": "",
+      "license": "",
+      "rules": "2024",
+      "revision": 1
+    }
+  },
+  "effects": [
+    {
+      "_id": "cgaFstDefenseAC0",
+      "name": "Defense",
+      "img": "icons/equipment/chest/breastplate-gorget-steel.webp",
+      "type": "base",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "system.attributes.ac.bonus",
+            "value": "1",
+            "type": "add",
+            "priority": 20,
+            "phase": "initial"
+          }
+        ]
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "statuses": [],
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": [],
+          "transfer": true,
+          "showIcon": false
+        }
+      }
+    }
+  ],
+  "_id": "cgaFstDefense000",
+  "flags": {
+    "midi-qol": {},
+    "dnd5e": {},
+    "cat": {
+      "automation": {
+        "version": "1.0.0",
+        "notes": "Champions Guild Automation: +1 AC while you wear Light, Medium or Heavy armor. The module switches the bonus off when you take your armor off (a Shield alone doesn't count)."
+      }
+    }
+  }
+}

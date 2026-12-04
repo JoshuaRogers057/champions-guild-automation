@@ -3,6 +3,42 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.58.3
+
+Run **Mass Apply** on characters with any of the items below (CAT shows them as "Out of date").
+
+- **Psychic Blades** (1.1.0): four attack activities, Psychic Blade (Melee), Psychic Blade (Thrown, 60 ft), Bonus Blade
+  (Melee) and Bonus Blade (Thrown, 60 ft). They no longer ask for a spell slot or a target. The melee attacks need the
+  target within 5 ft: farther away, midi stops the attack with a "your range is only 5" warning, so use a thrown one.
+- **Defense** (fighting style, new CGA item 1.0.0): +1 AC, switched off while you wear no Light, Medium or Heavy armor.
+- **Shield of Faith** (1.1.0): the +2 AC goes on the target. Cast with nothing targeted, it goes on you.
+- **Martial Arts** (1.2.0): the module gives the Unarmed Strike and Monk weapons Finesse and the better of STR/DEX for
+  attack and damage, the Martial Arts die from your Monk level (Unarmed Strike, and Monk weapons whose die is smaller),
+  and the better of STR/DEX for the Grapple and Shove DC. All of it switches off while you wear armor or a Shield, and
+  follows level, ability and equipment changes. Empowered Strikes keeps the rolled damage and only changes it to Force.
+- **Bladesong** (1.1.0): +INT AC (at least 1), +10 ft Speed, and INT for attacks with weapons you're proficient with
+  (Simple weapons, plus the martial melee weapons Training in War and Song gives). It ends cleanly when its minute
+  runs out. **Training in War and Song** (1.1.0) now grants those weapon proficiencies.
+- **True Strike** (2.0.0): casting asks which equipped weapon (and Radiant or the weapon's own damage type), then
+  makes that weapon's attack with your spellcasting ability, adding 1d6/2d6/3d6 Radiant at levels 5/11/17. Nothing
+  stays on the weapon afterwards.
+- **Elven Chain**: the module sets it to Proficient (no armor training needed) with at least +1, also on website
+  imports that left it on automatic proficiency.
+- **Darkness** (1.1.1): two ways to cast it. Darkness (Point) puts a 15-ft sphere within 60 ft. Darkness (On You)
+  makes a 15-ft emanation that follows you. Creatures inside are Blinded: their attacks have Disadvantage and attacks
+  against them have Advantage, which cancel out when both sides are inside. Creatures with Truesight or Devil's Sight
+  aren't Blinded. The Blinded ends when they leave the area or the spell ends. A stray difficult-terrain area was
+  removed. Lighting and dispelling light stay with the DM.
+- **Laeral's Silver Lance** (1.1.0): a 120-ft by 5-ft Line from you. After you place it, you confirm which creatures in
+  it are hit. The caster is never one of them. STR save: 3d10 Force and Prone on a failure, half damage only on a
+  success.
+
+Tested on 14.371 with CAT 0.1.11 (dnd5e 6.1.2, midi-qol 14.7.1) in a test world with compendium-built characters.
+Psychic Blades attacks, Defense with and without armor, Shield of Faith on a target and on yourself, Martial Arts
+(DEX, die, DC, shield), Bladesong on and when it runs out, True Strike, Elven Chain, both Darkness options
+(Blinded in and out, Truesight, advantage) and Silver Lance (saves, Prone, half damage, caster left out) were each
+checked. Not tested with website imports.
+
 ## 0.58.2
 
 No Mass Apply needed.

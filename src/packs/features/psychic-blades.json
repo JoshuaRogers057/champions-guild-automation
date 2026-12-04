@@ -4,7 +4,7 @@
   "img": "icons/weapons/daggers/dagger-curved-purple.webp",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Psychic Blade (melee/thrown) and Bonus Blade attack activities.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> Psychic Blade attacks (Melee 1d6, or Thrown 60/120 ft) with the Attack action, then a Bonus Blade (1d4, melee or thrown) as a Bonus Action. Psychic damage, DEX for attack and damage. Count as Finesse weapons for Sneak Attack. Pick the attack from the item's activities (or click the item and choose).</p>",
       "chat": ""
     },
     "identifier": "psychic-blades",
@@ -23,8 +23,8 @@
       "cgaCfactblade083": {
         "_id": "cgaCfactblade083",
         "type": "attack",
-        "name": "Psychic Blade",
-        "sort": 0,
+        "name": "Psychic Blade (Melee)",
+        "sort": 100,
         "activation": {
           "type": "action",
           "value": 1,
@@ -37,7 +37,7 @@
             "allowed": false,
             "max": ""
           },
-          "spellSlot": true
+          "spellSlot": false
         },
         "description": {
           "chatFlavor": "",
@@ -128,7 +128,7 @@
           "automationOnly": false,
           "otherActivityCompatible": true,
           "otherActivityAsParentType": true,
-          "identifier": "",
+          "identifier": "psychic-blade",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -217,8 +217,8 @@
       "cgaCfactblade084": {
         "_id": "cgaCfactblade084",
         "type": "attack",
-        "name": "Psychic Blade (thrown)",
-        "sort": 0,
+        "name": "Psychic Blade (Thrown)",
+        "sort": 200,
         "activation": {
           "type": "action",
           "value": 1,
@@ -231,7 +231,7 @@
             "allowed": false,
             "max": ""
           },
-          "spellSlot": true
+          "spellSlot": false
         },
         "description": {
           "chatFlavor": "",
@@ -323,7 +323,7 @@
           "automationOnly": false,
           "otherActivityCompatible": true,
           "otherActivityAsParentType": true,
-          "identifier": "",
+          "identifier": "psychic-blade-thrown",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -412,8 +412,8 @@
       "cgaCfactblade085": {
         "_id": "cgaCfactblade085",
         "type": "attack",
-        "name": "Bonus Blade",
-        "sort": 0,
+        "name": "Bonus Blade (Melee)",
+        "sort": 300,
         "activation": {
           "type": "bonus",
           "value": 1,
@@ -426,7 +426,7 @@
             "allowed": false,
             "max": ""
           },
-          "spellSlot": true
+          "spellSlot": false
         },
         "description": {
           "chatFlavor": "",
@@ -442,7 +442,7 @@
         "range": {
           "units": "ft",
           "value": "5",
-          "special": "Or thrown 60/120 ft",
+          "special": "",
           "override": false
         },
         "target": {
@@ -517,7 +517,7 @@
           "automationOnly": false,
           "otherActivityCompatible": true,
           "otherActivityAsParentType": true,
-          "identifier": "",
+          "identifier": "bonus-blade",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -602,6 +602,201 @@
             }
           ]
         }
+      },
+      "cgaCfactblade086": {
+        "_id": "cgaCfactblade086",
+        "type": "attack",
+        "name": "Bonus Blade (Thrown)",
+        "sort": 400,
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "condition": "After attacking with a Psychic Blade",
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": "",
+          "value": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "expiry": null
+        },
+        "effects": [],
+        "range": {
+          "units": "ft",
+          "value": "60",
+          "long": "120",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "affects": {
+            "type": "creature",
+            "count": "1",
+            "choice": false,
+            "special": ""
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "stationary": false
+          },
+          "override": false,
+          "prompt": false
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "formula": "",
+          "name": ""
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "otherActivityId": null,
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "followUp": false,
+          "followUpTargets": "default",
+          "followUpCondition": "",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "bonus-blade-thrown",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "targetMustBeSeen": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "statuses": []
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "moveDistance": 0,
+          "moveDirection": "away",
+          "moveTiming": "start",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true,
+        "attack": {
+          "ability": "dex",
+          "bonus": "",
+          "critical": {
+            "threshold": null
+          },
+          "flat": false,
+          "type": {
+            "value": "ranged",
+            "classification": "weapon"
+          }
+        },
+        "damage": {
+          "critical": {
+            "bonus": ""
+          },
+          "includeBase": false,
+          "parts": [
+            {
+              "number": 1,
+              "denomination": 4,
+              "bonus": "@mod",
+              "types": [
+                "psychic"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          ]
+        }
       }
     },
     "advancement": {},
@@ -627,8 +822,8 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.1",
-        "notes": "Champions Guild Automation: Psychic Blade (melee/thrown) and Bonus Blade attack activities."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: Psychic Blade attacks (Melee 1d6, or Thrown 60/120 ft) with the Attack action, then a Bonus Blade (1d4, melee or thrown) as a Bonus Action. Psychic damage, DEX for attack and damage. Count as Finesse weapons for Sneak Attack."
       }
     }
   }

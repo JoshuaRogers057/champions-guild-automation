@@ -337,17 +337,27 @@ switch (id) {
     if (actor.system.attributes.ac?.equippedArmor || actor.system.attributes.ac?.equippedShield) return;
     const rolls = wf.damageRolls ?? [];
     if (!rolls.length) return;
+    // The module's Martial Arts enchantment (scripts/class-rules.js) normally puts the die on the weapon already; this
+    // only re-rolls when it didn't (an item added mid-session, before the enchantment caught up).
     const faces = maDie();
     const dice = rolls[0].terms.filter((t) => t instanceof DieTerm);
     const current = Math.max(0, ...dice.map((t) => t.faces));
-    if (current >= faces && !isUnarmed(usedItem)) return;
-    if (isUnarmed(usedItem) && current >= faces) return;
+    // Empowered Strikes (Monk 6): Unarmed Strikes deal Force damage unless switched off on that feature.
+    const empowered = item("empowered-strikes");
+    const force = isUnarmed(usedItem) && empowered && empowered.getFlag("world", "cgaForce") !== false && rolls[0].options?.type !== "force";
+    if (current >= faces && !force) return;
     const abil = Math.max(mod("str"), mod("dex"));
     const opts = foundry.utils.deepClone(rolls[0].options ?? {});
     opts.configured = false; opts.isCritical = !!wf.isCritical;
-    // Empowered Strikes (Monk 6): Unarmed Strikes deal Force damage unless switched off on that feature.
-    const empowered = item("empowered-strikes");
-    if (isUnarmed(usedItem) && empowered && empowered.getFlag("world", "cgaForce") !== false) { opts.type = "force"; opts.types = ["force"]; }
+    if (force) { opts.type = "force"; opts.types = ["force"]; }
+    // Same dice, new type: keep the rolled result rather than rolling again.
+    if (current >= faces) {
+      const r = CONFIG.Dice.DamageRoll.fromData(rolls[0].toJSON());
+      r.options.type = "force"; r.options.types = ["force"];
+      rolls[0] = r;
+      await wf.setDamageRolls(rolls);
+      return;
+    }
     const formula = isUnarmed(usedItem) ? `1d${faces} + ${abil}` : rolls[0].formula.replace(/^(\d*)d\d+/, `$1d${faces}`);
     rolls[0] = await new CONFIG.Dice.DamageRoll(formula, actor.getRollData(), opts).evaluate();
     await wf.setDamageRolls(rolls);

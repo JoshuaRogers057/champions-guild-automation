@@ -289,7 +289,7 @@ Fighter|Psi Warrior|7|Telekinetic Adept|PHB|done|2|Psi-Powered Leap fly effect; 
 Fighter|Psi Warrior|10|Guarded Mind|PHB|done|3|Psychic resistance; activity spends a psi die to end Charmed/Frightened.
 Fighter|Psi Warrior|15|Bulwark of Force|PHB|done|3|Half Cover effect on the targets for 1 minute.
 Fighter|Psi Warrior|18|Telekinetic Master|PHB|done|3|Telekinesis cast activity (once per Long Rest).
-Monk||1|Martial Arts|SRD|done|1|Martial Arts die on Unarmed/Monk weapons; Finesse + better of STR/DEX added to them by the module
+Monk||1|Martial Arts|SRD|done|1|Module enchantment on the Unarmed Strike and Monk weapons: Finesse, better of STR/DEX, Martial Arts die (Unarmed Strike and smaller-die weapons); Grapple/Shove DC uses the better of STR/DEX; off while wearing armor or a Shield
 Monk||1|Unarmored Defense|SRD|done|1|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium AC calc unarmoredMonk
 Monk||2|Monk’s Focus|SRD|done|1|Flurry of Blows makes the Unarmed Strikes; Focus = Monk level
 Monk||2|Unarmored Movement|SRD|done|1|Fixed copy: Speed bonus by Monk level while unarmored and without a Shield (module rule).
@@ -468,7 +468,7 @@ Rogue|Scion of the Three|9|Strike Fear|FR|done|2|Cunning Strike option Terrify (
 Rogue|Scion of the Three|13|Aura of Malevolence|FR|done|3|Bloodthirst teleport deals INT damage of your allegiance type to chosen creatures within 10 ft, ignoring Resistance
 Rogue|Scion of the Three|17|Dread Incarnate|FR|done|3|Short Rest restores one Bloodthirst use; Sneak Attack dice of 1-2 count as 3
 Rogue|Soulknife|3|Psionic Power|PHB|done|2|Shared Psionic Power item (dice by Fighter or Rogue level); Psi-Bolstered Knack optional bonus sized to your die (module rule); Psychic Whispers manual
-Rogue|Soulknife|3|Psychic Blades|PHB|done|1|Psychic Blade (melee/thrown) and Bonus Blade attack activities (count for Sneak Attack)
+Rogue|Soulknife|3|Psychic Blades|PHB|done|1|Psychic Blade (Melee/Thrown) and Bonus Blade (Melee/Thrown) attack activities (count for Sneak Attack); no spell slot or target prompt
 Rogue|Soulknife|9|Soul Blades|PHB|done|2|Homing Strikes prompt (module rule); Psychic Teleportation distance roll.
 Rogue|Soulknife|13|Psychic Veil|PHB|done|3|Invisible effect for 1 hour (ends when you deal damage).
 Rogue|Soulknife|17|Rend Mind|PHB|done|3|Prompt after a Psychic Blade Sneak Attack; WIS save or Stunned.

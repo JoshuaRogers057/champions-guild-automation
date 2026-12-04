@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-04",
  "items": [
   {
    "group": "Magic armor and shields",
@@ -1128,7 +1128,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "Done in v0.46.0 without a CGA item on purpose: it's a property of any base weapon or armor, so a pack item would replace the character's own base on Mass Apply. The website item keeps its base (the fill-in gives it the base item's data and picture) and the module rules find it by name",
+   "note": "Done in v0.46.0 without a CGA item on purpose: it's a property of any base weapon or armor, so a pack item would replace the character's own base on Mass Apply. The website item keeps its base and the module rules find it by name; since v0.58.3 they also set it to Proficient (no armor training needed) with at least +1",
    "identifier": "elven-chain"
   },
   {

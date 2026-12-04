@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-04",
  "features": [
   {
    "group": "Artificer",
@@ -3144,7 +3144,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "Martial Arts die on Unarmed/Monk weapons; Finesse + better of STR/DEX added to them by the module",
+   "note": "Module enchantment on the Unarmed Strike and Monk weapons: Finesse, better of STR/DEX, Martial Arts die (Unarmed Strike and smaller-die weapons); Grapple/Shove DC uses the better of STR/DEX; off while wearing armor or a Shield",
    "identifier": "martial-arts"
   },
   {
@@ -5113,7 +5113,7 @@
    "source": "PHB",
    "category": "done",
    "priority": 1,
-   "note": "Psychic Blade (melee/thrown) and Bonus Blade attack activities (count for Sneak Attack)",
+   "note": "Psychic Blade (Melee/Thrown) and Bonus Blade (Melee/Thrown) attack activities (count for Sneak Attack); no spell slot or target prompt",
    "identifier": "psychic-blades"
   },
   {
