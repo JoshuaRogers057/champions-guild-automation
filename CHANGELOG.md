@@ -3,6 +3,38 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.58.5
+
+No Mass Apply needed: these rules find the feature on the creature by name, so a creature already in the world works.
+
+- **Arcane Wraith (A House Divided) automation.**
+  - **Energy Consumption:** necrotic or force damage heals the wraith instead of being blocked by its immunity. Any
+    source counts: attacks, saving-throw spells (half damage on a save heals half) and automatic hits. Healing past
+    its maximum HP becomes temporary HP. Temporary HP don't stack, so it keeps whichever is higher. A hit that also
+    deals other damage nets the two.
+  - **Spell Consumption:** when it succeeds on a save against a spell, it heals 5 HP per level of the slot the spell
+    was cast with (cantrips give nothing). Past its maximum HP, the rest becomes temporary HP.
+  - **Arcane Strike:** when it hits a spellcaster, their player (or the GM if no owner is online) is asked whether
+    to spend one spell slot (Pact slots included) to reduce the damage by 5 per slot level. Only one slot per hit, and
+    it needs no action.
+  - **Spell Shattering:** when a hostile creature within 30 ft casts a spell, and no wall blocks sight between them,
+    the GM is asked whether to use the wraith's Reaction and one of its 3 daily uses. It makes an Intelligence check
+    against DC 10 + the slot level the spell was cast with (cantrips count as level 1). It has Advantage against
+    Necromancy spells and healing spells. On a success the spell fails, but its slot is still spent. If it fails,
+    another creature with the feature may still try.
+- **Magic Resistance** (Advantage on saves against spells and magical effects) is now applied to any NPC whose Magic
+  Resistance feature says so, not only the wraith.
+
+Tested on Foundry v14.371, dnd5e 6.1.2, midi-qol 14.7.1 with the exported Arcane Wraith and a Warlock 3 / Sorcerer 2:
+- Eldritch Blast (7 force) at 100/120 HP healed it to 107. At 118 it went to 120 with 5 temp HP, at full HP it gained
+  7 temp HP, and with 10 temp HP it kept the 10. Toll the Dead's necrotic healed it as well.
+- Hold Person (Pact slot, level 2): the wraith saved with Advantage (Magic Resistance) and healed 10. From 115 HP it
+  went to 120 with 5 temp HP.
+- Arcane Strike hit for 22. Spending the level 2 Pact slot reduced it to 12, and only that slot was spent.
+- Spell Shattering on Hold Person (DC 12) and Fire Bolt (DC 11) succeeded: the spell did nothing, with no save, no
+  Concentration and no damage, and the Pact slot stayed spent. Against Toll the Dead it rolled with Advantage, failed,
+  and the spell went through. Against Cure Wounds (healing, Advantage) it stopped the healing.
+
 ## 0.58.4
 
 Run **Mass Apply** on characters with Wild Magic Surge, Psychic Spells, Empowered Evocation, Potent Spellcasting
