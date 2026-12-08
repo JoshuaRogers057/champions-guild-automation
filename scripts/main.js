@@ -607,7 +607,20 @@ Hooks.once("socketlib.ready", () => {
   cgaSocket.register("createTokens", (sceneId, data) => game.scenes.get(sceneId)?.createEmbeddedDocuments("Token", data).then((docs) => docs.map((d) => d.id)));
   cgaSocket.register("updateTokens", (sceneId, updates, options = {}) => game.scenes.get(sceneId)?.updateEmbeddedDocuments("Token", updates, options).then(() => true));
   cgaSocket.register("rollSave", rollSaveHere);
+  cgaSocket.register("rollCheck", rollCheckHere);
 });
+// An ability check for a creature the current user may not own (a monster's reaction): rolls on the GM's client.
+async function rollCheckHere(actorUuid, ability, dc, advantage = false) {
+  const a = fromUuidSync(actorUuid);
+  if (!a) return null;
+  const r = await a.rollAbilityCheck({ ability, target: dc, advantage }, { configure: false }, {}).catch(() => null);
+  const roll = Array.isArray(r) ? r[0] : r;
+  return roll ? Number(roll.total) : null;
+}
+export async function gmRollCheck(actor, ability, dc, advantage = false) {
+  const total = actor.isOwner || !cgaSocket ? await rollCheckHere(actor.uuid, ability, dc, advantage) : await cgaSocket.executeAsGM("rollCheck", actor.uuid, ability, dc, advantage);
+  return total === null ? null : { total, success: total >= dc };
+}
 // A saving throw for a creature the current user may not own (item riders): rolls on the GM's client, returns the total.
 async function rollSaveHere(actorUuid, ability, dc) {
   const a = fromUuidSync(actorUuid);

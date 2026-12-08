@@ -37,7 +37,8 @@
     "scripts/character-rules.js",
     "scripts/polymorph.js",
     "scripts/bug-report.js",
-    "scripts/summon-art.js"
+    "scripts/summon-art.js",
+    "scripts/monster-rules.js"
   ],
   "relationships": {
     "systems": [

@@ -1,0 +1,187 @@
+// Champions Guild Automation - monster features midi-qol can't express with plain effects (the Arcane Wraith of
+// "A House Divided" first). Like the item rules these find the feature on the creature by identifier or name, so a
+// creature already in the world works without Mass Apply.
+//  - Energy Consumption: necrotic or force damage heals the creature instead (even though it's immune to them).
+//    Healing past its maximum HP becomes temporary HP (temp HP don't stack: it keeps the higher amount).
+//  - Spell Consumption: a successful save against a spell heals 5 HP per level of the spell (the slot it was cast
+//    with); past its maximum HP the rest becomes temporary HP.
+//  - Magic Resistance: Advantage on saves against spells and magical effects (midi-qol's magicResistance flag). Any NPC
+//    whose Magic Resistance feature says so gets it.
+//  - Arcane Strike: a spellcaster it hits may spend one spell slot (Pact slots too) to cut the damage by 5 per slot
+//    level. Their player is asked (the GM when no owner is online); no action needed.
+//  - Spell Shattering: when a hostile creature within 30 ft casts a spell, the GM may spend the creature's Reaction and
+//    one of its 3 daily uses for an Intelligence check against DC 10 + the slot level (cantrips count as 1), with
+//    Advantage against Necromancy and healing spells. On a success the spell fails; the slot is still spent.
+import { MODULE_ID, askOwner, askChoice, edgeDistance, reduceDamage, gmRollCheck } from "./main.js";
+import { canReact, useReaction, say, chg, tokenOf, isGM, spendUse, PASSIVES, refreshPassives } from "./item-rules.js";
+
+const slug = (s) => String(s ?? "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+const esc = (s) => foundry.utils.escapeHTML(String(s ?? ""));
+const featOf = (actor, ident) => actor?.items?.find((i) => i.system?.identifier === ident || slug(i.name) === ident);
+const descOf = (item) => String(item?.system?.description?.value ?? "");
+const hpOf = (actor) => actor?.system?.attributes?.hp ?? {};
+const maxHP = (actor) => Number(hpOf(actor).effectiveMax ?? hpOf(actor).max ?? 0);
+const ordinal = (n) => `${n}${n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"}`;
+const castLevel = (wf) => Number(wf?.castData?.castLevel ?? wf?.spellLevel ?? wf?.item?.system?.level ?? 0);
+async function gmUpdateActor(actor, updates) {
+  try { if (actor.isOwner) return await actor.update(updates); } catch (err) {}
+  return MidiQOL.socket().executeAsGM("updateActor", { actorUuid: actor.uuid, updates }).catch(() => {});
+}
+// Split `amount` of absorbed energy into healing (up to max HP) and temporary HP (the rest; temp HP don't stack).
+function absorb(hp, temp, max, amount) {
+  const heal = Math.max(0, Math.min(amount, max - hp));
+  const extra = amount - heal;
+  return { hp: hp + heal, temp: Math.max(temp, extra), heal, extra };
+}
+function absorbText(name, res, what) {
+  const parts = [];
+  if (res.heal) parts.push(`regains ${res.heal} HP`);
+  if (res.extra) parts.push(res.temp > res.extra ? `keeps its ${res.temp} temporary HP (the ${res.extra} don't stack)` : `gains ${res.extra} temporary HP`);
+  return `${esc(name)} ${what} and ${parts.join(" and ") || "is already full"}.`;
+}
+
+// ------------------------------------------------------------------ Energy Consumption (necrotic / force heal it)
+const ENERGY = ["necrotic", "force"];
+// The necrotic/force damage the creature would take without its immunity (saves, other modifications still count).
+function energyDamage(actor, ditem) {
+  const raw = (ditem.damages ?? ditem.rawDamageDetail ?? []).filter((d) => ENERGY.includes(d.type) && (d.value ?? 0) > 0);
+  if (!raw.length) return 0;
+  try {
+    const opts = { ...(ditem.options ?? ditem.calcDamageOptions ?? {}) };
+    opts.ignore = { ...(opts.ignore ?? {}), immunity: new Set(ENERGY) };
+    const calc = actor.calculateDamage(raw, opts);
+    if (Array.isArray(calc)) return Math.max(0, Math.floor(calc.filter((d) => ENERGY.includes(d.type)).reduce((s, d) => s + Math.max(0, d.value ?? 0), 0)));
+  } catch (err) { console.warn(`${MODULE_ID} | Energy Consumption damage calc failed`, err); }
+  return Math.floor(raw.reduce((s, d) => s + d.value, 0) * Number(ditem.options?.multiplier ?? 1));
+}
+Hooks.on("midi-qol.preTargetDamageApplication", (token, { ditem }) => {
+  try {
+    const actor = tokenOf(token)?.actor;
+    if (!ditem || !featOf(actor, "energy-consumption")) return;
+    const energy = energyDamage(actor, ditem);
+    if (energy <= 0) return;
+    reduceDamage(ditem, energy, ENERGY); // a copy without the immunity would otherwise still take it
+    // midi-qol works out the HP change from the damage list itself (not newHP/hpDamage), netting healing against the
+    // hit's other damage: add the absorbed energy as healing, and any overflow past max HP as temporary HP.
+    const list = ditem.calculatedDamages ?? ditem.damageDetail;
+    if (!Array.isArray(list)) return;
+    const hp = hpOf(actor), cur = Number(ditem.oldHP ?? hp.value ?? 0), temp = Number(ditem.oldTempHP ?? hp.temp ?? 0);
+    const skip = (d) => ["temphp", "healing", "midi-none", "vitality", "maximum"].includes(d.type) || d.active?.absorption;
+    const other = list.reduce((s, d) => s + (skip(d) ? 0 : Math.max(0, Number(d.value ?? 0))), 0);
+    const net = other - energy;
+    list.push({ type: "healing", value: -energy, properties: new Set(), active: {} });
+    if (net >= 0) {
+      say(actor, `<strong>Energy Consumption:</strong> ${esc(actor.name)} absorbs ${energy} necrotic/force damage, offsetting the rest of the hit.`);
+      return;
+    }
+    const res = absorb(cur, temp, maxHP(actor), -net);
+    if (res.temp > temp) list.push({ type: "temphp", value: res.temp, properties: new Set(), active: {} });
+    ditem.newHP = res.hp; ditem.hpDamage = cur - res.hp;
+    ditem.newTempHP = res.temp; ditem.tempDamage = temp - res.temp;
+    ditem.totalDamage = 0;
+    say(actor, `<strong>Energy Consumption:</strong> ${absorbText(actor.name, res, `absorbs ${energy} necrotic/force damage`)}`);
+  } catch (err) { console.warn(`${MODULE_ID} | Energy Consumption failed`, err); }
+});
+
+// ------------------------------------------------------------------ Spell Consumption (a saved spell heals it)
+Hooks.on("midi-qol.RollComplete", async (workflow) => {
+  try {
+    if (workflow?.item?.type !== "spell" || !workflow.saves?.size) return;
+    const level = castLevel(workflow);
+    if (level < 1) return;
+    for (const t of workflow.saves) {
+      const actor = tokenOf(t)?.actor;
+      if (!actor || actor === workflow.actor || !featOf(actor, "spell-consumption") || Number(hpOf(actor).value ?? 0) <= 0) continue;
+      const res = absorb(Number(hpOf(actor).value ?? 0), Number(hpOf(actor).temp ?? 0), maxHP(actor), 5 * level);
+      const upd = {};
+      if (res.heal) upd["system.attributes.hp.value"] = res.hp;
+      if (res.temp !== Number(hpOf(actor).temp ?? 0)) upd["system.attributes.hp.temp"] = res.temp;
+      if (Object.keys(upd).length) await gmUpdateActor(actor, upd);
+      say(actor, `<strong>Spell Consumption:</strong> ${absorbText(actor.name, res, `resists ${esc(workflow.item.name)} (level ${level})`)}`);
+    }
+  } catch (err) { console.warn(`${MODULE_ID} | Spell Consumption failed`, err); }
+});
+
+// ------------------------------------------------------------------ Magic Resistance (Advantage on saves vs magic)
+const magicResistant = (a) => a?.type === "npc" && a.items.some((i) => slug(i.name) === "magic-resistance" && /advantage/i.test(descOf(i)) && /saving throw/i.test(descOf(i)));
+PASSIVES.push({ key: "magic-resistance", active: magicResistant,
+  effect: { name: "Magic Resistance", img: "icons/magic/defensive/shield-barrier-glowing-triangle-magenta.webp", changes: [chg("flags.midi-qol.magicResistance.all", "1")] } });
+Hooks.once("ready", () => { if (isGM()) for (const a of game.actors.filter(magicResistant)) refreshPassives(a); });
+Hooks.on("createActor", (a) => { if (isGM() && magicResistant(a)) refreshPassives(a); }); // an import or a compendium drag
+// An unlinked token inherits its world actor's effect; only a token whose own items differ needs its own.
+const tokenOnly = (t) => !t.actorLink && magicResistant(t.actor) && !magicResistant(t.baseActor);
+Hooks.on("createToken", (t) => { if (isGM() && tokenOnly(t)) refreshPassives(t.actor); });
+Hooks.on("canvasReady", () => { if (isGM()) for (const t of canvas.scene?.tokens ?? []) if (tokenOnly(t)) refreshPassives(t.actor); });
+
+// ------------------------------------------------------------------ Arcane Strike (spend a spell slot to cut the damage)
+const isArcaneStrike = (wf) => wf?.actor?.type === "npc" && slug(wf.item?.name) === "arcane-strike" && /spell slot/i.test(descOf(wf.item));
+function openSlots(actor) {
+  const out = [];
+  for (const [key, s] of Object.entries(actor?.system?.spells ?? {})) {
+    const m = /^spell([1-9])$/.exec(key);
+    const level = m ? Number(m[1]) : key === "pact" ? Number(s?.level ?? 0) : 0;
+    if (level > 0 && Number(s?.value ?? 0) > 0 && Number(s?.max ?? 0) > 0) out.push({ key, level, left: Number(s.value), pact: key === "pact" });
+  }
+  return out.sort((a, b) => a.level - b.level || (a.pact ? 1 : -1));
+}
+Hooks.on("midi-qol.preTargetDamageApplication", async (token, { ditem, workflow }) => {
+  try {
+    if (!ditem || !isArcaneStrike(workflow)) return;
+    const tokenDoc = tokenOf(token), target = tokenDoc?.actor;
+    if (!target || !Array.from(workflow.hitTargets ?? []).some((t) => tokenOf(t) === tokenDoc)) return;
+    const dmg = Number(ditem.hpDamage ?? 0) + Number(ditem.tempDamage ?? 0);
+    const slots = openSlots(target);
+    if (dmg <= 0 || !slots.length) return;
+    const buttons = slots.map((s) => ({ action: s.key,
+      label: `${s.pact ? `Pact slot, level ${s.level}` : `${ordinal(s.level)}-level slot`} (${s.left} left): -${Math.min(dmg, 5 * s.level)}` }));
+    buttons.push({ action: "none", label: "Don't spend a slot", default: true });
+    const pick = await askChoice(target, `Arcane Strike: ${target.name}`,
+      `<p>${esc(workflow.actor.name)}'s Arcane Strike hits <strong>${esc(target.name)}</strong> for <strong>${dmg}</strong> damage. Spend one spell slot to reduce it by 5 per slot level? (No action needed.)</p>`, buttons);
+    const slot = slots.find((s) => s.key === pick);
+    if (!slot) return;
+    const live = Number(foundry.utils.getProperty(target, `system.spells.${slot.key}.value`) ?? 0);
+    if (live <= 0) return;
+    await gmUpdateActor(target, { [`system.spells.${slot.key}.value`]: live - 1 });
+    const cut = reduceDamage(ditem, 5 * slot.level);
+    say(target, `<strong>Arcane Strike:</strong> ${esc(target.name)} spends a ${slot.pact ? `Pact (level ${slot.level})` : ordinal(slot.level) + "-level"} spell slot to take ${cut} less damage.`);
+  } catch (err) { console.warn(`${MODULE_ID} | Arcane Strike failed`, err); }
+});
+
+// ------------------------------------------------------------------ Spell Shattering (Reaction: the spell fails)
+const isHealingSpell = (item) => Array.from(item?.system?.activities ?? []).some((a) => a.type === "heal"
+  || Array.from(a.damage?.parts ?? []).some((p) => Array.from(p.types ?? []).includes("healing")));
+function wallBetween(a, b) {
+  try {
+    if (a.parent !== canvas.scene || !a.object || !b.object) return false;
+    return !!CONFIG.Canvas.polygonBackends.sight.testCollision(a.object.center, b.object.center, { type: "sight", mode: "any" });
+  } catch (err) { return false; }
+}
+Hooks.on("midi-qol.targetingComplete", async (workflow) => {
+  try {
+    const item = workflow?.item, caster = workflow?.actor;
+    if (item?.type !== "spell" || !caster) return;
+    const casterTok = tokenOf(workflow.token);
+    if (!casterTok?.parent) return;
+    const level = Math.max(1, castLevel(workflow));
+    const advantage = item.system.school === "nec" || isHealingSpell(item);
+    for (const tok of casterTok.parent.tokens) {
+      const actor = tok.actor;
+      if (!actor || actor === caster || tok.disposition === casterTok.disposition) continue;
+      const feat = featOf(actor, "spell-shattering");
+      if (!feat || !canReact(actor) || Number(feat.system.uses?.value ?? 0) <= 0) continue;
+      if (edgeDistance(tok, casterTok, tok.parent) > 30 || wallBetween(tok, casterTok)) continue;
+      const dc = 10 + level;
+      if (!(await askOwner(actor, `Spell Shattering: ${actor.name}`,
+        `<p><strong>${esc(caster.name)}</strong> is casting <strong>${esc(item.name)}</strong> (${castLevel(workflow) >= 1 ? `level ${level}` : "cantrip, counts as level 1"}${advantage ? item.system.school === "nec" ? ", Necromancy" : ", healing" : ""}) within 30 ft. If ${esc(actor.name)} can see the caster, use its Reaction to shatter the spell? Intelligence check DC ${dc}${advantage ? " with Advantage" : ""} (${feat.system.uses.value} uses left today).</p>`))) continue;
+      await spendUse(feat, 1);
+      await useReaction(actor);
+      const r = await gmRollCheck(actor, "int", dc, advantage);
+      if (!r?.success) {
+        say(actor, `<strong>Spell Shattering:</strong> ${esc(actor.name)} fails to shatter ${esc(caster.name)}'s ${esc(item.name)}${r ? ` (${r.total} vs DC ${dc})` : ""}.`);
+        continue; // another creature with the feature may still try
+      }
+      say(actor, `<strong>Spell Shattering:</strong> ${esc(actor.name)} shatters ${esc(caster.name)}'s ${esc(item.name)} (${r.total} vs DC ${dc}). The spell fails${castLevel(workflow) >= 1 && !["innate", "atwill"].includes(item.system.method) ? ", and the spell slot is still spent" : ""}.`);
+      return false;
+    }
+  } catch (err) { console.warn(`${MODULE_ID} | Spell Shattering failed`, err); }
+});
