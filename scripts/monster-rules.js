@@ -12,6 +12,10 @@
 //  - Spell Shattering: when a hostile creature within 30 ft casts a spell, the GM may spend the creature's Reaction and
 //    one of its 3 daily uses for an Intelligence check against DC 10 + the slot level (cantrips count as 1), with
 //    Advantage against Necromancy and healing spells. On a success the spell fails; the slot is still spent.
+//  - CAT listing: the CGA: Monster Features pack holds each automated creature's features (2024, matched to the
+//    creature by flags.cat.automation.monsterIdentifier). CAT matches an item by its stored identifier and ruleset, so
+//    a creature the pack covers is switched to 2024 and its blank identifiers filled from the item names (an
+//    adventure's creatures are often 2014 with blank identifiers). The rules above work either way.
 import { MODULE_ID, askOwner, askChoice, edgeDistance, reduceDamage, gmRollCheck } from "./main.js";
 import { canReact, useReaction, say, chg, tokenOf, isGM, spendUse, PASSIVES, refreshPassives } from "./item-rules.js";
 
@@ -197,3 +201,38 @@ Hooks.on("midi-qol.targetingComplete", async (workflow) => {
     }
   } catch (err) { console.warn(`${MODULE_ID} | Spell Shattering failed`, err); }
 });
+
+// ------------------------------------------------------------------ CAT listing: automated creatures on 2024
+// The creatures the Monster Features pack covers, by CAT's monster identifier (the actor's "Match Name", or its name
+// slugified - "arcane-wraith").
+let coveredMonsters = null;
+async function covered() {
+  if (coveredMonsters) return coveredMonsters;
+  const idx = await game.packs.get(`${MODULE_ID}.cga-monster-features`)?.getIndex({ fields: ["flags.cat.automation.monsterIdentifier"] }).catch(() => null);
+  coveredMonsters = new Set(Array.from(idx ?? []).map((e) => e.flags?.cat?.automation?.monsterIdentifier).filter(Boolean));
+  return coveredMonsters;
+}
+const monsterKey = (a) => a?.flags?.cat?.identifier || a?.name?.slugify?.();
+async function to2024(actor) {
+  try {
+    if (!isGM() || actor?.type !== "npc" || !(await covered()).has(monsterKey(actor))) return;
+    const items = actor.items.map((i) => {
+      const u = { _id: i.id };
+      if (i.system?.source && i.system.source.rules !== "2024") u["system.source.rules"] = "2024";
+      if (!i.system?.identifier) u["system.identifier"] = i.name.slugify({ strict: true });
+      return u;
+    }).filter((u) => Object.keys(u).length > 1);
+    if (actor.system?.source && actor.system.source.rules !== "2024") await actor.update({ "system.source.rules": "2024" });
+    if (items.length) await actor.updateEmbeddedDocuments("Item", items);
+    if (items.length) console.log(`${MODULE_ID} | ${actor.name}: ${items.length} item(s) set to the 2024 rules for CAT`);
+  } catch (err) { console.warn(`${MODULE_ID} | couldn't set ${actor?.name} to 2024`, err); }
+}
+const unlinkedTokens = (scene) => Array.from(scene?.tokens ?? []).filter((t) => !t.actorLink && t.actor);
+Hooks.once("ready", async () => {
+  if (!isGM()) return;
+  for (const a of game.actors.filter((x) => x.type === "npc")) await to2024(a);
+  for (const t of unlinkedTokens(canvas.scene)) await to2024(t.actor);
+});
+Hooks.on("createActor", (a) => to2024(a));
+Hooks.on("createToken", (t) => { if (!t.actorLink) to2024(t.actor); });
+Hooks.on("canvasReady", async () => { if (isGM()) for (const t of unlinkedTokens(canvas.scene)) await to2024(t.actor); });

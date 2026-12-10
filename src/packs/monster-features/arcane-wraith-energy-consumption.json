@@ -1,0 +1,49 @@
+{
+  "name": "Energy Consumption",
+  "type": "feat",
+  "system": {
+    "description": {
+      "value": "<p>Arcane Wraiths that are hit by necrotic or force damage gain hit points equal to the damage done by the attack, absorbing the energy into themselves instead of taking damage. If the Arcane Wraith is already at maximum hit points they instead gain temporary hit points.</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "cover": null,
+    "crewed": false,
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "type": {
+      "value": "",
+      "subtype": ""
+    },
+    "requirements": "",
+    "properties": [],
+    "identifier": "energy-consumption",
+    "activities": {},
+    "advancement": {},
+    "enchant": {},
+    "prerequisites": {
+      "level": null,
+      "repeatable": false,
+      "items": []
+    }
+  },
+  "_id": "cgaMwEnergyConsu",
+  "img": "icons/magic/unholy/beam-ringed-impact-purple.webp",
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "version": "1.0.0",
+        "monsterIdentifier": "arcane-wraith",
+        "notes": "Champions Guild Automation: necrotic and force damage heal it; healing past max HP becomes temporary HP."
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "cgaMwMagicResist",
+  "name": "Magic Resistance",
+  "type": "feat",
+  "img": "icons/magic/defensive/shield-barrier-glowing-triangle-magenta.webp",
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "version": "1.0.0",
+        "monsterIdentifier": "arcane-wraith",
+        "notes": "Champions Guild Automation: Advantage on saves against spells and magical effects."
+      }
+    }
+  },
+  "system": {
+    "description": {
+      "value": "<section class=\"secret\">\n<p>The Arcane Wraith has<strong> advantage </strong>on saving throws against spells and other magical effects. The Arcane Wraith is also immune to any spells or spell-like powers which would send it to a different plane than that of the portal it is bound to.</p>\n</section>\n<p>The Arcane Wraith seems especially resistant to magical effects!</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024"
+    },
+    "cover": null,
+    "crewed": false,
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "type": {
+      "value": "",
+      "subtype": ""
+    },
+    "requirements": "",
+    "properties": [],
+    "activities": {},
+    "identifier": "magic-resistance",
+    "advancement": {},
+    "enchant": {},
+    "prerequisites": {
+      "level": null,
+      "repeatable": false,
+      "items": []
+    }
+  }
+}

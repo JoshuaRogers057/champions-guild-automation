@@ -1,0 +1,49 @@
+{
+  "_id": "cgaMwSpellConsum",
+  "name": "Spell Consumption",
+  "type": "feat",
+  "img": "icons/magic/air/wind-vortex-swirl-purple.webp",
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "version": "1.0.0",
+        "monsterIdentifier": "arcane-wraith",
+        "notes": "Champions Guild Automation: a successful save against a spell heals 5 HP per slot level; past max HP the rest becomes temporary HP."
+      }
+    }
+  },
+  "system": {
+    "description": {
+      "value": "<section class=\"secret\">\n<p>Any time the Arcane Wraith successfully resists the effect of a spell via a saving throw, it gains 5 hit points per level of the spell it saved against. If the wraith is at full health when consuming a spell, it instead gains temporary hit points.</p>\n</section>\n<p>The Arcane Wraith absorbs residual magical energy that swirls around it!</p>",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "revision": 1,
+      "rules": "2024"
+    },
+    "cover": null,
+    "crewed": false,
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "type": {
+      "value": "",
+      "subtype": ""
+    },
+    "requirements": "",
+    "properties": [],
+    "activities": {},
+    "identifier": "spell-consumption",
+    "advancement": {},
+    "enchant": {},
+    "prerequisites": {
+      "level": null,
+      "repeatable": false,
+      "items": []
+    }
+  }
+}
