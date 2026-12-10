@@ -372,6 +372,7 @@ function schedulePassives(actor) {
   clearTimeout(passiveTimers.get(actor.uuid));
   passiveTimers.set(actor.uuid, setTimeout(() => syncPassives(actor).catch((err) => console.warn(`${MODULE_ID} | passive item sync failed`, err)), 300));
 }
+const changeSig = (changes) => JSON.stringify(Array.from(changes ?? []).map((c) => [c.key, String(c.value ?? ""), c.type ?? c.mode ?? "", Number(c.priority ?? 0), c.phase ?? ""]));
 async function syncPassives(actor) {
   if (!automated(actor)) return;
   for (const p of PASSIVES) {
@@ -379,10 +380,13 @@ async function syncPassives(actor) {
     const want = p.active(actor);
     // effect may be a function of the actor (e.g. a climb speed equal to the walking speed): replace it when it changes.
     const eff = want ? (typeof p.effect === "function" ? p.effect(actor) : p.effect) : null;
-    const sig = eff ? JSON.stringify(eff.changes) : "";
-    const stale = cur.filter((e) => !want || (e.flags[MODULE_ID].sig ?? sig) !== sig);
+    // Compare what the changes do, not the stored data: Foundry adds _id/conditions/replacement to each change (and
+    // used to add them to the shared definition too), so a raw JSON signature never matched after a reload and the
+    // effect was deleted and recreated on every load.
+    const sig = eff ? changeSig(eff.changes) : "";
+    const stale = cur.filter((e) => !want || changeSig(e.system?.changes ?? e.changes) !== sig);
     if (stale.length) await actor.deleteEmbeddedDocuments("ActiveEffect", stale.map((e) => e.id));
-    if (want && cur.length === stale.length) await actor.createEmbeddedDocuments("ActiveEffect", [{ name: eff.name, img: eff.img, transfer: false, system: { changes: eff.changes }, flags: { [MODULE_ID]: { passive: p.key, sig } } }]);
+    if (want && cur.length === stale.length) await actor.createEmbeddedDocuments("ActiveEffect", [{ name: eff.name, img: eff.img, transfer: false, system: { changes: foundry.utils.deepClone(eff.changes) }, flags: { [MODULE_ID]: { passive: p.key, sig } } }]);
   }
   // Switch an item's own effects (D&D Beyond or compendium item) on and off: off(actor) says when they should be off.
   for (const t of ITEM_TOGGLES) {

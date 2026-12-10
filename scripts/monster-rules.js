@@ -17,7 +17,9 @@ import { canReact, useReaction, say, chg, tokenOf, isGM, spendUse, PASSIVES, ref
 
 const slug = (s) => String(s ?? "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const esc = (s) => foundry.utils.escapeHTML(String(s ?? ""));
-const featOf = (actor, ident) => actor?.items?.find((i) => i.system?.identifier === ident || slug(i.name) === ident);
+// The feature by identifier or name; a name may carry a suffix ("Spell Shattering (3/Day)" -> spell-shattering-3-day).
+const nameIs = (item, ident) => { const s = slug(item?.name); return s === ident || s.startsWith(`${ident}-`); };
+const featOf = (actor, ident) => actor?.items?.find((i) => i.system?.identifier === ident || nameIs(i, ident));
 const descOf = (item) => String(item?.system?.description?.value ?? "");
 const hpOf = (actor) => actor?.system?.attributes?.hp ?? {};
 const maxHP = (actor) => Number(hpOf(actor).effectiveMax ?? hpOf(actor).max ?? 0);
@@ -103,7 +105,7 @@ Hooks.on("midi-qol.RollComplete", async (workflow) => {
 });
 
 // ------------------------------------------------------------------ Magic Resistance (Advantage on saves vs magic)
-const magicResistant = (a) => a?.type === "npc" && a.items.some((i) => slug(i.name) === "magic-resistance" && /advantage/i.test(descOf(i)) && /saving throw/i.test(descOf(i)));
+const magicResistant = (a) => a?.type === "npc" && a.items.some((i) => nameIs(i, "magic-resistance") && /advantage/i.test(descOf(i)) && /saving throw/i.test(descOf(i)));
 PASSIVES.push({ key: "magic-resistance", active: magicResistant,
   effect: { name: "Magic Resistance", img: "icons/magic/defensive/shield-barrier-glowing-triangle-magenta.webp", changes: [chg("flags.midi-qol.magicResistance.all", "1")] } });
 Hooks.once("ready", () => { if (isGM()) for (const a of game.actors.filter(magicResistant)) refreshPassives(a); });
@@ -114,7 +116,9 @@ Hooks.on("createToken", (t) => { if (isGM() && tokenOnly(t)) refreshPassives(t.a
 Hooks.on("canvasReady", () => { if (isGM()) for (const t of canvas.scene?.tokens ?? []) if (tokenOnly(t)) refreshPassives(t.actor); });
 
 // ------------------------------------------------------------------ Arcane Strike (spend a spell slot to cut the damage)
-const isArcaneStrike = (wf) => wf?.actor?.type === "npc" && slug(wf.item?.name) === "arcane-strike" && /spell slot/i.test(descOf(wf.item));
+// The wraith's own Arcane Strike: its text mentions spell slots, or the creature has the wraith's other features.
+const isArcaneStrike = (wf) => wf?.actor?.type === "npc" && (wf.item?.system?.identifier === "arcane-strike" || nameIs(wf.item, "arcane-strike"))
+  && (/spell slot/i.test(descOf(wf.item)) || !!featOf(wf.actor, "spell-shattering") || !!featOf(wf.actor, "energy-consumption"));
 function openSlots(actor) {
   const out = [];
   for (const [key, s] of Object.entries(actor?.system?.spells ?? {})) {
@@ -168,16 +172,24 @@ Hooks.on("midi-qol.targetingComplete", async (workflow) => {
       const actor = tok.actor;
       if (!actor || actor === caster || tok.disposition === casterTok.disposition) continue;
       const feat = featOf(actor, "spell-shattering");
-      if (!feat || !canReact(actor) || Number(feat.system.uses?.value ?? 0) <= 0) continue;
+      // 3 uses a day: only counted when the feature has uses set up (a hand-made copy may not).
+      const limited = Number(feat?.system?.uses?.max || 0) > 0;
+      if (!feat || !canReact(actor) || (limited && Number(feat.system.uses.value ?? 0) <= 0)) continue;
       if (edgeDistance(tok, casterTok, tok.parent) > 30 || wallBetween(tok, casterTok)) continue;
       const dc = 10 + level;
       if (!(await askOwner(actor, `Spell Shattering: ${actor.name}`,
-        `<p><strong>${esc(caster.name)}</strong> is casting <strong>${esc(item.name)}</strong> (${castLevel(workflow) >= 1 ? `level ${level}` : "cantrip, counts as level 1"}${advantage ? item.system.school === "nec" ? ", Necromancy" : ", healing" : ""}) within 30 ft. If ${esc(actor.name)} can see the caster, use its Reaction to shatter the spell? Intelligence check DC ${dc}${advantage ? " with Advantage" : ""} (${feat.system.uses.value} uses left today).</p>`))) continue;
-      await spendUse(feat, 1);
+        `<p><strong>${esc(caster.name)}</strong> is casting <strong>${esc(item.name)}</strong> (${castLevel(workflow) >= 1 ? `level ${level}` : "cantrip, counts as level 1"}${advantage ? item.system.school === "nec" ? ", Necromancy" : ", healing" : ""}) within 30 ft. If ${esc(actor.name)} can see the caster, use its Reaction to shatter the spell? Intelligence check DC ${dc}${advantage ? " with Advantage" : ""}${limited ? ` (${feat.system.uses.value} uses left today)` : ""}.</p>`))) continue;
+      // Roll first: if the roll can't be made (a GM client still running an older version of the module), nothing
+      // is spent and the spell goes ahead.
+      const r = await gmRollCheck(actor, "int", dc, advantage).catch((err) => { console.warn(`${MODULE_ID} | Spell Shattering roll failed`, err); return null; });
+      if (!r) {
+        ui.notifications?.warn(`Spell Shattering: couldn't roll ${actor.name}'s Intelligence check. Make sure every client (GM included) has reloaded since the module was updated.`);
+        continue;
+      }
+      if (limited) await spendUse(feat, 1);
       await useReaction(actor);
-      const r = await gmRollCheck(actor, "int", dc, advantage);
-      if (!r?.success) {
-        say(actor, `<strong>Spell Shattering:</strong> ${esc(actor.name)} fails to shatter ${esc(caster.name)}'s ${esc(item.name)}${r ? ` (${r.total} vs DC ${dc})` : ""}.`);
+      if (!r.success) {
+        say(actor, `<strong>Spell Shattering:</strong> ${esc(actor.name)} fails to shatter ${esc(caster.name)}'s ${esc(item.name)} (${r.total} vs DC ${dc}).`);
         continue; // another creature with the feature may still try
       }
       say(actor, `<strong>Spell Shattering:</strong> ${esc(actor.name)} shatters ${esc(caster.name)}'s ${esc(item.name)} (${r.total} vs DC ${dc}). The spell fails${castLevel(workflow) >= 1 && !["innate", "atwill"].includes(item.system.method) ? ", and the spell slot is still spent" : ""}.`);
