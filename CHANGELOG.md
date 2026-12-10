@@ -3,6 +3,18 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.58.8
+
+- **Spell Shattering only reacts to a spell being cast.** Before, it asked every time a concentration spell did
+  something later, such as Spirit Guardians' save when a creature enters the area or ends its turn there. The later
+  runs of a spell no longer count as casts: automation-only activities, activities that use no spell slot (Spiritual
+  Weapon's attack, Moonbeam's damage), and slot-free runs of a spell the caster is already concentrating on. Casting
+  the spell still offers the wraith its Reaction as before.
+
+Tested on Foundry v14.371, dnd5e 6.1.2. A warlock cast Spirit Guardians at 3rd level next to the Arcane Wraith:
+Spell Shattering asked once. After the cast went through, the wraith left the emanation and came back, which ran the
+spell's save again. It didn't ask, and Spell Consumption still healed the wraith for the save it made.
+
 ## 0.58.7
 
 - **The Arcane Wraith shows up in CAT.** The CGA: Monster Features compendium now holds its five automated features:
