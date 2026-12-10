@@ -3,6 +3,24 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.58.7
+
+- **The Arcane Wraith shows up in CAT.** The CGA: Monster Features compendium now holds its five automated features:
+  Arcane Strike, Spell Shattering, Energy Consumption, Spell Consumption and Magic Resistance (version 1.0.0, matched
+  to creatures named "Arcane Wraith"). Its CAT window lists them as available, and **Mass Apply** marks them up to
+  date. The entries are copies of the wraith's own items, so applying keeps the same stats and text. CAT does refill
+  Spell Shattering's daily uses when it reapplies the item. The rules work with or without Mass Apply.
+- **Automated creatures are switched to the 2024 rules.** CAT only matches an item with the same ruleset and a stored
+  identifier. The adventure's Arcane Wraith is a 2014 creature, with four 2014 items and blank identifiers on Magic
+  Resistance and Spell Consumption. When the GM loads the world, and whenever such a creature is created or placed,
+  the module sets it and its items to 2024 and fills blank identifiers from the item names. This only touches
+  creatures the Monster Features compendium covers, so other monsters keep their rulesets.
+
+Tested on Foundry v14.371, dnd5e 6.1.2, CAT 0.1.11 with the exported Arcane Wraith. Before the change, CAT listed
+nothing (0 available). After it, the imported 2014 wraith switched to 2024 on creation, its token too, and CAT showed 5
+available. Mass Apply turned them up to date with the same item ids, text, damage and activities. A wraith set back to
+2014 was switched again when the world loaded, and a 2014 test monster without CAT entries was left alone.
+
 ## 0.58.6
 
 No Mass Apply needed.
