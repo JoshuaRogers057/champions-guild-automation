@@ -11,7 +11,8 @@
 //    level. Their player is asked (the GM when no owner is online); no action needed.
 //  - Spell Shattering: when a hostile creature within 30 ft casts a spell, the GM may spend the creature's Reaction and
 //    one of its 3 daily uses for an Intelligence check against DC 10 + the slot level (cantrips count as 1), with
-//    Advantage against Necromancy and healing spells. On a success the spell fails; the slot is still spent.
+//    Advantage against Necromancy and healing spells. On a success the spell fails; the slot is still spent. Only
+//    the casting itself can be shattered, not a concentration spell's later damage or saves.
 //  - CAT listing: the CGA: Monster Features pack holds each automated creature's features (2024, matched to the
 //    creature by flags.cat.automation.monsterIdentifier). CAT matches an item by its stored identifier and ruleset, so
 //    a creature the pack covers is switched to 2024 and its blank identifiers filled from the item names (an
@@ -164,10 +165,24 @@ function wallBetween(a, b) {
     return !!CONFIG.Canvas.polygonBackends.sight.testCollision(a.object.center, b.object.center, { type: "sight", mode: "any" });
   } catch (err) { return false; }
 }
+// Only a casting counts. A spell's later effects (Spirit Guardians' save each turn, Spiritual Weapon's attack,
+// Moonbeam's damage, a summon's aura) run the spell again through an activity that is automation-only or uses no slot,
+// or with no slot while the caster is already concentrating on that spell.
+Hooks.on("dnd5e.preUseActivity", (activity, config) => {
+  if (config?.workflow && config.consume?.spellSlot === false) config.workflow._cgaNoSlot = true;
+});
+const concentratingOn = (actor, item) => Array.from(actor?.concentration?.items ?? []).some((i) => i.id === item.id);
+function isCasting(workflow) {
+  const item = workflow.item, act = workflow.activity;
+  if (act?.midiProperties?.automationOnly) return false;
+  if (Number(item.system.level) > 0 && act?.consumption?.spellSlot === false) return false;
+  if (workflow._cgaNoSlot && concentratingOn(workflow.actor, item)) return false;
+  return true;
+}
 Hooks.on("midi-qol.targetingComplete", async (workflow) => {
   try {
     const item = workflow?.item, caster = workflow?.actor;
-    if (item?.type !== "spell" || !caster) return;
+    if (item?.type !== "spell" || !caster || !isCasting(workflow)) return;
     const casterTok = tokenOf(workflow.token);
     if (!casterTok?.parent) return;
     const level = Math.max(1, castLevel(workflow));
