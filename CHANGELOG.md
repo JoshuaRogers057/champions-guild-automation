@@ -3,6 +3,27 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.58.6
+
+No Mass Apply needed.
+
+- **Arcane Wraith rules accept differently made copies.** A feature whose name carries a suffix, like "Spell Shattering
+  (3/Day)" or "Arcane Strike (Force)", now counts. A Spell Shattering without uses set up still works (it just
+  doesn't count down). An Arcane Strike whose text doesn't mention spell slots counts when the creature also has
+  Spell Shattering or Energy Consumption.
+- **Spell Shattering rolls before spending anything.** If the Intelligence check can't be rolled, for example because
+  the GM's browser still runs the module from before an update, the use and Reaction aren't spent. The spell goes
+  ahead, with a warning to reload.
+- **Passive effects stop being recreated on every load.** Effects like Magic Resistance, Mantle of Spell Resistance or
+  Adamantine armor were deleted and created again each time the GM loaded the world. Foundry adds a few fields to
+  every change, so the module never recognised its own effect. The comparison now looks at what the changes do.
+- The wraith rules are scripts in the module, not CAT compendium entries. They work on any creature with these
+  features, but CAT's automation list doesn't show them.
+
+Tested on Foundry v14.371, dnd5e 6.1.2, midi-qol 14.7.1: the Magic Resistance effect kept the same id through reloads.
+A copy of the wraith with "Spell Shattering (3/Day)" (no uses) and "Arcane Strike (Force)" (no spell-slot text) shattered
+Fire Bolt and offered the slot choice; a 1st-level slot took 22 damage down to 17.
+
 ## 0.58.5
 
 No Mass Apply needed: these rules find the feature on the creature by name, so a creature already in the world works.
