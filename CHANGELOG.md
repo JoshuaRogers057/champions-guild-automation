@@ -3,6 +3,64 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.58.9
+
+- **Pearls of the Deep** (1.0.0, A House Divided): a Necklace of Fireballs that deals cold damage. **Throw Pearls**
+  is a DC 15 Dexterity save in a 20-ft radius within 60 ft: 8d6 cold, half on a save. Throwing several pearls at once
+  adds 1d6 per extra pearl, up to 7 pearls (a 9th-level blast). **Count Pearls** rolls the starting 1d6 + 3 pearls.
+  The necklace is used up with its last pearl. Mass Apply in CAT resets the count to 9, so use Count Pearls or set the
+  uses by hand afterwards.
+- **Adventure items switch to the 2024 rules.** The adventure's own items, Pearls of the Deep so far, are often
+  2014 copies, which CAT won't match to the module's entries. Like the Arcane Wraith, a copy in the world is set to
+  2024, given its identifier, and marked Magical when it isn't (dnd5e drops attunement on a non-magical item, and
+  CAT keeps the item's own properties). This happens when the GM loads the world and when the item is created.
+- **Ettercap** (1.0.0, 2024). **Bite**'s Poisoned now ends at the start of the ettercap's next turn. **Web
+  Strand** only holds a Large or smaller creature; it stays Restrained until the GM removes it (when the web is
+  destroyed). **Reel** pulls each target held by its web up to 25 ft straight toward the ettercap, stopping next to
+  it or at the nearest free square if another creature is in the way. It warns when the target isn't webbed, and
+  when the game is paused (nothing moves then).
+- **Giant Green Spider** (1.0.0, A House Divided). **Web** is a ranged attack (+5, 30/60 ft, Disadvantage past
+  30 ft) that leaves the target Restrained by webbing. At the start of its turn the target is asked whether to use its
+  action on a DC 12 Strength check to burst free. Destroying the webbing is up to the GM. Recharge 5-6 as before.
+- **Colossal Spider** (1.0.0, A House Divided), following the GM stat text:
+  - **Bite**: +8 to hit, 2d8 + 5 piercing, then a DC 15 Constitution save for 2d8 poison (half on a success).
+  - **Spit Poison**: a ranged attack (+5, 20/40 ft); on a hit, a DC 15 Constitution save for 4d6 poison (half on a
+    success).
+  - **Venom**: if the poison damage (not the bite's piercing) drops a creature to 0 HP, it isn't killed. It's
+    marked Stable, and it's Poisoned for 1 hour and Paralyzed until that ends. A monster is left Unconscious rather
+    than dead.
+  - **Spin Web** (Legendary Action): +8 to hit, 5 ft, Large or smaller. The target is Restrained by webbing and
+    knocked Prone, and can spend its action on a DC 16 Strength check to escape.
+  - **Bite (Legendary)** and **Spit Poison (Legendary)** are new activities that each spend 1 of its legendary
+    actions, like Spin Web.
+  - **Vibrate Webs** (Lair Action): the GM picks which spider answers from the list in the feature's description
+    (1 Giant Green Spider, 2 Swarms of Spiders, 4 Giant Wolf Spiders). Each use calls one, and clicking the map
+    places it. A summoned spider joins the combat (roll its initiative). Types that are used up stop being offered,
+    and the counts reset when the combat ends. When a linked actor can't be found, the world actor with that name is
+    used. The chat line doesn't say which spider came.
+  - The creatures are switched to 2024 and get their identifiers filled in, as with the Arcane Wraith, so CAT lists
+    them. Click Mass Apply (or update each feature) on these creatures to pick up the automation.
+- The build check now lets two creatures have features with the same identifier (for example both spiders' Bite),
+  since CAT keeps monster features apart by creature.
+- **The Arcane Wraith's chat messages no longer give away numbers.** Energy Consumption now says the wraith "seems
+  to drink in some of the damage and looks revitalized", without naming the damage type or the amount healed.
+  Spell Consumption says it "shrugs off" the spell "and seems to absorb its magic". Neither shows HP or temporary HP.
+  Spell Shattering no longer shows the wraith's roll against the DC.
+
+Tested on Foundry v14.371, dnd5e 6.1.2, CAT 0.1.11. An exported 2014 Pearls of the Deep switched to 2024 when added,
+CAT listed it as available, and applying gave Throw Pearls at 8d6 cold. Throwing three pearls rolled 10d6 cold at DC
+15 and used 3 of 9 pearls. After a reload the pearls were marked Magical. Necrotic damage healed the wraith from 50 to
+61 HP and posted only the vague message, and a saved Fireball posted the new Spell Consumption line.
+The three exported spiders were imported and their features applied from CAT. The Green Spider's Web hit at +5 and
+webbed the target. At 50 ft the attack had Disadvantage, and at the start of the target's turn it was asked to try a
+Strength check; a 17 freed it. Web Strand held a Medium target but not the Huge Colossal Spider. Reel pulled 30 ft
+and diagonal targets next to the ettercap, stopped short of the Arcane Wraith standing in the way, and warned while
+paused. The Colossal Spider's Bite rolled +8 and 2d8 + 5 with the poison save, and the legendary Bite spent 1 of 3
+legendary actions. Spit Poison dropping a 1 HP character and an NPC left both Stable, Poisoned and Paralyzed (the NPC
+not dead); a Bite whose piercing did it left the normal Unconscious. Spin Web applied Restrained and a Prone that
+standing up clears. Vibrate Webs offered the three types, placed a Giant Wolf Spider that joined the combat, dropped
+used-up types, and reset when the combat ended.
+
 ## 0.58.8
 
 - **Spell Shattering only reacts to a spell being cast.** Before, it asked every time a concentration spell did
