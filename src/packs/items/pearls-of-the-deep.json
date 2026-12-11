@@ -1,0 +1,248 @@
+{
+  "_id": "cgaItmPearlsDeep",
+  "name": "Pearls of the Deep",
+  "type": "consumable",
+  "img": "icons/equipment/neck/necklace-shells-brown.webp",
+  "system": {
+    "activities": {
+      "cgaPearlThrowBea": {
+        "_id": "cgaPearlThrowBea",
+        "type": "save",
+        "name": "Throw Pearls",
+        "sort": 1,
+        "img": "icons/magic/fire/explosion-fireball-large-orange.webp",
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": true,
+            "max": "min(7, @item.uses.value)"
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "1",
+              "target": "",
+              "scaling": {
+                "mode": "amount",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": "A blast of freezing sea water (+1d6 per extra pearl)"
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false,
+          "special": ""
+        },
+        "effects": [],
+        "range": {
+          "units": "ft",
+          "value": "60",
+          "special": "",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "count": "",
+            "contiguous": false,
+            "type": "sphere",
+            "size": "20",
+            "width": "",
+            "height": "",
+            "units": "ft",
+            "stationary": false
+          },
+          "affects": {
+            "count": "",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          },
+          "prompt": true,
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": [
+            {
+              "number": 8,
+              "denomination": 6,
+              "bonus": "",
+              "types": [
+                "cold"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "whole",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "",
+            "formula": "15"
+          }
+        },
+        "visibility": {
+          "requireIdentification": true,
+          "level": {
+            "min": null,
+            "max": null
+          },
+          "identifier": ""
+        }
+      },
+      "cgaPearlCountBea": {
+        "type": "utility",
+        "name": "Count Pearls",
+        "_id": "cgaPearlCountBea",
+        "sort": 0,
+        "activation": {
+          "type": "",
+          "value": null,
+          "override": false,
+          "condition": ""
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": [
+            {
+              "type": "itemUses",
+              "value": "6 - 1d6",
+              "target": "",
+              "scaling": {}
+            },
+            {
+              "type": "activityUses",
+              "value": "1",
+              "scaling": {}
+            }
+          ]
+        },
+        "description": {
+          "chatFlavor": "The necklace has 1d6 + 3 pearls."
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": false,
+          "units": "self",
+          "special": ""
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": "1"
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "img": "",
+        "appliedEffects": []
+      }
+    },
+    "uses": {
+      "max": "9",
+      "spent": 0,
+      "recovery": [],
+      "autoDestroy": true
+    },
+    "description": {
+      "value": "<p><em>Wondrous item</em></p><p>This necklace has [[/r 1d6 + 3]] pearls making up its length. You can use an action to detach a bead and throw it up to 60 feet away. When it reaches the end of its trajectory, the bead detonates in a huge blast of freezing cold sea water.</p><p>Use a 3rd-level <a class=\"content-link\" draggable=\"true\" data-pack=\"dnd5e.spells\" data-id=\"ztgcdrWPshKRpFd0\">Fireball</a> spell (save DC 15) with the following modifications: The spell instead deals <strong>cold damage</strong> and creates a massive blast of ice cold sea water conjured from the depths of the darkest, deepest, coldest ocean in the faerie plane. This water ball drenches everything in the radius, extinguishing open flames, and knocking around unattended objects.</p><p>You can hurl multiple beads, or even the whole necklace, as one action. When you do so, increase the level of the water blast by 1 for each bead beyond the first.</p>",
+      "chat": ""
+    },
+    "identifier": "pearls-of-the-deep",
+    "source": {
+      "custom": "Champions Guild Automation",
+      "book": "",
+      "page": "",
+      "license": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "identified": true,
+    "unidentified": {
+      "description": ""
+    },
+    "container": null,
+    "quantity": 1,
+    "weight": {
+      "value": 0.01,
+      "units": "lb"
+    },
+    "price": {
+      "value": 61440,
+      "denomination": "gp"
+    },
+    "rarity": "rare",
+    "attunement": "",
+    "equipped": false,
+    "crewed": false,
+    "type": {
+      "value": "trinket",
+      "subtype": ""
+    },
+    "properties": [
+      "mgc"
+    ]
+  },
+  "effects": [],
+  "flags": {
+    "midi-qol": {},
+    "dnd5e": {},
+    "cat": {
+      "automation": {
+        "version": "1.0.0",
+        "notes": "Champions Guild Automation: Throw Pearls is a DC 15 DEX save, 8d6 Cold in a 20-ft radius (half on a save), +1d6 per extra pearl thrown together (up to 7 pearls, a 9th-level blast). Count Pearls rolls the starting 1d6 + 3 pearls. Mass Apply resets the pearl count to 9 - use Count Pearls, or set the uses by hand."
+      }
+    }
+  }
+}
