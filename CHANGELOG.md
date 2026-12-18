@@ -3,6 +3,11 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.59.1
+
+- **Undead Familiar** (Necromancer): picking Skeleton or Zombie for Find Familiar no longer fails with a libWrapper
+  error ("System dnd5e is not allowed to call libWrapper"). The familiar is placed as an Undead.
+
 ## 0.59.0
 
 Bug sweep from the table's reports. Mass Apply each character after updating.
