@@ -280,9 +280,10 @@ Hooks.on("midi-qol.DamageRollComplete", async (workflow) => {
       const faces = r?.dice?.[0]?.faces;
       if (faces) { markTurn("dreaded-necrosis", actor); await bonusRoll(workflow, `1d${faces}`, "necrotic", "Dreaded Necrosis"); }
     }
-    // Withering Strike (Undead Thralls): your Undead within 60 ft deal + INT Necrotic on a hit
+    // Withering Strike (Undead Thralls): your Undead within 60 ft deal + INT Necrotic on a hit. With no target selected,
+    // rolling damage means the table called it a hit, so it's added then too.
     const maker = summonerOf(actor);
-    if (maker && feat(maker, "undead-thralls") && /undead/.test(creatureType(actor)) && isAttack(workflow) && hits(workflow).length) {
+    if (maker && feat(maker, "undead-thralls") && /undead/.test(creatureType(actor)) && isAttack(workflow) && (hits(workflow).length || !targetsOf(workflow).length)) {
       const mt = tokensOf(maker)[0];
       if (!mt || !me || edgeDistance(mt, me, me.parent) <= 60) await bonusRoll(workflow, String(Math.max(1, mod(maker, "int"))), "necrotic", "Withering Strike");
     }
