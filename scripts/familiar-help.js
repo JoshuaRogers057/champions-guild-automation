@@ -99,7 +99,7 @@ Hooks.once("setup", () => {
     } catch (err) { console.warn(`${MODULE_ID} | Undead Familiar choice failed`, err); }
     undeadPick.set(this.uuid, pick ?? "normal");
     return UNDEAD_FORMS[pick] ?? wrapped(...args);
-  }, "WRAPPER");
+  }, "MIXED"); // MIXED: Skeleton or Zombie replaces the creature without calling dnd5e's own query
 });
 Hooks.on("dnd5e.preSummonToken", (activity, profile, data) => {
   const pick = activity?.uuid && undeadPick.get(activity.uuid);
