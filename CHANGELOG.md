@@ -3,6 +3,12 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.59.3
+
+- **Withering Strike** (Undead Thralls) now adds its Necrotic damage when your Undead attacks with no target selected.
+  It used to need a target that Midi marked as hit, so untargeted attacks (where the table decides the hit and damage
+  is still rolled) got nothing. Targeted attacks work as before: hit, +INT Necrotic; miss, nothing.
+
 ## 0.59.2
 
 - **Battle Familiar** (1.1.0) can empower your existing familiar. If your Find Familiar familiar is on the scene,
