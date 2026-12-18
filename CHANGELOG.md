@@ -3,6 +3,22 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.59.2
+
+- **Battle Familiar** (1.1.0) can empower your existing familiar. If your Find Familiar familiar is on the scene,
+  casting asks whether to **empower it** (Brute, Flyer or Stalker) or summon a separate battle familiar; Cancel stops
+  the cast before the slot is spent. Empowered, for 1 hour:
+  - it takes the Battle Familiar stat block: ability scores, AC (11 + spell level, +2 Brute), Speed (40 ft, swim
+    30 ft, fly 30 ft hover for the Flyer), Charmed and Frightened immunity, Talented, and the Multiattack, Rend, Flyby
+    or Prowl actions. Rend uses your spell attack modifier and deals 1d8 + 3 + spell level Force;
+  - it keeps its creature type, alignment, Hit Points, Hit Dice and Find Familiar features (Help). Its own actions and
+    traits are set aside and come back afterwards;
+  - it gains Temporary Hit Points equal to the battle familiar's Hit Points (30 Brute, 20 Flyer or Stalker, +5 per
+    level above 2). The spell ends early when they are gone; any left vanish when it ends. Casting again replaces the
+    earlier empowerment.
+- **Summoned battle familiars** get **Talented** (+half the spell level to ability checks and saving throws), their
+  Multiattack says how many Rend attacks they make, and they have the stat block's 30 ft swim speed.
+
 ## 0.59.1
 
 - **Undead Familiar** (Necromancer): picking Skeleton or Zombie for Find Familiar no longer fails with a libWrapper
