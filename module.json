@@ -20,6 +20,7 @@
     "scripts/spell-rules-placed.js",
     "scripts/conditions.js",
     "scripts/familiar-help.js",
+    "scripts/battle-familiar.js",
     "scripts/apply-fixes.js",
     "scripts/class-rules.js",
     "scripts/class-rules-p2.js",

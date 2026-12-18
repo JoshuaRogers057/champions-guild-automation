@@ -528,7 +528,7 @@
       "movement": {
         "walk": "40",
         "fly": "30",
-        "swim": null,
+        "swim": "30",
         "climb": null,
         "burrow": null,
         "units": null,

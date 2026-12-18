@@ -2,7 +2,7 @@
   "name": "Battle Familiar",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Pick Brute, Flyer or Stalker when you cast. The familiar (Celestial, Fey or Fiend - your choice) appears within 10 ft for 1 hour, is an ally, and rolls its own Initiative. Its AC, Hit Points and Rend damage grow with the slot level, Rend uses your spell attack bonus, and it makes Rend attacks equal to half the spell's level. It disappears at 0 Hit Points or when the spell ends. If you already have a Find Familiar familiar, empowering it instead (Temporary Hit Points equal to the battle familiar's Hit Points) is done by hand.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> If your familiar from <strong>Find Familiar</strong> is on the scene, you are asked whether to <strong>empower it</strong> (pick Brute, Flyer or Stalker) or summon a separate battle familiar. Empowered, it uses the Battle Familiar stat block for 1 hour (AC, Speed, ability scores, Multiattack, Rend with your spell attack modifier, Talented) but keeps its creature type, Hit Points and Find Familiar features, and gains Temporary Hit Points equal to the battle familiar&#39;s Hit Points. The spell ends early when those are gone; leftovers vanish when it ends and the familiar reverts. Without a familiar, pick Brute, Flyer or Stalker: it appears within 10 ft for 1 hour, is an ally and rolls its own Initiative. AC, Hit Points and Rend damage grow with the slot level.</p>",
       "chat": ""
     },
     "source": {
@@ -176,9 +176,13 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: summons a Brute, Flyer or Stalker battle familiar from the module's CGA: Summoned Creatures compendium; AC, HP and Rend damage scale with the slot level and it uses your spell attack. Empowering an existing Find Familiar familiar is by hand."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: with a Find Familiar familiar on the scene, empowers it (Battle Familiar stat block for 1 hour, keeps its type, HP and Find Familiar features, gains Temporary Hit Points; ends when they are gone) or summons a separate one; otherwise summons a Brute, Flyer or Stalker battle familiar. AC, HP and Rend scale with the slot level, Rend uses your spell attack, Talented adds half the spell level to checks and saves."
       }
+    },
+    "midi-qol": {
+      "onUseMacroName": "[preItemRoll]ItemMacro,[postActiveEffects]ItemMacro"
     }
-  }
+  },
+  "_cgaMacro": "battle-familiar.js"
 }
