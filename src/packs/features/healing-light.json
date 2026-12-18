@@ -4,7 +4,7 @@
   "img": "icons/magic/light/explosion-star-glow-yellow.webp",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Heal activity spending d6s from the pool (scaling).</p>",
+      "value": "<p><em>Champions Guild Automation:</em> Bonus Action: choose how many d6 to expend from the pool (up to your Charisma modifier, minimum 1), roll them and heal the target (yourself if nothing is targeted). Pool = 1 + Warlock level, refilled on a Long Rest.</p>",
       "chat": ""
     },
     "identifier": "healing-light",
@@ -27,7 +27,7 @@
     "activities": {
       "cgaCfactheali091": {
         "_id": "cgaCfactheali091",
-        "type": "heal",
+        "type": "utility",
         "name": "Healing Light",
         "sort": 0,
         "activation": {
@@ -37,20 +37,10 @@
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "itemUses",
-              "target": "",
-              "value": "1",
-              "scaling": {
-                "mode": "amount",
-                "formula": ""
-              }
-            }
-          ],
+          "targets": [],
           "scaling": {
-            "allowed": true,
-            "max": "max(1, @abilities.cha.mod)"
+            "allowed": false,
+            "max": ""
           },
           "spellSlot": false
         },
@@ -76,7 +66,7 @@
             "type": "creature",
             "count": "1",
             "choice": false,
-            "special": ""
+            "special": "Yourself or one creature you can see (yourself if nothing is targeted)"
           },
           "template": {
             "contiguous": false,
@@ -190,24 +180,7 @@
           "animationSpeed": 5,
           "animationIntensity": 5
         },
-        "otherActivityAsParentType": true,
-        "healing": {
-          "number": 1,
-          "denomination": 6,
-          "bonus": "",
-          "types": [
-            "healing"
-          ],
-          "custom": {
-            "enabled": false,
-            "formula": ""
-          },
-          "scaling": {
-            "mode": "whole",
-            "number": 1,
-            "formula": ""
-          }
-        }
+        "otherActivityAsParentType": true
       }
     },
     "advancement": {},
@@ -229,13 +202,16 @@
   "effects": [],
   "_id": "cgaCfhealingl090",
   "flags": {
-    "midi-qol": {},
+    "midi-qol": {
+      "onUseMacroName": "[preItemRoll]ItemMacro,[postActiveEffects]ItemMacro"
+    },
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: Heal activity spending d6s from the pool (scaling)."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: Bonus Action: choose how many d6 to expend from the pool (up to your Charisma modifier, minimum 1), roll them and heal the target (yourself if nothing is targeted). Pool = 1 + Warlock level, refilled on a Long Rest."
       }
     }
-  }
+  },
+  "_cgaMacro": "healing-light.js"
 }

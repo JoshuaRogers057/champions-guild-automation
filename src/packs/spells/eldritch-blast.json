@@ -12,7 +12,7 @@
       "revision": 1
     },
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> target one or more creatures and cast once. One attack roll per beam (more beams at levels 5, 11 and 17; split them between targets in the dialog). Agonizing Blast adds your spellcasting modifier to each beam if you have it. Repelling Blast pushes a Large or smaller creature 10 ft on a hit.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> one attack roll per beam (2 beams at character level 5, 3 at 11, 4 at 17). One target: every beam at it. Several targets: a +/- dialog to split the beams (even split by default). No target: you are asked to target, then Fire. Agonizing Blast adds your Charisma modifier to each beam; Repelling Blast pushes a Large or smaller creature 10 ft on each hit (Toggle Push on the invocation turns it off).</p>",
       "chat": ""
     },
     "level": 0,
@@ -256,8 +256,8 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: one attack per beam, Agonizing Blast detected automatically, Repelling Blast push. Needs midi-qol + DAE."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: one attack roll per beam (2 beams at character level 5, 3 at 11, 4 at 17). One target: every beam at it. Several targets: a +/- dialog to split the beams (even split by default). No target: you are asked to target, then Fire. Agonizing Blast adds your Charisma modifier to each beam; Repelling Blast pushes a Large or smaller creature 10 ft on each hit (Toggle Push on the invocation turns it off). Needs midi-qol + DAE."
       }
     }
   },

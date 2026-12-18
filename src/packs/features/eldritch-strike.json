@@ -100,7 +100,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.1",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: Weapon hit: target gets Disadvantage on its next save against your spell."
       }
     }

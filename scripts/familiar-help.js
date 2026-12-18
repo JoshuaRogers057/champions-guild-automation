@@ -3,7 +3,7 @@
 // Advantage. It's used up by that attack, or ends at the start of the familiar's next turn. The item is added by the GM's
 // client to every familiar that appears (Find Familiar, Pact of the Chain, Battle Familiar, necklaces ...), and to the
 // ones already on a scene when it's opened.
-import { MODULE_ID } from "./main.js";
+import { MODULE_ID, askChoice } from "./main.js";
 import { feetBetween } from "./conditions.js";
 
 const IDENT = "familiar-help", ITEM = `Compendium.${MODULE_ID}.cga-features.Item.cgaFamiliarHelp0`, FLAG = "cgaHelp";
@@ -79,3 +79,33 @@ Hooks.on("midi-qol.AttackRollComplete", async (workflow) => {
   if (u.actor.isOwner) await u.actor.deleteEmbeddedDocuments("ActiveEffect", ids).catch(() => {});
   else await MidiQOL.socket().executeAsGM("removeEffects", { actorUuid: u.actor.uuid, effects: ids }).catch(() => {});
 });
+
+// ------------------------------------------------------------------ Undead Familiar (Necromancer: Necromancy Spellbook)
+// A Necromancer's Find Familiar can take one of the normal forms (optionally as an Undead) or the special Skeleton or
+// Zombie form. Asked when the spell picks its creature; the familiar's creature type is set as it's placed.
+const UNDEAD_FORMS = { skeleton: "Compendium.dnd5e.actors24.Actor.mmSkeleton000000", zombie: "Compendium.dnd5e.actors24.Actor.mmZombie00000000" };
+const undeadPick = new Map(); // activity uuid -> "skeleton" | "zombie" | "undead" | "normal"
+const isNecromancer = (actor) => !!actor?.items?.some((i) => i.type === "feat" && (i.system?.identifier === "necromancy-spellbook" || /^necromancy spellbook$/i.test(i.name ?? "")));
+const undeadFamiliarSpell = (activity) => activity?.item?.system?.identifier === "find-familiar" && isNecromancer(activity.actor);
+Hooks.once("setup", () => {
+  if (!globalThis.libWrapper) return;
+  libWrapper.register(MODULE_ID, "CONFIG.DND5E.activityTypes.summon.documentClass.prototype.queryActor", async function (wrapped, ...args) {
+    if (!undeadFamiliarSpell(this)) return wrapped(...args);
+    let pick = null;
+    try {
+      pick = await askChoice(this.actor, "Undead Familiar", `<p>${esc(this.actor.name)}'s Necromancy Spellbook: which form does the familiar take?</p>`, [
+        { action: "normal", label: "A normal form", default: true }, { action: "undead", label: "A normal form, as an Undead" },
+        { action: "skeleton", label: "Skeleton" }, { action: "zombie", label: "Zombie" }], 60);
+    } catch (err) { console.warn(`${MODULE_ID} | Undead Familiar choice failed`, err); }
+    undeadPick.set(this.uuid, pick ?? "normal");
+    return UNDEAD_FORMS[pick] ?? wrapped(...args);
+  }, "WRAPPER");
+});
+Hooks.on("dnd5e.preSummonToken", (activity, profile, data) => {
+  const pick = activity?.uuid && undeadPick.get(activity.uuid);
+  if (!pick || pick === "normal" || !data?.actorUpdates) return;
+  const race = data.actor?.system?.details?.race;
+  if (race instanceof Item) data.actorUpdates.items = [...(data.actorUpdates.items ?? []).filter((i) => i._id !== race.id), { _id: race.id, "system.type.value": "undead" }];
+  else data.actorUpdates["system.details.type.value"] = "undead";
+});
+Hooks.on("dnd5e.postSummon", (activity) => { if (activity?.uuid) undeadPick.delete(activity.uuid); });

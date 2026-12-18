@@ -5,7 +5,7 @@
   "img": "icons/sundries/books/book-symbol-skull-grey.webp",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> <strong>Necrotic Resistance.</strong> <strong>Undead Vitality:</strong> when you cast a Necromancy spell with a slot, the module offers to heal an Undead you can see within 60 ft by the slot level + Wizard level. Undead Familiar forms and the familiar's attack are by hand.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> <strong>Necrotic Resistance.</strong> <strong>Undead Familiar:</strong> when you cast Find Familiar the module asks for a normal form, a normal form as an Undead, or the Skeleton or Zombie form. <strong>Undead Vitality:</strong> when you cast a Necromancy spell with a slot, the module offers to heal an Undead you can see within 60 ft by the slot level + Wizard level. Giving up one of your attacks for the familiar's Reaction attack is by hand.</p>",
       "chat": ""
     },
     "identifier": "necromancy-spellbook",
@@ -80,8 +80,8 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: Necrotic Resistance (effect); Undead Vitality healing after a slot Necromancy spell (module)."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: Necrotic Resistance (effect); Undead Familiar forms (Skeleton, Zombie, Undead type) on Find Familiar and Undead Vitality healing after a slot Necromancy spell (module)."
       }
     }
   }

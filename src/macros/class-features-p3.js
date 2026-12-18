@@ -349,7 +349,9 @@ switch (id) {
   case "rend-mind": {
     if (pass !== "postActiveEffects" || !wf?.cgaSneak || usedItem?.system?.identifier !== "psychic-blades" || !firstCall(pass)) return;
     const t = tokenAt(wf.cgaSneak);
-    const psi = item("psionic-power");
+    // The Soulknife's own Psionic Energy Dice (not a Psi Warrior's, on a multiclass character).
+    const psis = actor.items.filter((i) => i.system?.identifier === "psionic-power");
+    const psi = psis.find((i) => i.system.advancementRootItem?.identifier === "soulknife") ?? psis.find((i) => i.system.advancementRootItem?.identifier !== "psi-warrior");
     const free = left(feat) > 0;
     if (!t?.actor || (!free && left(psi) < 3)) return;
     later(async () => {

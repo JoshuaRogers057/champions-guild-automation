@@ -43,7 +43,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: Beast form gets +WIS to CON saves and a once-per-form Radiant option (module rule + macro)."
       }
     }

@@ -1,10 +1,10 @@
 {
   "name": "Psionic Power",
   "type": "feat",
-  "img": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
+  "img": "icons/magic/perception/third-eye-blue-red.webp",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Psionic Energy Dice; Psionic Strike prompt; Protective Field reaction prompt (module rule); Telekinetic Movement activity.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> Soulknife Energy Dice (Rogue level); Psychic Whispers activity (first use after each Long Rest spends no die); Psi-Bolstered Knack button on proficient skill and tool checks (module rule).</p>",
       "chat": ""
     },
     "identifier": "psionic-power",
@@ -12,10 +12,10 @@
       "value": "class",
       "subtype": ""
     },
-    "requirements": "Psi Warrior 3",
+    "requirements": "Soulknife 3",
     "properties": [],
     "uses": {
-      "max": "4 + 2 * floor((max(@classes.fighter.levels, @classes.rogue.levels) - 1) / 4)",
+      "max": "4 + 2 * floor((@classes.rogue.levels - 1) / 4)",
       "spent": 0,
       "recovery": [
         {
@@ -30,10 +30,10 @@
       ]
     },
     "activities": {
-      "cgaCfacttkmov040": {
-        "_id": "cgaCfacttkmov040",
+      "cgaCfactpsiwhis1": {
+        "_id": "cgaCfactpsiwhis1",
         "type": "utility",
-        "name": "Telekinetic Movement",
+        "name": "Psychic Whispers",
         "sort": 0,
         "activation": {
           "type": "action",
@@ -51,27 +51,29 @@
         },
         "description": {
           "chatFlavor": "",
-          "value": ""
+          "value": "<p>First use after each Long Rest: no Psionic Energy Die is spent (this activity's use). After that, each use spends a die.</p>"
         },
         "duration": {
-          "units": "inst",
+          "units": "hour",
+          "value": "",
           "concentration": false,
           "override": false,
+          "special": "1 Psionic Energy Die roll in hours",
           "expiry": null
         },
         "effects": [],
         "range": {
-          "units": "ft",
-          "value": "30",
-          "special": "",
+          "units": "spec",
+          "value": "",
+          "special": "Creatures you can see; then within 1 mile",
           "override": false
         },
         "target": {
           "affects": {
             "type": "creature",
-            "count": "1",
-            "choice": false,
-            "special": ""
+            "count": "@prof",
+            "choice": true,
+            "special": "Up to your Proficiency Bonus"
           },
           "template": {
             "contiguous": false,
@@ -90,10 +92,16 @@
         },
         "uses": {
           "spent": 0,
-          "max": "",
-          "recovery": []
+          "max": "1",
+          "recovery": [
+            {
+              "period": "lr",
+              "type": "recoverAll",
+              "formula": ""
+            }
+          ]
         },
-        "img": null,
+        "img": "icons/magic/control/hypnosis-mesmerism-eye.webp",
         "behaviors": [],
         "flags": {},
         "visibility": {
@@ -138,7 +146,7 @@
           "automationOnly": false,
           "otherActivityCompatible": true,
           "otherActivityAsParentType": true,
-          "identifier": "",
+          "identifier": "psychic-whispers",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -204,74 +212,20 @@
       "revision": 1
     }
   },
-  "effects": [
-    {
-      "_id": "cgaCffxpsioni039",
-      "name": "Psionic Power (automation)",
-      "img": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
-      "type": "base",
-      "transfer": true,
-      "disabled": false,
-      "description": "",
-      "duration": {
-        "value": null,
-        "units": "seconds",
-        "expiry": null,
-        "expired": false
-      },
-      "statuses": [],
-      "showIcon": 0,
-      "system": {
-        "changes": [
-          {
-            "key": "flags.midi-qol.onUseMacroName",
-            "value": "ItemMacro,damageBonus",
-            "priority": 20,
-            "type": "custom",
-            "phase": "initial",
-            "_id": "cgaFtChg10130000",
-            "conditions": "{}",
-            "replacement": ""
-          }
-        ],
-        "origin": {
-          "actor": null,
-          "behavior": null,
-          "effect": null,
-          "item": null,
-          "message": null
-        },
-        "conditions": "{}",
-        "magical": false,
-        "rider": {
-          "statuses": []
-        }
-      },
-      "flags": {
-        "dae": {
-          "specialDuration": [],
-          "stackable": "noneName",
-          "transfer": true,
-          "showIcon": false
-        }
-      },
-      "start": null,
-      "origin": null,
-      "tint": "#ffffff",
-      "folder": null,
-      "sort": 0
-    }
-  ],
-  "_id": "cgaCfpsionicp038",
+  "effects": [],
+  "_id": "cgaCfpsionsoul01",
   "flags": {
-    "midi-qol": {},
+    "midi-qol": {
+      "onUseMacroName": "[postActiveEffects]ItemMacro"
+    },
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.1.0",
-        "notes": "Champions Guild Automation: Psionic Energy Dice; Psionic Strike prompt; Protective Field reaction prompt (module rule); Telekinetic Movement activity."
+        "version": "1.2.0",
+        "sourceType": "subclass:soulknife",
+        "notes": "Champions Guild Automation: Soulknife Energy Dice (Rogue level); Psychic Whispers activity (first use after each Long Rest spends no die); Psi-Bolstered Knack button on proficient skill and tool checks (module rule)."
       }
     }
   },
-  "_cgaMacro": "class-features.js"
+  "_cgaMacro": "class-features-p2.js"
 }

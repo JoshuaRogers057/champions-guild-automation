@@ -26,7 +26,27 @@ async function spendUse(item, n = 1) {
 const reactionFree = (actor) => !MidiQOL.hasUsedReaction?.(actor);
 const useReaction = (actor) => MidiQOL.setReactionUsed?.(actor);
 export const superiorityDie = (actor) => { const l = classLevel(actor, "fighter"); return l >= 18 ? 12 : l >= 10 ? 10 : 8; };
-export const psionicDie = (actor) => { const l = Math.max(classLevel(actor, "fighter"), classLevel(actor, "rogue")); return l >= 17 ? 12 : l >= 11 ? 10 : l >= 5 ? 8 : 6; };
+// Psionic Energy Dice: the Psi Warrior's follow the Fighter level, the Soulknife's the Rogue level (cls).
+export const psionicDie = (actor, cls) => { const l = cls ? classLevel(actor, cls) : Math.max(classLevel(actor, "fighter"), classLevel(actor, "rogue")); return l >= 17 ? 12 : l >= 11 ? 10 : l >= 5 ? 8 : 6; };
+// "Psionic Power" (psionic-power) is the level-3 feature of two subclasses, each with its own dice: the Psi Warrior
+// (Fighter) and the Soulknife (Rogue). A power uses only its own subclass's dice, so find the item that subclass granted.
+const PSI_CLASS = { "psi-warrior": "fighter", soulknife: "rogue" };
+const grantingSubclass = (item) => {
+  const root = item.system?.advancementRootItem ?? item.actor?.items.get(String(item.flags?.dnd5e?.advancementOrigin ?? "").split(".")[0]);
+  return root?.type === "subclass" ? root.identifier : null;
+};
+export function psionicItem(actor, sub) {
+  const cls = PSI_CLASS[sub];
+  if (!cls || !actor?.items || classLevel(actor, cls) < 3) return null;
+  const all = actor.items.filter((i) => i.system?.identifier === "psionic-power");
+  const own = all.find((i) => grantingSubclass(i) === sub);
+  if (own) return own;
+  // Not linked to a subclass (added by hand): only if the character doesn't have the other psionic subclass instead.
+  const subs = actor.items.filter((i) => i.type === "subclass").map((i) => i.identifier);
+  const other = Object.keys(PSI_CLASS).find((s) => s !== sub);
+  if (subs.includes(other) && !subs.includes(sub)) return null;
+  return all.find((i) => !PSI_CLASS[grantingSubclass(i)]) ?? null;
+}
 export const martialArtsDie = (actor) => { const l = classLevel(actor, "monk"); return l >= 17 ? 12 : l >= 11 ? 10 : l >= 5 ? 8 : 6; };
 export const bardicDie = (actor) => { const l = classLevel(actor, "bard"); return l >= 15 ? 12 : l >= 10 ? 10 : l >= 5 ? 8 : 6; };
 
@@ -176,10 +196,10 @@ Hooks.on("midi-qol.preTargetDamageApplication", async (token, { ditem, workflow 
     }
     // Protective Field (Psi Warrior): you or a creature within 30 ft takes damage
     for (const g of tokenDoc.parent?.tokens ?? []) {
-      const psi = g.actor && featItem(g.actor, "psionic-power");
-      if (!psi || classLevel(g.actor, "fighter") < 3 || usesLeft(psi) <= 0 || !reactionFree(g.actor) || isIncapacitated(g.actor)) continue;
+      const psi = g.actor && psionicItem(g.actor, "psi-warrior");
+      if (!psi || usesLeft(psi) <= 0 || !reactionFree(g.actor) || isIncapacitated(g.actor)) continue;
       if (g !== tokenDoc && (g.disposition !== tokenDoc.disposition || edgeDistance(g, tokenDoc, tokenDoc.parent) > 30)) continue;
-      const die = psionicDie(g.actor), int = Number(g.actor.system.abilities.int?.mod ?? 0);
+      const die = psionicDie(g.actor, "fighter"), int = Number(g.actor.system.abilities.int?.mod ?? 0);
       if (!(await askOwner(g.actor, `Protective Field: ${g.name}`, `<p>${tokenDoc.name} takes ${dealt()} damage. Spend a Psionic Energy Die (${usesLeft(psi)} left) and your Reaction to reduce it by 1d${die} + ${int}?</p>`))) continue;
       await spendUse(psi);
       const roll = await new Roll(`1d${die} + ${int}`).evaluate();

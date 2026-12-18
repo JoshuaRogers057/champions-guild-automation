@@ -362,7 +362,7 @@ Hooks.on("midi-qol.RollComplete", async (workflow) => {
       // Undead Vitality (Necromancy Spellbook)
       const ns = feat(actor, "necromancy-spellbook");
       const slot = Number(workflow.castData?.castLevel ?? workflow.spellLevel ?? item.system.level ?? 0);
-      if (ns && item.system.school === "nec" && slot >= 1 && Number(item.system.level) >= 1 && me) {
+      if (ns && item.system.school === "nec" && slot >= 1 && Number(item.system.level) >= 1 && me && !item.getFlag?.("dnd5e", "cachedFor")) { // a slot, not a free cast (Undead Thralls, a staff)
         const undead = sceneTokens(me).filter((o) => o.actor && /undead/i.test(creatureType(o.actor)) && alive(o.actor)
           && Number(hpOf(o.actor).value) < Number(hpOf(o.actor).max) && edgeDistance(me, o, me.parent) <= 60);
         if (undead.length) {

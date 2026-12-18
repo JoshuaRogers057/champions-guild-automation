@@ -234,7 +234,8 @@ async function findSource(item, { baseOnly = false } = {}) {
     case "weapon": case "equipment": case "consumable": case "tool": case "loot": case "container": {
       const gear = ["loot", "container", "equipment", "consumable", "tool"];
       // A magic bag the site lists as a Wondrous Item (Bag of Holding, Heward's Handy Haversack) becomes a container.
-      const same = (e) => e.type === item.type || (["loot", "container"].includes(item.type) && gear.includes(e.type))
+      // A container stays one (dnd5e's Portable Hole is equipment): its contents name it in system.container.
+      const same = (e) => e.type === item.type || (item.type === "loot" && gear.includes(e.type))
         || (item.type === "equipment" && item.system.type?.value === "wondrous" && e.type === "container");
       const canon = canonicalIdent(item);
       let hit = baseOnly ? null : (canon && pick(byIdent.items[canon], same)[0]) || pick(byIdent.items[ident], same)[0]
@@ -608,6 +609,16 @@ export async function repairItems(actor) {
   if (plus.length) {
     await actor.updateEmbeddedDocuments("Item", plus.map((i) => ({ _id: i.id, "system.armor.magicalBonus": /\+\s*([1-3])\s*$/.exec(i.name)[1] })), { cgaSiteFill: true });
     done.push(...plus.map((i) => `${i.name} has its +${/\+\s*([1-3])\s*$/.exec(i.name)[1]}`));
+  }
+  // Psionic Power belongs to both the Psi Warrior and the Soulknife; CAT picks each one's own automation by the subclass
+  // that grants it. One added by hand isn't linked to a subclass: link it to the character's psionic subclass.
+  const psiSubs = actor.items.filter((i) => i.type === "subclass" && ["psi-warrior", "soulknife"].includes(i.identifier));
+  if (psiSubs.length === 1) {
+    const loose = actor.items.filter((i) => i.type === "feat" && i.system.identifier === "psionic-power" && i.system.advancementRootItem?.type !== "subclass");
+    if (loose.length) {
+      await actor.updateEmbeddedDocuments("Item", loose.map((i) => ({ _id: i.id, "flags.dnd5e.advancementOrigin": `${psiSubs[0].id}.cgaSiteImport0000` })), { cgaSiteFill: true });
+      done.push(...loose.map((i) => `${i.name} linked to ${psiSubs[0].name}`));
+    }
   }
   return done;
 }

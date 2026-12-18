@@ -75,7 +75,8 @@ const rageOn = () => actor.effects.some((e) => e.flags?.world?.cgaRage && !e.dis
 const rageDamage = () => { const l = lvl("barbarian"); return l >= 16 ? 4 : l >= 9 ? 3 : 2; };
 const supDie = () => { const l = lvl("fighter"); return l >= 18 ? 12 : l >= 10 ? 10 : 8; };
 const maDie = () => { const l = lvl("monk"); return l >= 17 ? 12 : l >= 11 ? 10 : l >= 5 ? 8 : 6; };
-const psiDie = () => { const l = Math.max(lvl("fighter"), lvl("rogue")); return l >= 17 ? 12 : l >= 11 ? 10 : l >= 5 ? 8 : 6; };
+// Psionic Energy Die: the Psi Warrior's follows the Fighter level, the Soulknife's the Rogue level.
+const psiDie = (cls) => { const l = cls ? lvl(cls) : Math.max(lvl("fighter"), lvl("rogue")); return l >= 17 ? 12 : l >= 11 ? 10 : l >= 5 ? 8 : 6; };
 const bardDie = (a = actor) => { const l = Number(a.classes?.bard?.system?.levels ?? 0); return l >= 15 ? 12 : l >= 10 ? 10 : l >= 5 ? 8 : 6; };
 const pickType = async (types, title) => types.length === 1 ? types[0]
   : (await choose(title, "<p>Which damage type?</p>", types.map((t, i) => ({ action: t, label: CONFIG.DND5E.damageTypes[t]?.label ?? t, default: i === 0 })))) ?? types[0];
@@ -238,6 +239,14 @@ switch (id) {
       await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `Improved Warding Flare: ${esc(t.name)} gains Temporary Hit Points` });
       await giveTemp(t, r.total);
     });
+    return;
+  }
+  case "guided-strike": {
+    // Clicked from the sheet: the +10 is offered automatically after a miss, so just say how it works.
+    if (pass !== "postActiveEffects" || !ownActivity()) return;
+    const cd = cdItem();
+    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), whisper: [game.user.id],
+      content: `<p><strong>${esc(feat.name)}</strong> works automatically: when you, or an ally within 30 ft, misses an attack roll by 10 or less, you are asked whether to spend a Channel Divinity use${cd ? ` (${left(cd)} left)` : ""} for +10 (and your Reaction if it's someone else's attack). The roll is then checked again against the target's AC.</p>` });
     return;
   }
   case "invoke-duplicity": {
@@ -462,10 +471,30 @@ switch (id) {
 
   // ======================================================================= Rogue
   case "soul-blades": {
+    // Psychic Teleportation: the activity spends the die; roll it and teleport up to 10 x the roll by clicking a spot.
     if (pass !== "postActiveEffects" || !ownActivity()) return;
-    const r = await new Roll(`1d${psiDie()}`).evaluate();
+    const r = await new Roll(`1d${psiDie("rogue")}`).evaluate();
     await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: "Psychic Teleportation" });
-    say(`you teleport up to ${r.total * 10} ft to an unoccupied space you can see (move your token).`);
+    const feet = r.total * 10;
+    const teleport = game.modules.get("champions-guild-automation")?.api?.teleportByClick;
+    const result = teleport && me ? await teleport(me, feet, `Psychic Teleportation (${feet} ft)`) : "unavailable";
+    if (result === "moved") say(`you throw a Psychic Blade and teleport to where it lands (up to ${feet} ft).`);
+    else if (result === "cancelled") say(`teleport cancelled (you rolled ${feet} ft; the Psionic Energy Die is still spent).`);
+    else say(`you teleport up to ${feet} ft to an unoccupied space you can see (move your token).`);
+    return;
+  }
+  // Soulknife's Psionic Power (the Psi Warrior's runs from class-features.js): Psychic Whispers. The first use after
+  // each Long Rest is the activity's own use (recovers on a Long Rest); later uses spend a Psionic Energy Die.
+  case "psionic-power": {
+    if (pass !== "postActiveEffects" || !ownActivity() || ident !== "psychic-whispers") return;
+    const free = Number(activity.uses?.value ?? 0) > 0;
+    if (!free && left(feat) <= 0) return say("no Psionic Energy Dice left: the telepathic link isn't made.");
+    if (free) await feat.update({ [`system.activities.${activity.id}.uses.spent`]: Number(activity.uses.spent ?? 0) + 1 });
+    else await spend(feat);
+    const r = await new Roll(`1d${psiDie("rogue")}`).evaluate();
+    await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: "Psychic Whispers" });
+    const names = asTokens(wf.targets).filter((t) => t !== me).map((t) => esc(t.name));
+    say(`telepathic link with ${names.length ? names.join(", ") : `up to ${prof} creatures you can see`} for <strong>${r.total} hour${r.total === 1 ? "" : "s"}</strong> (within 1 mile of each other). ${free ? "First use since your Long Rest: no die spent." : `A Psionic Energy Die is spent (${left(feat)} left).`}`);
     return;
   }
 

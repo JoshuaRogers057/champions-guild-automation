@@ -108,7 +108,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: midi potentCantrip on saves; half damage on missed cantrip attacks."
       }
     }

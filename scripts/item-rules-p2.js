@@ -287,12 +287,19 @@ Hooks.on("midi-qol.RollComplete", async (workflow) => {
 // ------------------------------------------------------------------ Periapt of Wound Closure: Hit Point Dice heal double
 Hooks.on("dnd5e.rollHitDieV2", (rolls, { subject, updates }) => {
   try {
-    if (!magicItem(subject, "periapt-of-wound-closure")) return;
+    // Only dnd5e's own Hit Point Die rolls (Short Rest, the sheet's Hit Dice) that restore HP: the whole amount the die
+    // restores (die + CON modifier, at least 1) is doubled, then capped at the HP maximum.
+    const key = "system.attributes.hp.value";
+    if (!magicItem(subject, "periapt-of-wound-closure") || !updates?.actor || !(key in updates.actor)) return;
     const hp = subject.system.attributes.hp;
-    const now = Number(updates?.actor?.["system.attributes.hp.value"] ?? hp.value);
-    const gained = now - hp.value;
-    if (gained <= 0) return;
-    updates.actor["system.attributes.hp.value"] = Math.min(Math.max(0, hp.effectiveMax ?? hp.max), hp.value + gained * 2);
+    const total = (rolls ?? []).reduce((t, r) => t + (Number(r?.total) || 0), 0);
+    const calc = subject.calculateDamage?.([{ type: "healing", value: total }], { invertHealing: false });
+    const restored = calc ? Number(calc.amount) : total;
+    if (!(restored > 0)) return;
+    const now = Math.min(Math.max(0, hp.effectiveMax ?? hp.max), hp.value + restored * 2);
+    if (now <= Number(updates.actor[key] ?? hp.value)) return;
+    updates.actor[key] = now;
+    say(subject, `<strong>Periapt of Wound Closure:</strong> the Hit Point Die restores ${restored * 2} HP instead of ${restored} (${now - hp.value} gained).`);
   } catch (err) { console.warn(`${MODULE_ID} | Periapt of Wound Closure failed`, err); }
 });
 

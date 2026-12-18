@@ -611,7 +611,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: Starry Form with a constellation choice (Archer attack, Chalice extra heal, Dragon minimum 10); 2d8 at 10, B/P/S resistance at 14."
       }
     }

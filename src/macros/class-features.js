@@ -79,7 +79,8 @@ const rageOn = () => actor.effects.some((e) => e.flags?.world?.cgaRage && !e.dis
 const rageDamage = () => { const l = lvl("barbarian"); return l >= 16 ? 4 : l >= 9 ? 3 : 2; };
 const supDie = () => { const l = lvl("fighter"); return l >= 18 ? 12 : l >= 10 ? 10 : 8; };
 const maDie = () => { const l = lvl("monk"); return l >= 17 ? 12 : l >= 11 ? 10 : l >= 5 ? 8 : 6; };
-const psiDie = () => { const l = Math.max(lvl("fighter"), lvl("rogue")); return l >= 17 ? 12 : l >= 11 ? 10 : l >= 5 ? 8 : 6; };
+// Psionic Energy Die: the Psi Warrior's follows the Fighter level, the Soulknife's the Rogue level.
+const psiDie = (cls) => { const l = cls ? lvl(cls) : Math.max(lvl("fighter"), lvl("rogue")); return l >= 17 ? 12 : l >= 11 ? 10 : l >= 5 ? 8 : 6; };
 const bardDie = (a = actor) => { const l = Number(a.classes?.bard?.system?.levels ?? 0); return l >= 15 ? 12 : l >= 10 ? 10 : l >= 5 ? 8 : 6; };
 // Rage riders: Mindless Rage, Rage of the Wilds, Vitality of the Tree, Fanatical Focus. Changes go on the Rage effect
 // (they end with it); separate rider effects are flagged cgaRageRider and removed with the Rage (module rule).
@@ -114,7 +115,11 @@ async function rageRiders(rage) {
     if (pick) await rage.setFlag("world", "cgaPower", pick);
   }
   // Travel along the Tree (World Tree 14): a teleport when the Rage starts.
-  if (has("travel-along-the-tree")) say("Travel along the Tree: you can teleport up to 60 ft to an unoccupied space you can see (move your token).");
+  if (has("travel-along-the-tree")) {
+    const teleport = game.modules.get("champions-guild-automation")?.api?.teleportByClick;
+    const moved = teleport && me ? await teleport(me, 60, "Travel along the Tree (60 ft, right-click to stay)") : "unavailable";
+    if (moved === "unavailable") say("Travel along the Tree: you can teleport up to 60 ft to an unoccupied space you can see (move your token).");
+  }
   if (add.length) await rage.update({ "system.changes": [...rage.toObject().system.changes, ...add.map(([key, value, type]) => ({ key, value, type, priority: 50, phase: "initial" }))] });
   if (has("vitality-of-the-tree")) {
     const temp = lvl("barbarian");
@@ -322,10 +327,12 @@ switch (id) {
   // ======================================================================= Fighter: Psi Warrior
   case "psionic-power": {
     // Psionic Strike: once per turn after a weapon hit on a target within 30 ft.
+    // Psi Warrior only: a Soulknife's Psionic Power (granted by the Soulknife subclass) never makes Psionic Strikes.
+    if (feat.system.advancementRootItem?.identifier === "soulknife") return;
     if (pass !== "DamageBonus" || lvl("fighter") < 3 || !isWeapon || !activity?.attack || left(feat) <= 0 || usedThisTurn("psionic-strike") || !firstCall(pass)) return;
     const t = hitTokens().find((x) => x.actor && x !== me && (!me || MidiQOL.computeDistance?.(me, x) <= 30));
     if (!t) return;
-    const die = psiDie();
+    const die = psiDie("fighter");
     if (!(await confirm("Psionic Strike", `<p>Spend a Psionic Energy Die (${left(feat)} left) to deal 1d${die} + ${mod("int")} Force to <strong>${esc(t.name)}</strong>?</p>`))) return;
     await spend(feat); await markUsed("psionic-strike");
     wf.cgaPsiStrike = t.document.uuid; // Telekinetic Thrust (Telekinetic Adept) follows up on this target
@@ -633,8 +640,14 @@ switch (id) {
     if (pass !== "postActiveEffects" || activity?.item?.id !== feat.id || activity.type !== "utility") return;
     const options = [{ action: "plain", label: "Just teleport" }, { action: "refresh", label: "Refreshing Step (1d10 temp HP)", default: true }, { action: "taunt", label: "Taunting Step (WIS save)" }];
     if (lvl("warlock") >= 6) options.push({ action: "vanish", label: "Disappearing Step (Invisible)" }, { action: "dread", label: "Dreadful Step (WIS save, 2d10 psychic)" });
-    const pick = await choose("Misty Step", "<p>You teleport up to 30 feet (move your token). Add an effect?</p>", options);
-    const near = (me?.document?.parent?.tokens ?? []).filter((o) => o.actor && o !== me?.document && o.disposition !== me?.document?.disposition && MidiQOL.computeDistance?.(me, o.object) <= 5).map((o) => o.object);
+    const pick = await choose("Misty Step", "<p>You teleport up to 30 feet: after this you click where you land. Add an effect?</p>", options);
+    const nearMe = () => (me?.document?.parent?.tokens ?? []).filter((o) => o.actor && o !== me?.document && o.disposition !== me?.document?.disposition && MidiQOL.computeDistance?.(me, o.object) <= 5).map((o) => o.object);
+    // Taunting Step: creatures within 5 ft of the space you left. Dreadful Step: the space you left or the one you appear in.
+    let near = nearMe();
+    const teleport = game.modules.get("champions-guild-automation")?.api?.teleportByClick;
+    const moved = pick && teleport && me ? await teleport(me, 30, "Misty Step (30 ft)") : "unavailable";
+    if (moved === "unavailable" && pick) say("teleport up to 30 ft to an unoccupied space you can see (move your token).");
+    if (moved === "moved" && pick === "dread") near = [...new Set([...near, ...nearMe()])];
     if (pick === "refresh") {
       const r = await new Roll("1d10").evaluate();
       await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: "Refreshing Step: Temporary Hit Points" });

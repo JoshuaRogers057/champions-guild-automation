@@ -12,7 +12,7 @@
 //    Heavenly Wings gives a Fly Speed equal to your Speed; Necrotic Shroud's save frightens enemies within 10 ft.
 //  - Vampiric Bite: after a bite hits a creature that isn't a Construct or Undead, choose Drain or Strengthen (PB/LR).
 //  - Breath Weapon: the damage type follows your Draconic Ancestry. Integrated Protection: +1 AC if the trait has no AC effect.
-//  - P2: Shifter options while shifted (Beasthide, Swiftstride, Wildhunt), Knowledge from a Past Life (+1d6 to a failed
+//  - P2: Shifter options while shifted (Beasthide, Longtooth, Swiftstride, Wildhunt), Knowledge from a Past Life (+1d6 to a failed
 //    check), Resourceful (Heroic Inspiration on a Long Rest), Escaped Death, Draconic Flight's Fly Speed.
 //  - P3: Lethargy Resilience, Feral Pounce (Slashing Unarmed Strikes + once-per-turn Shove), Cold Fire Magic (Cold Flame Blade).
 import { MODULE_ID, askOwner, askChoice, edgeDistance, isIncapacitated, turnKey, reduceDamage } from "./main.js";
@@ -299,37 +299,103 @@ PASSIVES.push({ key: "integrated-protection",
 
 // ================================================================== Priority 2
 // ------------------------------------------------------------------ Shifter options while shifted
-// When a "Shifted" effect starts, the module adds the option's benefit for the same time (and removes it with it).
+// While a "Shifted" effect is on, the option's lasting benefit is its own effect with the same time left (and it goes
+// when Shifted ends, is turned off or expires). Each shift also gets the option's one-time benefit: Beasthide's extra
+// 1d6 Temporary Hit Points (on top of 2 x PB, as one pool) and Longtooth's Fang Strike with no Bonus Action.
+// Swiftstride's Reaction move and Wildhunt's "no Advantage against you within 30 ft" are rules further down.
 const SHIFT_OPTIONS = [
-  { ident: "beasthide", effect: (a) => ({ name: "Beasthide", changes: [chg("system.attributes.ac.bonus", "+1", "add")] }), onShift: async (a) => {
-      const r = await new Roll("1d6").evaluate();
-      await gmUpdateActor(a, { "system.attributes.hp.temp": Number(a.system.attributes.hp.temp ?? 0) + r.total });
-      r.toMessage({ speaker: ChatMessage.getSpeaker({ actor: a }), flavor: "Beasthide: extra Temporary Hit Points" });
-    } },
-  { ident: "swiftstride", effect: () => ({ name: "Swiftstride", changes: [chg("system.attributes.movement.walk", "10", "add")] }) },
-  { ident: "wildhunt", effect: () => ({ name: "Wildhunt", changes: [chg("flags.midi-qol.advantage.check.wis", "1"), chg("flags.midi-qol.grants.noAdvantage.attack.all", "1")] }) },
-  { ident: "longtooth", effect: () => ({ name: "Longtooth", changes: [] }) }
+  { ident: "beasthide", name: "Beasthide", changes: [chg("system.attributes.ac.bonus", "+1", "add")] },
+  { ident: "swiftstride", name: "Swiftstride", changes: [chg("system.attributes.movement.walk", "10", "add")] },
+  { ident: "wildhunt", name: "Wildhunt", changes: [chg("flags.midi-qol.advantage.check.wis", "1")] },
+  { ident: "longtooth", name: "Longtooth", changes: [] }
 ];
-const isShifted = (e) => /^shifted/i.test(e.name ?? "") && !e.flags?.[MODULE_ID]?.shiftOption;
-Hooks.on("createActiveEffect", async (e) => {
-  try {
-    if (!isGM() || !(e.parent instanceof Actor) || !isShifted(e)) return;
-    const a = e.parent;
-    for (const o of SHIFT_OPTIONS) {
-      if (!trait(a, o.ident)) continue;
-      const d = o.effect(a);
-      await a.createEmbeddedDocuments("ActiveEffect", [{ name: `${d.name} (shifted)`, img: e.img, transfer: false, duration: foundry.utils.deepClone(e.duration ?? {}),
-        system: { changes: d.changes }, flags: { [MODULE_ID]: { shiftOption: e.id } } }]);
-      await o.onShift?.(a);
+const isShifted = (e) => /^shift(ed|ing)\b/i.test(e.name ?? "") && !e.flags?.[MODULE_ID]?.shiftOption;
+const shiftedEffect = (a) => a?.effects?.find((e) => isShifted(e) && !e.disabled && e.active !== false && !e.duration?.expired);
+const shiftOn = (a, ident) => !!a?.effects?.some((e) => e.flags?.[MODULE_ID]?.shiftKey === ident && !e.disabled);
+const shiftQueue = new Map(); // actor uuid -> the sync running for it (so overlapping hooks don't double up)
+function syncShift(a) {
+  if (!isGM() || !(a instanceof Actor)) return;
+  const run = (shiftQueue.get(a.uuid) ?? Promise.resolve()).then(async () => {
+    const shifted = shiftedEffect(a);
+    const mine = a.effects.filter((e) => e.flags?.[MODULE_ID]?.shiftOption);
+    const want = shifted ? SHIFT_OPTIONS.filter((o) => trait(a, o.ident)) : [];
+    const timing = shifted ? { duration: foundry.utils.deepClone(shifted._source.duration ?? {}), start: foundry.utils.deepClone(shifted._source.start ?? {}) } : {};
+    const create = [], update = [], keep = new Set();
+    for (const o of want) {
+      const have = mine.find((e) => e.flags[MODULE_ID].shiftKey === o.ident && !keep.has(e.id));
+      if (!have) {
+        create.push({ name: `${o.name} (shifted)`, img: shifted.img, transfer: false, ...timing, system: { changes: o.changes },
+          flags: { [MODULE_ID]: { shiftOption: shifted.id, shiftKey: o.ident } } });
+        continue;
+      }
+      keep.add(have.id);
+      const same = have.flags[MODULE_ID].shiftOption === shifted.id && foundry.utils.objectsEqual(have._source.duration ?? {}, timing.duration)
+        && foundry.utils.objectsEqual(have._source.start ?? {}, timing.start);
+      if (!same) update.push({ _id: have.id, ...timing, [`flags.${MODULE_ID}.shiftOption`]: shifted.id });
     }
-  } catch (err) { console.warn(`${MODULE_ID} | Shifter options failed`, err); }
+    const drop = mine.filter((e) => !keep.has(e.id)).map((e) => e.id);
+    if (drop.length) await a.deleteEmbeddedDocuments("ActiveEffect", drop);
+    if (update.length) await a.updateEmbeddedDocuments("ActiveEffect", update);
+    if (create.length) await a.createEmbeddedDocuments("ActiveEffect", create);
+  }).catch((err) => console.warn(`${MODULE_ID} | Shifter options failed`, err));
+  shiftQueue.set(a.uuid, run);
+  return run;
+}
+for (const hook of ["createActiveEffect", "updateActiveEffect", "deleteActiveEffect"]) Hooks.on(hook, (e) => {
+  if (e.parent instanceof Actor && isShifted(e)) syncShift(e.parent);
 });
-Hooks.on("deleteActiveEffect", async (e) => {
+// The shift itself (the player's client): Beasthide's Temporary Hit Points and Longtooth's free Fang Strike.
+Hooks.on("midi-qol.RollComplete", async (workflow) => {
   try {
-    if (!isGM() || !(e.parent instanceof Actor) || !isShifted(e)) return;
-    const ids = e.parent.effects.filter((x) => x.flags?.[MODULE_ID]?.shiftOption === e.id).map((x) => x.id);
-    if (ids.length) await e.parent.deleteEmbeddedDocuments("ActiveEffect", ids);
-  } catch (err) { console.warn(`${MODULE_ID} | Shifter option cleanup failed`, err); }
+    const a = workflow?.actor, item = workflow?.item;
+    if (!a || item?.type !== "feat" || !isMagicItem(item, "shifting") || workflow.activity?.type === "attack") return;
+    if (trait(a, "beasthide")) {
+      const r = await new Roll("1d6").evaluate();
+      const total = 2 * prof(a) + r.total, now = Number(a.system.attributes.hp.temp ?? 0);
+      await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor: a }), flavor: `Beasthide: +${r.total} Temporary Hit Points (${total} with Shifting's ${2 * prof(a)}; Temporary Hit Points don't stack, the higher stays)` });
+      if (total > now) await gmUpdateActor(a, { "system.attributes.hp.temp": total });
+    }
+    const lt = trait(a, "longtooth"), bite = lt?.system.activities?.find?.((x) => x.type === "attack");
+    const me = tokenOf(workflow.token) ?? a.getActiveTokens?.()[0]?.document;
+    if (bite && me?.parent) {
+      const foes = me.parent.tokens.filter((t) => t !== me && t.actor && !t.hidden && t.disposition !== me.disposition && Number(t.actor.system.attributes?.hp?.value ?? 0) > 0
+        && edgeDistance(me, t, me.parent) <= 5);
+      if (!foes.length) return;
+      const pick = await askChoice(a, "Longtooth", `<p>${foundry.utils.escapeHTML(me.name)} shifts. Make a Fang Strike now (part of the shift, no Bonus Action)?</p>`,
+        [...foes.map((t, i) => ({ action: t.uuid, label: foundry.utils.escapeHTML(t.name), default: i === 0 })), { action: "no", label: "Not now" }]);
+      if (!pick || pick === "no") return;
+      setTimeout(() => MidiQOL.completeActivityUse(bite, { midiOptions: { targetUuids: [pick], workflowOptions: { targetConfirmation: "none", notBonusAction: true } } }, { configure: false }, {})
+        .catch((err) => console.warn(`${MODULE_ID} | Longtooth failed`, err)), 600);
+    }
+  } catch (err) { console.warn(`${MODULE_ID} | Shifting failed`, err); }
+});
+// Swiftstride: when a creature ends its turn within 5 ft of you while shifted, Reaction: move up to 10 ft (no Opportunity Attacks).
+Hooks.on("updateCombat", async (combat, changed) => {
+  try {
+    if (!isGM() || !("turn" in changed || "round" in changed)) return;
+    const prevId = combat.previous?.combatantId, ended = prevId ? combat.combatants.get(prevId)?.token : null;
+    if (!ended?.parent) return;
+    for (const t of ended.parent.tokens) {
+      const a = t.actor;
+      if (!a || t === ended || !shiftOn(a, "swiftstride") || !canReact(a) || edgeDistance(t, ended, t.parent) > 5) continue;
+      if (!(await askOwner(a, `Swiftstride: ${t.name}`, `<p>${foundry.utils.escapeHTML(ended.name)} ends its turn within 5 ft of you. Use your Reaction to move up to 10 ft (this doesn't provoke Opportunity Attacks)?</p>`))) continue;
+      await useReaction(a);
+      say(a, `<strong>Swiftstride:</strong> ${foundry.utils.escapeHTML(t.name)} uses their Reaction to move up to 10 ft without provoking Opportunity Attacks. Move the token now.`);
+    }
+  } catch (err) { console.warn(`${MODULE_ID} | Swiftstride failed`, err); }
+});
+// Wildhunt: while shifted, no creature within 30 ft can have Advantage on an attack roll against you unless you're Incapacitated.
+Hooks.on("midi-qol.preAttackRollConfig", (workflow) => {
+  try {
+    const tr = workflow?.attackRollModifierTracker, atk = tokenOf(workflow?.token);
+    if (!tr || !atk?.parent) return;
+    for (const t of Array.from(workflow.targets ?? []).map(tokenOf)) {
+      const a = t?.actor;
+      if (!a || !shiftOn(a, "wildhunt") || isIncapacitated(a) || t.parent !== atk.parent || edgeDistance(t, atk, t.parent) > 30) continue;
+      tr.advantage?.suppress?.("cga-wildhunt", `Wildhunt (${t.name})`);
+      break;
+    }
+  } catch (err) { console.warn(`${MODULE_ID} | Wildhunt failed`, err); }
 });
 
 // ------------------------------------------------------------------ Knowledge from a Past Life: +1d6 to a failed ability check (PB/LR)

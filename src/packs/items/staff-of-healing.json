@@ -88,7 +88,7 @@
         "consumption": {
           "scaling": {
             "allowed": true,
-            "max": "4"
+            "max": "min(4, @item.uses.value)"
           },
           "spellSlot": true,
           "targets": [
@@ -144,7 +144,7 @@
       "MjiU3c8lzUOQk8sk": {
         "type": "cast",
         "spell": {
-          "uuid": "Compendium.dnd5e.spells24.Item.phbsplLesserRest",
+          "uuid": "Compendium.champions-guild-automation.cga-spells.Item.cgaMqlesserresto",
           "challenge": {
             "attack": null,
             "save": null,
@@ -220,7 +220,7 @@
       "tfGfEtth3JKF7BXQ": {
         "type": "cast",
         "spell": {
-          "uuid": "Compendium.dnd5e.spells24.Item.phbsplMassCureWo",
+          "uuid": "Compendium.champions-guild-automation.cga-spells.Item.cgasplMassCureWo",
           "challenge": {
             "attack": null,
             "save": null,
@@ -306,7 +306,7 @@
       "max": "10"
     },
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> casts the module's automated Cure Wounds.</p><p><em>@UUID[Compendium.dnd5e.equipment24.Item.phbafcStaffalsoa]{Staff}, Rare (Requires Attunement by a Bard, Cleric, or Druid)</em></p><p>This staff has 10 charges. While holding the staff, you can cast one of the spells on the following table from it, using your spellcasting ability modifier. The table indicates how many charges you must expend to cast the spell.</p><table><thead><tr><th><p>Spell</p></th><th><p>Charge Cost</p></th><th></th></tr></thead><tbody><tr><td><p>@UUID[Compendium.dnd5e.spells24.Item.phbsplCureWounds]{Cure Wounds}</p></td><td><p>1 charge per spell level (maximum 4 for a <span>level 4</span> spell)</p></td><td></td></tr><tr><td><p>@UUID[Compendium.dnd5e.spells24.Item.phbsplLesserRest]{Lesser Restoration}</p></td><td><p>2</p></td><td></td></tr><tr><td><p>@UUID[Compendium.dnd5e.spells24.Item.phbsplMassCureWo]{Mass Cure Wounds}</p></td><td><p>5</p></td><td></td></tr></tbody></table><p><em><strong>Regaining Charges.</strong></em> The staff regains 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll [[/r 1d20]]. On a 1, the staff vanishes in a flash of light, lost forever.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> casts the module's automated Cure Wounds (choose level 1-4), Lesser Restoration and Mass Cure Wounds while held and attuned; the last charge rolls the d20.</p><p><em>@UUID[Compendium.dnd5e.equipment24.Item.phbafcStaffalsoa]{Staff}, Rare (Requires Attunement by a Bard, Cleric, or Druid)</em></p><p>This staff has 10 charges. While holding the staff, you can cast one of the spells on the following table from it, using your spellcasting ability modifier. The table indicates how many charges you must expend to cast the spell.</p><table><thead><tr><th><p>Spell</p></th><th><p>Charge Cost</p></th><th></th></tr></thead><tbody><tr><td><p>@UUID[Compendium.dnd5e.spells24.Item.phbsplCureWounds]{Cure Wounds}</p></td><td><p>1 charge per spell level (maximum 4 for a <span>level 4</span> spell)</p></td><td></td></tr><tr><td><p>@UUID[Compendium.dnd5e.spells24.Item.phbsplLesserRest]{Lesser Restoration}</p></td><td><p>2</p></td><td></td></tr><tr><td><p>@UUID[Compendium.dnd5e.spells24.Item.phbsplMassCureWo]{Mass Cure Wounds}</p></td><td><p>5</p></td><td></td></tr></tbody></table><p><em><strong>Regaining Charges.</strong></em> The staff regains 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll [[/r 1d20]]. On a 1, the staff vanishes in a flash of light, lost forever.</p>",
       "chat": ""
     },
     "identifier": "staff-of-healing",
@@ -400,8 +400,8 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: spells cast from the item use the module's automated versions (Cure Wounds)."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: a magic Quarterstaff. While held and attuned it casts the module's automated Cure Wounds (pick level 1-4, 1 charge per level), Lesser Restoration (2) and Mass Cure Wounds (5) with your spellcasting ability. Spending the last charge rolls a d20: on a 1 the staff vanishes."
       }
     }
   }

@@ -5,7 +5,7 @@
   "img": "icons/sundries/books/book-symbol-skull-grey.webp",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> <strong>Overwhelming Necrosis:</strong> your Necrotic damage ignores Resistance. <strong>Grave Resilience:</strong> using Arcane Recovery removes one Exhaustion level (module).</p>",
+      "value": "<p><em>Champions Guild Automation:</em> <strong>Overwhelming Necrosis:</strong> Necrotic damage from your Wizard spells and Wizard features ignores Resistance (a spell that names no class counts as a Wizard spell). <strong>Grave Resilience:</strong> using Arcane Recovery removes one Exhaustion level (module).</p>",
       "chat": ""
     },
     "identifier": "grave-power",
@@ -63,7 +63,8 @@
             "value": "necrotic",
             "type": "dnd5e.damage.ignore.resistance",
             "priority": 100,
-            "phase": "initial"
+            "phase": "initial",
+            "conditions": "{\"o\":\"OR\",\"v\":[{\"k\":\"item.classIdentifier\",\"v\":\"wizard\"},{\"k\":\"item.requirements\",\"o\":\"icontains\",\"v\":\"wizard\"},{\"k\":\"item.requirements\",\"o\":\"icontains\",\"v\":\"necromancer\"},{\"o\":\"AND\",\"v\":[{\"k\":\"item.school\",\"o\":\"empty\",\"v\":false},{\"k\":\"item.sourceItem\",\"o\":\"empty\"}]}]}"
           }
         ]
       },
@@ -80,8 +81,8 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.1",
-        "notes": "Champions Guild Automation: Ignore Necrotic Resistance (effect); Exhaustion -1 on Arcane Recovery (module)."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: Overwhelming Necrosis ignores Necrotic Resistance for Wizard spells and features only; Grave Resilience (module)."
       }
     }
   }

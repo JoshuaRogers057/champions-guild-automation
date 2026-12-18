@@ -100,7 +100,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: Choice when Rage starts: Falcon fly, Lion aura (module rule), Ram Prone on melee hits."
       }
     }

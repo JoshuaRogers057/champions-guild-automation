@@ -6,7 +6,7 @@
   "img": "icons/magic/light/hand-sparks-glow-yellow.webp",
   "system": {
     "description": {
-      "value": "<div class=\"cat-description\"><p><em>midi-qol: As a reaction, the attacking creature has disadvantage on its attack roll.</em></p><p><em>No rules text (not SRD; Player's Handbook): give the character your own copy and apply this automation to it with CAT's CatKit, which keeps your copy's description.</em></p></div>",
+      "value": "<p><em>Champions Guild Automation:</em> when a creature you can see within 30 ft makes an attack roll (against anyone), you are asked whether to use your Reaction and a use for Disadvantage on it, before it is rolled. Improved Warding Flare: Short Rest recovery and 2d6 + WIS Temporary Hit Points for the target.</p>",
       "chat": ""
     },
     "source": {
@@ -25,7 +25,7 @@
           "type": "recoverAll"
         }
       ],
-      "spent": 1
+      "spent": 0
     },
     "type": {
       "value": "feat",
@@ -58,7 +58,7 @@
           ]
         },
         "description": {
-          "chatFlavor": "",
+          "chatFlavor": "Used by hand: roll the triggering attack with Disadvantage. (Normally you are asked automatically when a creature you can see within 30 ft makes an attack roll.)",
           "value": ""
         },
         "duration": {
@@ -67,13 +67,7 @@
           "override": false,
           "expiry": null
         },
-        "effects": [
-          {
-            "_id": "JINZvpJWYU63LMv9",
-            "uuid": null,
-            "level": {}
-          }
-        ],
+        "effects": [],
         "range": {
           "override": false,
           "value": "30",
@@ -89,8 +83,8 @@
           },
           "affects": {
             "choice": false,
-            "count": "1",
-            "type": "creature",
+            "count": "",
+            "type": "",
             "special": ""
           },
           "override": false,
@@ -107,7 +101,7 @@
           "formula": "",
           "name": ""
         },
-        "useConditionText": "reaction === \"preAttack\"",
+        "useConditionText": "false",
         "effectConditionText": "",
         "name": "Warding Flare",
         "macroData": {
@@ -157,7 +151,7 @@
           "autoCEEffects": "default",
           "statuses": []
         },
-        "useConditionReason": "",
+        "useConditionReason": "Prompted by the module rule, not midi-qol",
         "otherActivityId": "",
         "isOverTimeFlag": false,
         "overTimeProperties": {
@@ -215,98 +209,7 @@
     "cover": null,
     "crewed": false
   },
-  "effects": [
-    {
-      "origin": "Actor.DMTSWfQs8whM5FtE.Item.ptRkrLPyRlajMmwz",
-      "_id": "JINZvpJWYU63LMv9",
-      "disabled": false,
-      "duration": {
-        "value": null,
-        "units": "seconds",
-        "expiry": null,
-        "expired": false
-      },
-      "transfer": false,
-      "flags": {
-        "dae": {
-          "selfTarget": false,
-          "selfTargetAlways": true,
-          "stackable": "none",
-          "durationExpression": "",
-          "macroRepeat": "none",
-          "specialDuration": [
-            "1Reaction"
-          ]
-        },
-        "core": {
-          "statusId": ""
-        },
-        "ActiveAuras": {
-          "isAura": false,
-          "aura": "None",
-          "radius": "null",
-          "alignment": "",
-          "type": "",
-          "ignoreSelf": false,
-          "height": false,
-          "hidden": false,
-          "displayTemp": false,
-          "hostile": false,
-          "onlyOnce": false
-        },
-        "dfreds-convenient-effects": {
-          "description": ""
-        }
-      },
-      "name": "Warding Flare",
-      "description": "",
-      "statuses": [],
-      "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "coreVersion": "14.371",
-        "systemId": "dnd5e",
-        "systemVersion": "4.3.6",
-        "createdTime": null,
-        "modifiedTime": null,
-        "lastModifiedBy": null,
-        "exportSource": null
-      },
-      "img": "icons/magic/light/hand-sparks-glow-yellow.webp",
-      "type": "base",
-      "system": {
-        "changes": [
-          {
-            "key": "flags.midi-qol.grants.disadvantage.attack.all",
-            "value": 1,
-            "priority": 20,
-            "type": "custom",
-            "phase": "initial",
-            "_id": "9Uf6wXvBPn9bogZF",
-            "conditions": "{}",
-            "replacement": ""
-          }
-        ],
-        "origin": {
-          "actor": null,
-          "behavior": null,
-          "effect": null,
-          "item": null,
-          "message": null
-        },
-        "conditions": "{}",
-        "magical": false,
-        "rider": {
-          "statuses": []
-        }
-      },
-      "sort": 0,
-      "start": null,
-      "tint": "#ffffff",
-      "showIcon": 1,
-      "folder": null
-    }
-  ],
+  "effects": [],
   "flags": {
     "midi-qol": {
       "effectActivation": false,
@@ -369,20 +272,12 @@
       "riders": {
         "activity": [],
         "effect": []
-      },
-      "dependents": [
-        {
-          "uuid": "Scene.GO63mgFDMhBfPVWf.Token.86X8cUAjR5XTsgwD.Actor.0rlJyY6t6osRlMkU.ActiveEffect.hPUuX0vPw6Latckw"
-        },
-        {
-          "uuid": "Actor.nDUJNncT2UaTeVx4.ActiveEffect.aUwhRcjy12RJrFb9"
-        }
-      ]
+      }
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: midi-qol's automation (its sample item, midi-qol 14.7), checked - kept here so Mass Apply needs no other source. midi-qol: As a reaction, the attacking creature has disadvantage on its attack roll. No rules text (not SRD; Player's Handbook): give the character your own copy and apply this automation to it with CAT's CatKit, which keeps your copy's description."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: module rule prompts the Light cleric (Reaction + a use) when a creature they can see within 30 ft makes an attack roll against anyone; Disadvantage is added before the roll. Improved Warding Flare adds the temp HP and Short Rest recovery. Using the item by hand just spends the use and Reaction."
       },
       "macros": {
         "item": [

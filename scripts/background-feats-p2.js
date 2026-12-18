@@ -21,6 +21,7 @@
 import { MODULE_ID, askOwner, askChoice, edgeDistance, isIncapacitated, turnKey, gmUpdateTokens } from "./main.js";
 import { canReact, useReaction, say, tokenOf, isGM, chg, PASSIVES } from "./item-rules.js";
 import { feat, prof, usesLeft, spend, saveStatuses } from "./background-feats.js";
+import { teleportByClick } from "./teleport.js";
 
 const asGM = (fn, data) => MidiQOL.socket().executeAsGM(fn, data).catch((err) => console.warn(`${MODULE_ID} | ${fn} failed`, err));
 async function addEffect(actor, effect) {
@@ -225,10 +226,13 @@ Hooks.on("midi-qol.hitsChecked", async (workflow) => {
   } catch (err) { console.warn(`${MODULE_ID} | Vigilant Guardian failed`, err); }
 });
 
-// ------------------------------------------------------------------ Teleport for the next move (Portal Step, Mist Walk)
+// ------------------------------------------------------------------ Teleport (Portal Step, Mist Walk, Shadow Walk ...)
+// The owner clicks a spot inside a ring (teleport.js). Only when nobody can be asked does the token's next move become
+// a teleport instead.
 export async function blinkNextMove(actor, label, feet) {
   const tok = sceneTokenOf(actor);
   if (!tok) return;
+  if ((await teleportByClick(tok, feet, label)) !== "unavailable") return;
   const prev = tok.movementAction ?? "walk";
   await gmUpdateTokens(tok.parent, [{ _id: tok.id, movementAction: "blink", "flags.world.cgaBlinkPrev": prev === "blink" ? "walk" : prev }]);
   say(actor, `<strong>${label}:</strong> move ${tok.name} up to ${feet} ft to an unoccupied space you can see - the next move is a teleport.`);

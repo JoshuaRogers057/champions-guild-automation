@@ -199,7 +199,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: Bonus Action, one Superiority Die: you take the Disengage action and add the die's roll to your AC until the start of your next turn.",
         "aliases": [
           "evasive-footwork"

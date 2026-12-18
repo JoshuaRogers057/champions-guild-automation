@@ -608,7 +608,10 @@ Hooks.once("socketlib.ready", () => {
   cgaSocket.register("updateTokens", (sceneId, updates, options = {}) => game.scenes.get(sceneId)?.updateEmbeddedDocuments("Token", updates, options).then(() => true));
   cgaSocket.register("rollSave", rollSaveHere);
   cgaSocket.register("rollCheck", rollCheckHere);
+  // Teleport by click (teleport.js): the picker opens on the client of whoever controls the token.
+  cgaSocket.register("pickSpot", (...args) => game.modules.get(MODULE_ID).api?.pickSpot?.(...args) ?? null);
 });
+export const cgaSocketOf = () => cgaSocket;
 // An ability check for a creature the current user may not own (a monster's reaction): rolls on the GM's client.
 async function rollCheckHere(actorUuid, ability, dc, advantage = false) {
   const a = fromUuidSync(actorUuid);

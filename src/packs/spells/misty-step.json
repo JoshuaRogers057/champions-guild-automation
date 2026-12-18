@@ -2,7 +2,7 @@
   "name": "Misty Step",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> tested with midi-qol and CAT.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> casting it shows a 30 ft ring; click an unoccupied spot you can see inside it to teleport there.</p>",
       "chat": ""
     },
     "source": {
@@ -119,6 +119,12 @@
           "override": true,
           "value": "30",
           "units": "ft"
+        },
+        "midiTeleport": {
+          "movers": "caster",
+          "plan": "auto",
+          "blocked": "refuse",
+          "requireSight": true
         }
       }
     },
@@ -133,7 +139,7 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: tested (damage, saves, scaling, effects)."
       }
     }

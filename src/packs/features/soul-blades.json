@@ -4,7 +4,7 @@
   "img": "icons/weapons/daggers/dagger-curved-purple.webp",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Homing Strikes prompt (module rule); Psychic Teleportation distance roll.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> Homing Strikes prompt (module rule); Psychic Teleportation rolls the die and teleports you by clicking a spot within 10 x the roll.</p>",
       "chat": ""
     },
     "identifier": "soul-blades",
@@ -209,8 +209,8 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.1",
-        "notes": "Champions Guild Automation: Homing Strikes prompt (module rule); Psychic Teleportation distance roll."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: Homing Strikes prompt (module rule); Psychic Teleportation rolls the die and teleports you by clicking a spot within 10 x the roll."
       }
     }
   },

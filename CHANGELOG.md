@@ -3,6 +3,79 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.59.0
+
+Bug sweep from the table's reports. Mass Apply each character after updating.
+
+**Teleports and movement**
+- **Click to teleport.** Misty Step (1.1.0) and the new **Cloud's Jaunt** (1.0.0, Goliath) show a ring of how far you
+  can go; click a spot inside it to teleport there (right click or Esc to cancel). The spot must be on the map,
+  unoccupied and in sight. The same picker is used by Steps of the Fey's Misty Step, Travel along the Tree, Shadowy
+  Dodge (after the attack), Psychic Teleportation, and the "teleport up to N ft" features that used to make your next
+  move a blink (Portal Step, Mist Walk, Shadow Walk, Boots of the Winding Path and others).
+- **Jump** (1.1.0): a Bonus Action spell; +1 creature per slot level above 1. Each target gets a "Jump (30 ft)"
+  feature: once per turn, on its own turn, click a spot within 30 ft (walls that block movement block it); chat
+  notes the 10 ft of movement it costs. The feature goes when the spell ends.
+
+**Classes and subclasses**
+- **Soulknife no longer gets the Psi Warrior's Psionic Power.** There are now two Psionic Power entries, matched by subclass: the **Psi Warrior's**
+  (1.2.0, Fighter level dice, Telekinetic Movement, Psionic Strike, Protective Field) and the **Soulknife's**
+  (1.2.0, Rogue level dice, Psychic Whispers). A multiclass character's die size follows the right
+  class. Homing Strikes spends the die only if the attack then hits; Psychic Veil (1.1.0) can be renewed with a die;
+  Rend Mind and Soul Blades (1.1.0) use the Soulknife's own dice.
+- **Tactical Mind** (1.1.0) and **Psi-Bolstered Knack**: a button on the ability check's chat card, "Add Tactical
+  Mind (+1d10)". With a DC, the use is spent only if the check now succeeds. Without one, the GM gets a whispered
+  "Did it turn the check from a failure into a success?" with Yes/No; only Yes spends it.
+- **Guided Strike** (1.1.0, War Domain): prompts the cleric when an attack within 30 ft (theirs or an ally's) misses
+  by 10 or less; Yes adds +10 and spends Channel Divinity (and the Reaction for an ally).
+- **Warding Flare** (1.1.0): asks the Light cleric when a hostile creature within 30 ft attacks anyone, not only the
+  cleric. **Improved Warding Flare** (1.1.0) switches it to Short Rest recovery and gives the target 2d6 + WIS
+  temp HP.
+- **Eldritch Blast** (1.1.0): beams by character level; one target gets them all, several targets open a dialog to
+  split them, no target asks you to target. Agonizing Blast adds the Charisma modifier. Scorching Ray and Spellfire
+  Flare (1.1.0) share the dialog.
+- **Hunter's Lore** (1.1.0, Hunter's Mark 1.2.0): marking a creature whispers its immunities, resistances and
+  vulnerabilities to the ranger and the GM.
+- **Healing Light** (1.1.0): pick how many d6 to spend (up to your Charisma modifier); the pool is 1 + Warlock level.
+- **Circle of the Moon Wild Shape** (Circle Forms 1.1.0): forms keep the Circle of the Moon spells, AC is at least
+  13 + WIS, temp HP is 3 x Druid level, and the plain Wild Shape allows the Moon CR.
+- **Necromancer**: Find Familiar offers a Skeleton, a Zombie, or a normal form as Undead. Summon Undead (1.1.0) is
+  Necromancy again (Undead Fortitude and Undead Vitality apply). Overwhelming Necrosis (1.1.0) is limited to Wizard
+  spells. Animate Dead from a slot counts one level higher (Undead Thralls 1.1.0).
+
+**Species**
+- **Shifter**: Beasthide's extra 1d6 temp HP and +1 AC now always apply. Each option's effect follows the Shifted
+  effect. Longtooth strikes when you shift next to an enemy; Swiftstride asks for its Reaction; Wildhunt cancels
+  Advantage against you within 30 ft.
+
+**Spells**
+- **Heroes' Feast** (1.1.0): Resistance to Poison damage, Immunity to the Frightened and Poisoned conditions, +2d10
+  max and current HP; a second helping replaces the first.
+- **Wall of Fire** (1.1.0): a dialog for shape (straight wall or ring), length or diameter, and height; place it
+  within 120 ft, then click the side that burns. Creatures in the wall make the Dex save. Turn ends in the wall or
+  within 10 ft on the hot side, and entering it, deal the damage. The wall blocks sight. Everything is removed when
+  concentration ends.
+- **Arcane Vigor** (1.1.0): spend 1 to (slot level) Hit Dice; heals the dice + your spellcasting modifier (no Con).
+  A Periapt of Wound Closure doubles the dice, not the modifier.
+- **Mordenkainen's Faithful Hound** (1.1.0): no token. A marker only the caster and GM see. **Move Hound** (Magic
+  action, 30 ft, on your later turns). At the start of your turn it bites one enemy within 5 ft (you pick when
+  there are several); moving it next to an enemy doesn't bite. Ends after 8 hours, on Dismiss, or past 300 ft.
+
+**Items**
+- **Rod of the Pact Keeper**: the bonus is for Warlock spells only, also on a copy that carries its own spell-bonus
+  effect. New **Regain Spell Slot** action (once per Long Rest, while held).
+- **Thunderous Greatclub**: Strength 20 only while attuned.
+- **Staff of Healing** (1.1.0) and **Staff of Fire**: casting needs the staff held and attuned; Cure Wounds picks its
+  level (1 charge each); spells use your own DC. Spending the last charge rolls a d20: on a 1 the staff is gone.
+- **Periapt of Wound Closure**: a Hit Die restores double, with a chat line.
+- **Website imports**: a container item only takes its automation from a container entry, so a Bag of Holding keeps
+  its contents.
+
+**CAT "automation available" shield**
+- Items the module copies onto a character (granted spells and features, item spells) are marked as automated, and
+  Mass Apply makes a second pass for anything it created itself. To see why a shield is yellow or red, run
+  `game.modules.get("champions-guild-automation").api.automationReport()` in the console (F12).
+
 ## 0.58.9
 
 - **Pearls of the Deep** (1.0.0, A House Divided): a Necklace of Fireballs that deals cold damage. **Throw Pearls**

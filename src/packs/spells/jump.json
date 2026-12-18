@@ -5,11 +5,11 @@
   "img": "icons/creatures/mammals/deer-movement-leap-green.webp",
   "system": {
     "description": {
-      "value": "<p>You touch a willing creature. Once on each of its turns until the spell ends, that creature can jump up to 30 feet by spending 10 feet of movement.</p><p><strong>Using a Higher-Level Spell Slot.</strong>You can target one additional creature for each spell slot level above 1.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> Touch up to one willing creature (one more per slot level above 1). For 1 minute each target gets a <strong>Jump (30 ft)</strong> feature: once on each of its turns it clicks a spot within 30 ft (walls that block movement block the jump) and lands there, spending 10 ft of movement. The feature goes away when the spell ends.</p>",
       "chat": ""
     },
     "source": {
-      "custom": "",
+      "custom": "Champions Guild Automation",
       "rules": "2024",
       "license": "CC-BY-4.0",
       "book": ""
@@ -67,7 +67,7 @@
         "_id": "dnd5eactivity000",
         "type": "utility",
         "activation": {
-          "type": "action",
+          "type": "bonus",
           "value": null,
           "override": false
         },
@@ -95,14 +95,18 @@
         },
         "target": {
           "prompt": true,
+          "override": true,
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "type": ""
           },
           "affects": {
-            "choice": false
-          },
-          "override": false
+            "type": "willing",
+            "count": "1 + @scaling",
+            "choice": false,
+            "special": ""
+          }
         },
         "roll": {
           "formula": "",
@@ -114,7 +118,8 @@
           "spent": 0,
           "recovery": []
         },
-        "sort": 0
+        "sort": 0,
+        "name": "Cast"
       }
     },
     "identifier": "jump"
@@ -130,7 +135,11 @@
         "expired": false
       },
       "disabled": false,
-      "flags": {},
+      "flags": {
+        "champions-guild-automation": {
+          "jump": true
+        }
+      },
       "img": "icons/skills/movement/feet-winged-boots-blue.webp",
       "_id": "Esyd01OZ3NCv8gtp",
       "type": "base",
@@ -138,7 +147,7 @@
         "changes": [],
         "magical": true
       },
-      "description": "<p>Once on each of its turns until the spell ends, that creature can jump up to 30 feet by spending 10 feet of movement.</p>",
+      "description": "<p>Once on each of its turns until the spell ends, this creature can jump up to 30 feet by spending 10 feet of movement: use its <strong>Jump (30 ft)</strong> feature.</p>",
       "tint": "#ffffff",
       "transfer": false,
       "statuses": [],
@@ -157,9 +166,13 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: the dnd5e 2024 compendium item (icon and rules data); nothing extra to automate."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: each target (one more per slot level above 1) gets a Jump (30 ft) feature for the minute: once per turn, click a spot within 30 ft (movement walls block it), the token lands there and chat notes the 10 ft of movement spent."
       }
+    },
+    "midi-qol": {
+      "onUseMacroName": "[postActiveEffects]ItemMacro"
     }
-  }
+  },
+  "_cgaMacro": "jump.js"
 }

@@ -2,7 +2,7 @@
   "name": "Wall of Fire",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> A wall (up to 60 ft long) or ring (up to 20 ft across) of fire, 20 ft high and 1 ft thick. Creatures in it when it appears make a DEX save: 5d8 Fire, half on a success. A creature that enters the wall or ends its turn in it takes 5d8 Fire (rolled automatically). Creatures ending their turn within 10 ft of the burning side take it too (the DM applies that). +1d8 per slot level above 4th.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> Choose a straight wall (up to 60 ft long) or a ring (up to 20 ft across), up to 20 ft high and 1 ft thick, then click it into place within 120 ft (line: start, then end; ring: centre) and click the side that burns. The wall blocks sight and stays marked for everyone: a fire line, a shaded 10-ft band and arrows on the burning side. Creatures in the wall make a DEX save: 5d8 Fire, half on a success. A creature that ends its turn in the wall or within 10 ft of the burning side, or enters the wall (first time each turn), takes 5d8 Fire automatically. +1d8 per slot level above 4. It all goes when your Concentration ends.</p>",
       "chat": ""
     },
     "source": {
@@ -26,15 +26,15 @@
       "affects": {
         "choice": false,
         "count": "",
-        "type": "space",
+        "type": "",
         "special": ""
       },
       "template": {
         "units": "ft",
-        "width": "1",
-        "type": "",
-        "size": "20",
         "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
         "count": ""
       }
     },
@@ -80,117 +80,6 @@
           "scaling": {
             "allowed": false,
             "max": ""
-          }
-        },
-        "description": {
-          "chatFlavor": ""
-        },
-        "duration": {
-          "units": "inst",
-          "override": false
-        },
-        "effects": [],
-        "range": {
-          "override": false
-        },
-        "target": {
-          "prompt": true,
-          "template": {
-            "contiguous": false,
-            "units": "ft",
-            "type": "wall",
-            "size": "60",
-            "width": "1",
-            "height": "20",
-            "count": ""
-          },
-          "affects": {
-            "choice": false,
-            "count": "",
-            "type": "creature",
-            "special": ""
-          },
-          "override": true
-        },
-        "damage": {
-          "onSave": "half",
-          "parts": [
-            {
-              "custom": {
-                "enabled": false,
-                "formula": ""
-              },
-              "number": 5,
-              "denomination": "8",
-              "bonus": "",
-              "types": [
-                "fire"
-              ],
-              "scaling": {
-                "mode": "whole",
-                "number": 1,
-                "formula": ""
-              }
-            }
-          ]
-        },
-        "save": {
-          "ability": "dex",
-          "dc": {
-            "calculation": "spellcasting",
-            "formula": ""
-          }
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "sort": 0,
-        "name": "Create Wall",
-        "img": "icons/magic/fire/flame-burning-fence.webp",
-        "appliedEffects": [],
-        "midiProperties": {
-          "otherActivityId": "none"
-        },
-        "regionBehavior": {
-          "enabled": true,
-          "dispositionFilter": 0,
-          "excludeSource": false,
-          "oncePerTurn": true,
-          "wallRestriction": "none",
-          "regionVisibility": 2,
-          "attachToken": "default",
-          "moveDistance": 0,
-          "moveDirection": "away",
-          "moveTiming": "start",
-          "templateOrigin": "default",
-          "rules": [
-            {
-              "trigger": "entry",
-              "action": "useActivity",
-              "targetId": "wallOfFireBurn"
-            },
-            {
-              "trigger": "turnEnd",
-              "action": "useActivity",
-              "targetId": "wallOfFireBurn"
-            }
-          ]
-        }
-      },
-      "aLgpPe1PPRQ0zIrL": {
-        "type": "save",
-        "activation": {
-          "type": "action",
-          "value": null,
-          "override": false
-        },
-        "consumption": {
-          "targets": [],
-          "scaling": {
-            "allowed": false,
-            "max": ""
           },
           "spellSlot": true
         },
@@ -207,23 +96,23 @@
           "override": false
         },
         "target": {
-          "prompt": true,
+          "prompt": false,
+          "override": true,
           "template": {
             "contiguous": false,
             "units": "ft",
-            "count": "",
-            "type": "cylinder",
-            "size": "10",
-            "width": "1",
-            "height": "20"
+            "type": "",
+            "size": "",
+            "width": "",
+            "height": "",
+            "count": ""
           },
           "affects": {
             "choice": false,
             "count": "",
-            "type": "creature",
+            "type": "",
             "special": ""
-          },
-          "override": true
+          }
         },
         "damage": {
           "onSave": "half",
@@ -248,7 +137,9 @@
           ]
         },
         "save": {
-          "ability": "dex",
+          "ability": [
+            "dex"
+          ],
           "dc": {
             "calculation": "spellcasting",
             "formula": ""
@@ -260,37 +151,11 @@
           "max": ""
         },
         "sort": 0,
-        "name": "Create Ring",
-        "_id": "aLgpPe1PPRQ0zIrL",
-        "img": "icons/magic/fire/barrier-wall-flame-ring-yellow.webp",
+        "name": "Cast",
+        "img": "icons/magic/fire/flame-burning-fence.webp",
         "appliedEffects": [],
         "midiProperties": {
           "otherActivityId": "none"
-        },
-        "regionBehavior": {
-          "enabled": true,
-          "dispositionFilter": 0,
-          "excludeSource": false,
-          "oncePerTurn": true,
-          "wallRestriction": "none",
-          "regionVisibility": 2,
-          "attachToken": "default",
-          "moveDistance": 0,
-          "moveDirection": "away",
-          "moveTiming": "start",
-          "templateOrigin": "default",
-          "rules": [
-            {
-              "trigger": "entry",
-              "action": "useActivity",
-              "targetId": "wallOfFireBurn"
-            },
-            {
-              "trigger": "turnEnd",
-              "action": "useActivity",
-              "targetId": "wallOfFireBurn"
-            }
-          ]
         }
       },
       "xHKGvC597exYwpc5": {
@@ -398,9 +263,13 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.1",
-        "notes": "Champions Guild Automation: DEX save 5d8 fire (half) when it appears; 5d8 fire to a creature that enters the wall or ends its turn in it (once per turn). The 10 ft beside the burning side is the DM's to apply."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: dialog for line/ring and size, click to place (start/end or centre) and click the burning side; opaque walls and a marked 10-ft burning band for everyone. DEX save 5d8 (half) for creatures in the wall; 5d8 automatically on entering the wall (once per turn) or ending a turn in it or within 10 ft of the burning side. Removed with Concentration."
       }
+    },
+    "midi-qol": {
+      "onUseMacroName": "[preItemRoll]ItemMacro,[preDamageRoll]ItemMacro,[preSave]ItemMacro"
     }
-  }
+  },
+  "_cgaMacro": "wall-of-fire.js"
 }

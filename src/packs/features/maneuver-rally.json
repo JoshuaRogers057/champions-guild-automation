@@ -203,7 +203,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: Bonus Action, one Superiority Die: an ally within 30 ft gains Temporary Hit Points equal to the die roll + half your Fighter level.",
         "aliases": [
           "rally"

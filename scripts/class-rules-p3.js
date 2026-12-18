@@ -162,9 +162,16 @@ Hooks.on("midi-qol.preAttackRollConfig", async (workflow) => {
     if (!tr || !atkDoc || !tDoc?.actor) return;
     const target = tDoc.actor;
     if (hasFeat(target, "shadowy-dodge") && canReact(target) && workflow.actor !== target && !tr.disadvantage?.isActive
-      && await askOwner(target, `Shadowy Dodge: ${tDoc.name}`, `<p>${atkDoc.name} attacks you. Use your Reaction to give the attack Disadvantage (and teleport up to 30 ft afterwards - move your token)?</p>`)) {
+      && await askOwner(target, `Shadowy Dodge: ${tDoc.name}`, `<p>${atkDoc.name} attacks you. Use your Reaction to give the attack Disadvantage (and teleport up to 30 ft once it's resolved)?</p>`)) {
       await useReaction(target);
       tr.disadvantage?.add?.("shadowy-dodge", "Shadowy Dodge");
+      // After the attack: teleport up to 30 ft (the target's owner clicks where; right-click to stay).
+      const hookId = Hooks.on("midi-qol.RollComplete", (done) => {
+        if (done !== workflow) return;
+        Hooks.off("midi-qol.RollComplete", hookId);
+        game.modules.get(MODULE_ID)?.api?.teleportByClick?.(tDoc, 30, "Shadowy Dodge (30 ft, right-click to stay)");
+      });
+      setTimeout(() => Hooks.off("midi-qol.RollComplete", hookId), 120000);
     }
     // Improved Duplicity: allies have Advantage against a creature within 5 ft of your illusory duplicate
     for (const dupe of atkDoc.parent.tokens.filter((t) => t.flags?.world?.cgaDuplicate)) {

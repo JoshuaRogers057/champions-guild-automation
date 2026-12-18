@@ -213,7 +213,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: Spends a Sorcery Point; +1d4 optional bonus or -1d4 on the next D20 Test."
       }
     }

@@ -17,6 +17,9 @@ const tokenDoc = (t) => t?.document ?? t;
 const limitOf = (actor) => (actor.type === "npc" ? actor.system.details.cr : null) ?? actor.system.details.level ?? 0;
 const crText = (cr) => ({ 0.125: "1/8", 0.25: "1/4", 0.5: "1/2" })[cr] ?? String(cr);
 const formData = (actor) => actor?.flags?.[MODULE_ID]?.[FLAG];
+/** A Circle of the Moon Druid (the website names the subclass circle-of-the-moon; dnd5e's book copy is circle-moon). */
+export const isMoonDruid = (actor) => Number(actor?.classes?.druid?.system?.levels ?? 0) >= 3
+  && !!actor.items?.some((i) => i.system?.identifier === "circle-forms" || (i.type === "subclass" && /moon/.test(i.system?.identifier ?? "")));
 
 let socket = null;
 Hooks.once("socketlib.ready", () => {
@@ -41,8 +44,15 @@ Hooks.once("setup", () => {
       && !e.uuid.includes(`.${MODULE_ID}.`));
   }, "WRAPPER");
   // Wild Shape and the other transformations use the same picker.
-  libWrapper.register(MODULE_ID, "CONFIG.DND5E.activityTypes.transform.documentClass.prototype.queryActor", function (wrapped, ...args) {
-    return whilePicking(() => wrapped(...args));
+  libWrapper.register(MODULE_ID, "CONFIG.DND5E.activityTypes.transform.documentClass.prototype.queryActor", function (wrapped, profile, ...args) {
+    // Circle Forms: a Moon Druid's plain Wild Shape offers forms up to CR (Druid level / 3) too.
+    const actor = this.actor;
+    if (profile && this.item?.system?.identifier === "wild-shape" && actor && isMoonDruid(actor)) {
+      const cr = Math.max(1, Math.floor(Number(actor.classes?.druid?.system?.levels ?? 0) / 3));
+      const base = Number(dnd5e.utils.simplifyBonus(profile.cr, this.getRollData({ deterministic: true })) || 0);
+      if (cr > base) profile = { ...profile, cr: String(cr) };
+    }
+    return whilePicking(() => wrapped(profile, ...args));
   }, "WRAPPER");
 });
 

@@ -203,7 +203,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: Bonus Action, one Superiority Die: target a creature within 5 ft. You have Advantage on your next attack against it this turn, and if it hits you add the die to the damage.",
         "aliases": [
           "feinting-attack"

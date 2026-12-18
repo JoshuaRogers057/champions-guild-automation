@@ -442,7 +442,7 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: one attack per ray, rays scale with slot level, split between targets."
       }
     }

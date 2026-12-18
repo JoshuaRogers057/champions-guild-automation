@@ -435,7 +435,7 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: one ranged spell attack per blast (one blast, +1 per slot level above 1), 2d10 Radiant each; Half and Three-Quarters Cover are ignored (module rule)."
       }
     },

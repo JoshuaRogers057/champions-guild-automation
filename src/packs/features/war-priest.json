@@ -218,7 +218,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: Bonus Action attack activity (WIS-mod uses per Short Rest)."
       }
     }

@@ -3,16 +3,17 @@
 //  - World Tree: Life-Giving Force temp HP at the start of your raging turn; Branches of the Tree Reaction teleport.
 //  - Heroic Warrior: Heroic Inspiration at the start of your turn.
 //  - Attack-roll Reactions: Guided Strike (+10), Homing Strikes (psi die), Illusory Self (the attack misses),
-//    Restore Balance (cancel Advantage/Disadvantage).
+//    Restore Balance (cancel Advantage/Disadvantage), Warding Flare (Disadvantage; Improved: target's temp HP).
 //  - Countercharm: reroll a failed save against Charmed/Frightened with Advantage.
 //  - Damage: Multiattack Defense, Bastion of Law ward dice, Projected Ward (Arcane Ward for someone else).
 //  - Eldritch Hex: Hex also gives Disadvantage on saves of the hexed ability.
 //  - Improved Circle Forms: +WIS to CON saves (and the Radiant option) in Wild Shape.
 //  - Cosmic Omen (Weal/Woe) rolled on every Long Rest; Improved Warding Flare recharges on a Short Rest.
-//  - Psi-Bolstered Knack and Ambush: optional-bonus effects sized to your current die.
+//  - Ambush: optional-bonus effects sized to your current die (Psi-Bolstered Knack is a chat-card button: check-boosts.js).
 //  - Rage riders (Fanatical Focus) end with the Rage.
 import { MODULE_ID, reduceDamage, hasFeat, askOwner, askChoice, edgeDistance, isIncapacitated, turnKey, automated } from "./main.js";
-import { classLevel, featItem, superiorityDie, psionicDie, rageEffect } from "./class-rules.js";
+import { classLevel, featItem, superiorityDie, psionicDie, psionicItem, rageEffect } from "./class-rules.js";
+import { isMoonDruid } from "./polymorph.js";
 
 const isGM = () => game.users.activeGM?.isSelf;
 const tokenOf = (t) => t?.document ?? t;
@@ -113,14 +114,15 @@ Hooks.on("midi-qol.preCheckHits", async (workflow) => {
     const adjust = async (delta) => { roll._total = Number(roll.total) + delta; await workflow.setAttackRoll?.(roll); };
     const scene = atkDoc?.parent;
     // Homing Strikes (Soulknife): a Psychic Blade attack misses -> add a psi die; spent only if it then hits
-    const psi = featItem(attacker, "psionic-power");
+    const psi = psionicItem(attacker, "soulknife");
     if (roll.total < ac && hasFeat(attacker, "soul-blades") && workflow.item?.system?.identifier === "psychic-blades" && usesLeft(psi) > 0) {
-      const die = psionicDie(attacker);
+      const die = psionicDie(attacker, "rogue");
       if (roll.total + die >= ac && await askOwner(attacker, `Homing Strikes: ${attacker.name}`, `<p>Your Psychic Blade (${roll.total}) misses. Roll a Psionic Energy Die (d${die}, ${usesLeft(psi)} left) and add it? It's spent only if the attack then hits.</p>`)) {
         const r = await new Roll(`1d${die}`).evaluate();
         r.toMessage({ speaker: ChatMessage.getSpeaker({ actor: attacker }), flavor: "Homing Strikes" });
         await adjust(r.total);
         if (roll.total >= ac) await spendUse(psi);
+        say(attacker, `<strong>Homing Strikes:</strong> ${roll.total >= ac ? `the attack now hits (${roll.total}); a Psionic Energy Die is spent.` : `the attack still misses (${roll.total}); no die is spent.`}`);
       }
     }
     // Guided Strike (War Domain): you or a creature within 30 ft misses -> Channel Divinity for +10
@@ -135,6 +137,8 @@ Hooks.on("midi-qol.preCheckHits", async (workflow) => {
         await spendUse(cd);
         if (!self) await useReaction(c.actor);
         say(c.actor, `<strong>Guided Strike:</strong> +10 to ${atkDoc.name}'s attack.`);
+        // Show the +10 in the roll's formula too; the total is what midi checks against AC next (checkHits).
+        try { const T = foundry.dice.terms; const plus = new T.NumericTerm({ number: 10, options: { flavor: "Guided Strike" } }); plus._evaluated = true; roll.terms.push(new T.OperatorTerm({ operator: "+" }), plus); roll.resetFormula(); } catch (err) { /* total below still counts */ }
         await adjust(10);
         break;
       }
@@ -177,6 +181,44 @@ Hooks.on("midi-qol.preAttackRollConfig", async (workflow) => {
       break;
     }
   } catch (err) { console.warn(`${MODULE_ID} | Restore Balance failed`, err); }
+});
+// Warding Flare (Light Domain): a creature the cleric can see within 30 ft makes an attack roll (against anyone) ->
+// Reaction + a use: Disadvantage on that roll, before it's rolled. Improved Warding Flare (6) also gives the attack's
+// target 2d6 + WIS Temporary Hit Points. midi's own reaction prompt only asks the attack's target, so the item's
+// reaction activity is kept out of midi's prompts (useCondition "false") and this rule asks for every case.
+Hooks.on("midi-qol.preAttackRollConfig", async (workflow) => {
+  try {
+    const tr = workflow?.attackRollModifierTracker;
+    const atkDoc = tokenOf(workflow?.token);
+    const scene = atkDoc?.parent;
+    if (!tr || !atkDoc || !scene || !workflow.activity?.attack) return;
+    if (workflow.disadvantage || tr.disadvantage?.isActive) return; // already has Disadvantage: the flare would change nothing
+    if (atkDoc.hidden || atkDoc.actor?.statuses?.has("invisible")) return; // the cleric must see the attacker
+    const targets = Array.from(workflow.targets ?? []).map(tokenOf).filter((t) => t?.actor);
+    for (const c of scene.tokens) {
+      if (!c.actor || c === atkDoc || c.disposition === atkDoc.disposition || !hasFeat(c.actor, "warding-flare") || !canReact(c.actor) || c.actor.statuses?.has("blinded")) continue;
+      const wf = featItem(c.actor, "warding-flare");
+      if (usesLeft(wf) <= 0 || edgeDistance(c, atkDoc, scene) > 30) continue;
+      const improved = hasFeat(c.actor, "improved-warding-flare");
+      const friends = targets.filter((t) => t.disposition === c.disposition || t === c);
+      const against = targets.length ? ` against <strong>${targets.map((t) => t.name).join(", ")}</strong>` : "";
+      if (!(await askOwner(c.actor, `Warding Flare: ${c.name}`, `<p><strong>${atkDoc.name}</strong> is making an attack roll${against}. Use your Reaction and Warding Flare (${usesLeft(wf)} left) to give it Disadvantage${improved && friends.length ? ` and give ${friends.length === 1 ? friends[0].name : "its target"} 2d6 + WIS Temporary Hit Points` : ""}?</p>`))) continue;
+      await spendUse(wf); await useReaction(c.actor);
+      tr.disadvantage?.add?.("warding-flare", "Warding Flare");
+      say(c.actor, `<strong>Warding Flare:</strong> light flares before ${atkDoc.name}'s attack: it has Disadvantage.`);
+      if (improved && friends.length) {
+        let t = friends[0];
+        if (friends.length > 1) {
+          const pick = await askChoice(c.actor, `Improved Warding Flare: ${c.name}`, "<p>Which target gets the Temporary Hit Points?</p>", friends.map((f, i) => ({ action: f.id, label: f.name, default: i === 0 })));
+          t = friends.find((f) => f.id === pick) ?? friends[0];
+        }
+        const r = await new Roll(`2d6 + ${mod(c.actor, "wis")}`).evaluate();
+        await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor: c.actor }), flavor: `Improved Warding Flare: ${t.name} gains Temporary Hit Points` });
+        if (Number(t.actor.system.attributes.hp.temp ?? 0) < r.total) await asGM("updateActor", { actorUuid: t.actor.uuid, updates: { "system.attributes.hp.temp": r.total } });
+      }
+      break;
+    }
+  } catch (err) { console.warn(`${MODULE_ID} | Warding Flare failed`, err); }
 });
 
 // ------------------------------------------------------------------ Countercharm (Bard 7)
@@ -251,14 +293,28 @@ Hooks.on("updateCombat", async (combat, changed) => {
   } catch (err) { console.warn(`${MODULE_ID} | P2 turn-start rules failed`, err); }
 });
 
+// Improved Warding Flare upgrades the one Warding Flare item: its uses come back on a Short Rest (dnd5e's "sr" period
+// also recovers on a Long Rest), so the sheet shows it. No second item or prompt.
+async function syncWardingFlare(actor) {
+  if (!isGM() || !actor?.items || !automated(actor) || !hasFeat(actor, "improved-warding-flare")) return;
+  const wf = featItem(actor, "warding-flare");
+  const rec = wf?.system?.uses?.recovery ?? [];
+  if (!wf || !wf.system.uses?.max || rec.some((r) => r.period === "sr")) return;
+  await wf.update({ "system.uses.recovery": [{ period: "sr", type: "recoverAll" }] }).catch((err) => console.warn(`${MODULE_ID} | Warding Flare recovery`, err));
+}
+Hooks.on("createItem", (item) => { if (item.parent instanceof Actor && ["warding-flare", "improved-warding-flare"].includes(item.system?.identifier)) syncWardingFlare(item.parent); });
+Hooks.on("updateItem", (item, changes) => { if (item.parent instanceof Actor && item.system?.identifier === "warding-flare" && foundry.utils.hasProperty(changes, "system.uses")) syncWardingFlare(item.parent); });
+Hooks.once("ready", () => { if (isGM()) for (const a of game.actors) if (a.type === "character") syncWardingFlare(a); });
+Hooks.on("champions-guild-automation.applied", (actor) => syncWardingFlare(actor));
+
 // ------------------------------------------------------------------ Rests
 Hooks.on("dnd5e.restCompleted", async (actor, result, config) => {
   try {
     if (!actor.isOwner) return;
     const long = config?.type === "long" || result?.longRest;
     if (actor.getFlag("world", "cgaRelentlessDC")) await actor.unsetFlag("world", "cgaRelentlessDC");
-    // Improved Warding Flare: Warding Flare recharges on a Short Rest too
-    if (!long && hasFeat(actor, "improved-warding-flare")) { const wfItem = featItem(actor, "warding-flare"); if (wfItem) await wfItem.update({ "system.uses.spent": 0 }); }
+    // Improved Warding Flare: Warding Flare recharges on a Short Rest too (syncWardingFlare also sets its recovery)
+    if (!long && hasFeat(actor, "improved-warding-flare")) { const wfItem = featItem(actor, "warding-flare"); if (wfItem && Number(wfItem.system.uses?.spent ?? 0) > 0) await wfItem.update({ "system.uses.spent": 0 }); }
     // Cosmic Omen: even = Weal, odd = Woe
     const omen = featItem(actor, "cosmic-omen");
     if (long && omen) {
@@ -308,12 +364,45 @@ Hooks.on("dnd5e.transformActor", (original, source, data) => {
     if (!hasFeat(original, "improved-circle-forms")) return;
     const it = (data.items ?? []).find((i) => i.system?.identifier === "improved-circle-forms");
     if (!it) return;
-    it.effects ??= [];
+    it.effects = (it.effects ?? []).filter((e) => !e.flags?.world?.cgaMoonForm); // Wild Shape again from a form
     it.effects.push({ _id: foundry.utils.randomID(), name: "Improved Circle Forms", img: "icons/magic/nature/wolf-paw-glow-large-green.webp", type: "base", transfer: true, disabled: false,
       system: { changes: [{ key: "system.abilities.con.bonuses.save", value: `+${Math.max(0, mod(original, "wis"))}`, type: "add", priority: 20, phase: "initial" },
         { key: "flags.midi-qol.onUseMacroName", value: "ItemMacro,postDamageRoll", type: "custom", priority: 20, phase: "initial" }] },
       flags: { world: { cgaMoonForm: true } } });
   } catch (err) { console.warn(`${MODULE_ID} | Improved Circle Forms failed`, err); }
+});
+
+// ------------------------------------------------------------------ Circle Forms / Moon Spells / Beast Spells: in Wild Shape only
+// dnd5e's Wild Shape keeps Moon spells through its "subclass:circle-moon" spell list and reads @subclasses.circle-moon,
+// neither of which exists without the Player's Handbook module (and the website's subclass is circle-of-the-moon), so
+// a Moon Druid lost the Moon spells, the AC 13 + WIS floor and the 3 x level Temporary Hit Points. Put them back here.
+const MOON_SPELLS = [[3, "cure-wounds"], [3, "moonbeam"], [3, "starry-wisp"], [5, "conjure-animals"], [7, "fount-of-moonlight"], [9, "mass-cure-wounds"]];
+const wildShaping = (settings) => settings?.preset === "wildshape"
+  || (settings?.keep?.has?.("class") && settings.keep.has("feats") && !settings.keep.has("self") && !settings.keep.has("spells"));
+Hooks.on("dnd5e.transformActor", (original, source, data, settings) => {
+  try {
+    if (!wildShaping(settings) || !data?.system) return;
+    const druid = classLevel(original, "druid");
+    if (druid < 2) return;
+    const beastSpells = druid >= 18 && (hasFeat(original, "beast-spells-druid") || hasFeat(original, "beast-spells"));
+    const moon = isMoonDruid(original);
+    if (!moon && !beastSpells) return;
+    // Spells castable in the form (Beast Spells: all of them; Circle of the Moon Spells: the subclass list).
+    const want = new Set(MOON_SPELLS.filter(([lvl]) => moon && druid >= lvl).map(([, id]) => id));
+    const have = new Set((data.items ?? []).map((i) => i._id));
+    const add = original.items.filter((i) => i.type === "spell" && !have.has(i.id) && (beastSpells || want.has(i.system.identifier)));
+    if (add.length) {
+      data.items = [...(data.items ?? []), ...add.map((i) => i.toObject())];
+      data.system.attributes.spellcasting = original._source.system.attributes.spellcasting;
+    }
+    if (!moon) return;
+    // Circle Forms: AC 13 + WIS if higher than the Beast's, and 3 x Druid level Temporary Hit Points.
+    const ac = data.system.attributes.ac ??= {};
+    const minAC = 13 + mod(original, "wis");
+    if (minAC > Number(source.system.attributes.ac.value ?? 0) && minAC > Number(ac.flat ?? 0)) { ac.calcs = ["natural"]; ac.flat = minAC; }
+    const hp = data.system.attributes.hp ??= {};
+    hp.temp = Math.max(Number(hp.temp ?? 0), 3 * druid);
+  } catch (err) { console.warn(`${MODULE_ID} | Circle Forms failed`, err); }
 });
 
 // ------------------------------------------------------------------ Optional-bonus effects sized to the current die
@@ -323,12 +412,9 @@ async function ensureDieEffects(actor) {
   dieBusy.add(actor.uuid);
   try {
     const want = [];
-    if (featItem(actor, "psionic-power") && classLevel(actor, "rogue") >= 3) {
-      const d = `1d${psionicDie(actor)}`;
-      want.push({ key: "knack", name: `Psi-Bolstered Knack (${d})`, img: "icons/magic/perception/third-eye-blue-red.webp", changes: [
-        ["flags.midi-qol.optional.cgaKnack.label", `Psi-Bolstered Knack: add ${d}`], ["flags.midi-qol.optional.cgaKnack.check.fail.all", d], ["flags.midi-qol.optional.cgaKnack.skill.fail.all", d],
-        ["flags.midi-qol.optional.cgaKnack.count", "ItemUses.identifier.psionic-power"]] });
-    }
+    // Psi-Bolstered Knack is a button on the check's chat card now (check-boosts.js): midi's failed-check bonus only
+    // showed up when the roll had a DC and spent the die even when the check still failed. "knack" below removes the
+    // old effect from characters that have it.
     if ((hasFeat(actor, "maneuver-ambush") || hasFeat(actor, "ambush")) && featItem(actor, "combat-superiority")) {
       const d = `1d${superiorityDie(actor)}`;
       want.push({ key: "ambush", name: `Ambush (${d})`, img: "icons/magic/perception/silhouette-stealth-shadow.webp", changes: [

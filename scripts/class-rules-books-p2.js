@@ -425,6 +425,19 @@ Hooks.on("dnd5e.preActivityConsumption", (activity, usageConfig, messageConfig) 
     }
   } catch (err) { console.warn(`${MODULE_ID} | spell level raise failed`, err); }
 });
+// Undead Thralls: Animate Dead cast with a slot counts as one level higher (it's never worse, so it's always taken).
+// The free cast from the feature is already one level up (its cast activity is level 4).
+Hooks.on("dnd5e.preActivityConsumption", (activity, usageConfig, messageConfig) => {
+  try {
+    const item = activity?.item, actor = activity?.actor;
+    if (item?.type !== "spell" || item.system.identifier !== "animate-dead" || !usageConfig?.spell?.slot || item.getFlag("dnd5e", "cachedFor") || !feat(actor, "undead-thralls")) return;
+    usageConfig.scaling = Number(usageConfig.scaling || 0) + 1;
+    item.updateSource({ "flags.dnd5e.scaling": usageConfig.scaling });
+    item.prepareFinalAttributes?.();
+    foundry.utils.setProperty(messageConfig, "data.system.scaling", usageConfig.scaling);
+    say(actor, `<strong>Undead Thralls:</strong> ${item.name} is cast one level higher.`);
+  } catch (err) { console.warn(`${MODULE_ID} | Undead Thralls level raise failed`, err); }
+});
 
 // ------------------------------------------------------------------ Summons: Reanimated Companion modifications, Durable Summons, Undead Fortitude
 const MODS = { "arcane-conduit": "Arcane Conduit", ferocity: "Ferocity", bloated: "Bloated", gaunt: "Gaunt", moist: "Moist" };

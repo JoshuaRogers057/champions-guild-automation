@@ -100,7 +100,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.1",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: Automatic +1d4/1d6 psychic, once per turn per target."
       }
     }

@@ -100,6 +100,76 @@ export async function prepare(actor) {
   return done;
 }
 
+// CAT's "automation available" (yellow shield) on items Mass Apply already went past.
+//  - Items the module copies from its own compendiums (granted spells and features, item spells, Fire Breath ...) carry
+//    our automation but not the "applied by" mark CAT puts on an item when it applies one, so CAT counted them as not
+//    yet automated. They get the mark when they're created.
+//  - Items made while Mass Apply runs (spells a feature or magic item grants) are applied right after it, so a second
+//    Mass Apply isn't needed.
+let ourVersions = null; // "<type>|<identifier>" -> version, from our compendiums
+async function loadOurVersions() {
+  const map = new Map();
+  for (const pack of game.packs.filter((p) => p.metadata.packageName === MODULE_ID && p.documentName === "Item")) {
+    const index = await pack.getIndex({ fields: ["system.identifier", "flags.cat.automation.version"] }).catch(() => []);
+    for (const e of index) {
+      const id = e.system?.identifier, v = e.flags?.cat?.automation?.version;
+      if (id && v) map.set(`${e.type}|${id}`, v);
+    }
+  }
+  ourVersions = map;
+}
+Hooks.once("ready", () => { loadOurVersions().catch((err) => console.warn(`${MODULE_ID} | couldn't index our automations`, err)); });
+Hooks.on("preCreateItem", (item, data, options, userId) => {
+  if (userId !== game.user.id || !(item.parent instanceof Actor) || !ourVersions) return;
+  const auto = item.flags?.cat?.automation;
+  if (!auto?.version || auto.source) return;
+  if (ourVersions.get(`${item.type}|${item.system?.identifier}`) !== auto.version) return;
+  item.updateSource({ "flags.cat.automation.source": MODULE_ID });
+});
+/** Apply our automation to the actor's items CAT still shows as "available". */
+export async function applyLeftovers(actor) {
+  const u = globalThis.cat?.utils?.automationUtils;
+  if (!u?.getAutomationStatus || !actor?.isOwner) return [];
+  const done = [];
+  for (const item of [...actor.items]) {
+    try {
+      if (u.getAutomationStatus(item) !== -1 || item.flags.cat?.ignoreItem) continue;
+      if (!u.getMassApplyAutomations(item).some((a) => a.source === MODULE_ID)) continue;
+      await u.updateItem(item);
+      done.push(item.name);
+    } catch (err) { console.warn(`${MODULE_ID} | couldn't automate ${item.name}`, err); }
+  }
+  if (done.length) console.log(`${MODULE_ID} | ${actor.name} after Mass Apply - also automated: ${done.join(", ")}`);
+  return done;
+}
+/**
+ * Why CAT shows a yellow (automation available) or red (update available) shield: every item of the actor (or of every
+ * character when none is given) that isn't up to date, with what CAT would apply. Run from the console (F12):
+ *   game.modules.get("champions-guild-automation").api.automationReport()
+ */
+export function automationReport(actor) {
+  const u = globalThis.cat?.utils?.automationUtils;
+  if (!u) return "CAT isn't active";
+  const names = { [-1]: "available (yellow)", 0: "update available (red)" };
+  const rows = [];
+  for (const a of actor ? [actor] : game.actors.filter((x) => x.type === "character")) {
+    for (const i of a.items) {
+      const s = u.getAutomationStatus(i);
+      if (!(s in names)) continue;
+      rows.push({ actor: a.name, item: i.name, type: i.type, identifier: i.system?.identifier, status: names[s],
+        applied: i.flags.cat?.automation ? `${i.flags.cat.automation.source ?? "?"} ${i.flags.cat.automation.version ?? ""}` : "none",
+        available: u.getMassApplyAutomations(i).map((x) => `${x.source} ${x.version}`).join(", ") || "none",
+        massApplyBlocked: u.getMassApplyAutomations(i).some((x) => u.isMassApplyBlocked(i, x.source)), container: i.system?.container ?? "" });
+    }
+  }
+  console.table(rows);
+  return rows;
+}
+Hooks.once("ready", () => {
+  const mod = game.modules.get(MODULE_ID);
+  if (mod) mod.api = Object.assign(mod.api ?? {}, { automationReport, applyLeftovers });
+});
+
 /** The actors a Mass Apply window works on. */
 function actorsOf(app) {
   const doc = app.document;
@@ -118,9 +188,11 @@ Hooks.once("catReady", async () => {
   if (!apps?.MedkitApp) return console.warn(`${MODULE_ID} | CAT's Mass Apply window wasn't found: website items won't be filled before Mass Apply`);
   // massApply({ items }) is CAT applying to a given list (D&D Beyond imports): that's not someone clicking the button.
   const massApply = apps.MedkitApp.prototype.massApply;
-  apps.MedkitApp.prototype.massApply = function (options = {}, ...rest) {
+  apps.MedkitApp.prototype.massApply = async function (options = {}, ...rest) {
     this._cgaGivenItems = !!options?.items;
-    return massApply.call(this, options, ...rest);
+    const result = await massApply.call(this, options, ...rest);
+    if (!this._cgaGivenItems) for (const actor of actorsOf(this)) await applyLeftovers(actor);
+    return result;
   };
   for (const cls of [apps.MedkitApp, apps.WorldMedkit]) {
     if (!cls || !Object.hasOwn(cls.prototype, "_canMassApply")) continue;

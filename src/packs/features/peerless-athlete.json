@@ -272,7 +272,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: Channel Divinity: Advantage on Athletics and Acrobatics for 1 hour."
       }
     }

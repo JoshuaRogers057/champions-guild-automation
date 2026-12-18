@@ -4,7 +4,7 @@
   "img": "icons/magic/light/beam-rays-yellow.webp",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Warding Flare recharges on Short Rests (module rule); temp HP prompt after using it.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> Upgrades Warding Flare (no prompt of its own): its uses recover on a Short or Long Rest, and the Warding Flare prompt also gives the attack target 2d6 + WIS Temporary Hit Points (module rules). Using Warding Flare by hand asks who gets them.</p>",
       "chat": ""
     },
     "identifier": "improved-warding-flare",
@@ -100,8 +100,8 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: Warding Flare recharges on Short Rests (module rule); temp HP prompt after using it."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: Upgrades Warding Flare (no prompt of its own): its uses recover on a Short or Long Rest, and the Warding Flare prompt also gives the attack target 2d6 + WIS Temporary Hit Points (module rules). Using Warding Flare by hand asks who gets them."
       }
     }
   },

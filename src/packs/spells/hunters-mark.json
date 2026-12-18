@@ -562,8 +562,8 @@
     },
     "cat": {
       "automation": {
-        "version": "1.1.0",
-        "notes": "Champions Guild Automation: +1d6 force on attack hits vs the marked creature; Move Mark moves it and keeps concentration."
+        "version": "1.2.0",
+        "notes": "Champions Guild Automation: +1d6 force on attack hits vs the marked creature; Move Mark moves it and keeps concentration. Hunter's Lore: marking (or moving the mark to) a creature whispers its Immunities, Resistances and Vulnerabilities to the ranger's owners and the GM."
       }
     }
   },

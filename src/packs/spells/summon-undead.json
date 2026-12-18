@@ -46,7 +46,7 @@
       "spent": 0
     },
     "level": 3,
-    "school": "con",
+    "school": "nec",
     "properties": [
       "vocal",
       "somatic",
@@ -177,7 +177,7 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: summons an undead spirit: Ghostly, Putrid or Skeletal from the module's CGA: Summoned Creatures compendium; it scales with the slot level and is removed when concentration ends or it drops to 0 HP."
       }
     }

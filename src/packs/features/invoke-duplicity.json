@@ -311,7 +311,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.1",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: Creates a duplicate token (removed with the effect); Advantage when you and it flank a target."
       }
     }

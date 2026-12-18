@@ -5,7 +5,7 @@
   "img": "icons/magic/death/hand-dirt-undead-zombie.webp",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Animate Dead is always prepared; cast it once per Long Rest without a slot at level 4 with the activity. <strong>Undead Fortitude:</strong> Undead you create or summon with a Necromancy spell get + INT + half your Wizard level HP (module). <strong>Withering Strike:</strong> your Undead within 60 ft deal + INT Necrotic when they hit (module).</p>",
+      "value": "<p><em>Champions Guild Automation:</em> Cast Animate Dead once per Long Rest without a slot at level 4 with the activity; cast with a slot, it counts as one level higher (module). <strong>Undead Fortitude:</strong> Undead you create or summon with a Necromancy spell get + INT + half your Wizard level HP (module). <strong>Withering Strike:</strong> your Undead within 60 ft deal + INT Necrotic when they hit (module).</p>",
       "chat": ""
     },
     "identifier": "undead-thralls",
@@ -129,8 +129,8 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: Animate Dead 1/LR at level 4; HP boost on summon and Withering Strike (module)."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: Animate Dead 1/LR at level 4, +1 level when cast with a slot; HP boost on summon and Withering Strike (module)."
       }
     }
   }

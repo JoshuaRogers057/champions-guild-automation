@@ -110,7 +110,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.1",
+        "version": "1.1.0",
         "notes": "Champions Guild Automation: Advantage on Initiative; first-round Advantage vs creatures that haven't acted; +Rogue level on first-round Sneak Attack."
       }
     }

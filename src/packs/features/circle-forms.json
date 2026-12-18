@@ -4,7 +4,7 @@
   "img": "icons/commodities/claws/claw-bear-brown.webp",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Moon Wild Shape transform (CR level/3, AC 13 + WIS, temp HP 3x level) spending a Wild Shape use.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> Moon Wild Shape transform (CR level/3, AC 13 + WIS, temp HP 3x level, Moon spells kept) spending a Wild Shape use.</p>",
       "chat": ""
     },
     "identifier": "circle-forms",
@@ -217,7 +217,7 @@
           "minimumAC": "13 + @abilities.wis.mod",
           "other": [],
           "spellLists": [
-            "subclass:moon"
+            "subclass:circle-moon"
           ],
           "tempFormula": "@classes.druid.levels * 3",
           "transformTokens": true
@@ -260,8 +260,8 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.1",
-        "notes": "Champions Guild Automation: Moon Wild Shape transform (CR level/3, AC 13 + WIS, temp HP 3x level) spending a Wild Shape use."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: Moon Wild Shape transform (CR level/3, AC 13 + WIS, temp HP 3x level, Moon spells kept) spending a Wild Shape use."
       }
     }
   }

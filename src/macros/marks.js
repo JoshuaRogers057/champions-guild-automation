@@ -9,6 +9,8 @@
 //      only lets you move the mark once the target drops to 0 HP). Refusing costs nothing.
 //    - postActiveEffects: removes this caster's old mark from every other creature. The new mark joins the existing
 //      concentration, so the caster keeps concentrating.
+// 3. Hunter's Lore - [postActiveEffects] of Mark Creature / Move Mark: a Hunter Ranger learns the target's Immunities,
+//    Resistances and Vulnerabilities (whispered to the ranger's owners and the GM).
 const pass = args[0]?.macroPass;
 const spell = macroItem ?? rolledItem ?? item;
 const cfg = spell?.flags?.world?.markBonus;
@@ -75,8 +77,37 @@ if (pass === "DamageBonus") {
   return { damageRoll: foeSlayer ? "1d10" : (cfg.formula ?? "1d6"), damageType: cfg.type, flavor: spell.name };
 }
 
-// ---------- 2. moving the mark ----------
 const act = workflow?.activity ?? rolledActivity ?? macroActivity;
+
+// ---------- 3. Hunter's Lore (Hunter Ranger 3) ----------
+// Marking a creature with Hunter's Mark (cast, or the mark moved) whispers its Immunities, Resistances and
+// Vulnerabilities to the ranger's owners and the GM.
+if (pass === "postActiveEffects" && act?.type === "utility" && /hunter/i.test(cfg.match) && actor.items.some((i) => i.system?.identifier === "hunters-lore")) {
+  const loc = (s) => game.i18n.localize(String(s ?? ""));
+  const list = (a, trait, labels) => {
+    const d = a.system?.traits?.[trait];
+    if (!d) return [];
+    const vals = Array.from(d.value ?? []);
+    const phys = d.bypasses?.size ? vals.filter((k) => CONFIG.DND5E.damageTypes[k]?.isPhysical) : [];
+    const out = vals.filter((k) => !phys.includes(k)).map((k) => loc(labels[k]?.label ?? k));
+    if (phys.length) out.push(`${phys.map((k) => loc(labels[k]?.label ?? k)).join(", ")} (from attacks that aren't ${Array.from(d.bypasses).map((p) => loc(CONFIG.DND5E.itemProperties[p]?.label ?? p)).join(" or ")})`);
+    for (const c of String(d.custom ?? "").split(";").map((s) => s.trim()).filter(Boolean)) out.push(esc(c));
+    return out;
+  };
+  const owners = game.users.filter((u) => u.isGM || actor.testUserPermission(u, "OWNER")).map((u) => u.id);
+  for (const t of asTokens(workflow.targets)) {
+    const a = t.actor;
+    if (!a || a === actor) continue;
+    const dt = CONFIG.DND5E.damageTypes, ct = CONFIG.DND5E.conditionTypes;
+    const rows = [["Damage Immunities", list(a, "di", dt)], ["Condition Immunities", list(a, "ci", ct)], ["Resistances", list(a, "dr", dt)], ["Vulnerabilities", list(a, "dv", dt)]];
+    const any = rows.some(([, v]) => v.length);
+    const body = any ? rows.filter(([, v]) => v.length).map(([k, v]) => `<li><strong>${k}:</strong> ${v.join(", ")}</li>`).join("") : "<li>None: no Immunities, Resistances or Vulnerabilities.</li>";
+    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), whisper: owners,
+      content: `<p><strong>Hunter's Lore:</strong> ${esc(t.name)}</p><ul>${body}</ul>` });
+  }
+}
+
+// ---------- 2. moving the mark ----------
 if (act?.midiProperties?.identifier !== "mark-move") return;
 
 if (pass === "preItemRoll") {
