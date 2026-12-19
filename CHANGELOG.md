@@ -3,6 +3,14 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.60.2
+
+- **Animated Shield** (new, 1.0.0; run Mass Apply): **Animate Shield** (Bonus Action, while holding and attuned to the
+  shield) makes it hover for 1 minute. It still gives its AC, and the hands are free: midi-qol's "no Two-Handed or
+  off-hand attacks with a shield" rule lets those attacks through while it's animated. **End Animation** (Bonus
+  Action) ends it early. It also ends if the wielder is Incapacitated or dies, or unequips the shield or loses the
+  attunement. A shield that isn't animated still blocks Two-Handed and off-hand attacks as before.
+
 ## 0.60.1
 
 - **Tactical Mind**: the GM's "Did Tactical Mind change it from a failure into a success?" card is private to the GM.
