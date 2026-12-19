@@ -3,6 +3,15 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.60.1
+
+- **Tactical Mind**: the GM's "Did Tactical Mind change it from a failure into a success?" card is private to the GM.
+  It was whispered to the GM but made on the player's client, and Foundry shows a whisper to whoever made it, so the
+  player saw it and its answer. The GM's client makes it now. A GM must be online for the card to appear.
+- **Warding Flare** also asks when an attack targets one of the cleric's allies (or the cleric), whoever makes it,
+  e.g. a neutral creature. It still asks for any attack roll by a hostile creature within 30 ft, and still doesn't ask
+  when an ally attacks an enemy.
+
 ## 0.60.0
 
 - **Find Familiar** asks everything in **one dialog**: the form (normal forms, Pact of the Chain special forms, and
