@@ -3,6 +3,46 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.60.0
+
+- **Find Familiar** asks everything in **one dialog**: the form (normal forms, Pact of the Chain special forms, and
+  Skeleton or Zombie with the Necromancy Spellbook), the creature type (Celestial, Fey or Fiend, or Undead for a
+  Necromancer) and whether to cast it as a ritual or with a slot. dnd5e's own summon dialog no longer comes first.
+- **Sword of Sharpness** (any variant, e.g. Longsword of Sharpness): a 20 on the d20 also works with no target
+  selected. The extra 14 Slashing is added and the chat says to give the creature hit 1 Exhaustion level. Targeted
+  attacks work as before.
+- **Shadow Sorcerer, Eyes of the Dark / Power of Shadow**: you see through the Darkness of your own spells, so stepping into
+  it no longer Blinds you (others still are). Darkvision 120 ft and Blindsight 10 ft are checked and unchanged.
+- **Jump** (1.2.0) gives a **30 ft jump speed** for 1 minute. Move with the **Jump** movement action: a jump of up
+  to 30 ft costs a third of its distance (30 ft for 10 ft of movement), once on each of the creature's turns in
+  combat. A longer jump, or a second one that turn, is refused. The sheet shows the 30 ft.
+- **Nick** weapon mastery: after an Attack action attack with a Light weapon whose Nick mastery you have, you're asked
+  whether to make the Light extra attack now with another Light weapon you have equipped (you pick which). It's made
+  as part of the Attack action (your Bonus Action stays free), against the same target, without your ability
+  modifier to damage unless it's negative or you have Two-Weapon Fighting. Once per turn.
+- **Spiritual Weapon** (1.1.0): the spectral force has a 20 ft speed (flying, hovering), and its action is a plain
+  **Attack** (it was "Move and Attack"). As the Bonus Action on later turns, drag it up to 20 ft, then Attack.
+- **Moonbeam** (1.1.0): while it lasts you have a **Move Moonbeam** feature, added to your favorites. As a Magic
+  action on a later turn, click where the beam goes (up to 60 ft). A creature it moves into makes the Constitution
+  save. A creature now makes the beam's save **once per turn**: it used to roll two or three times for one move.
+- **Mordenkainen's Faithful Hound** (1.2.0): moving or dismissing the hound no longer opens the spell's cast dialog.
+  While the hound lasts you have a **Move Hound** feature in your favorites that just moves it. It goes away with the spell.
+- **Spell scrolls** cast their spell. A scroll from the website, such as "Spell Scroll: Healing Word", arrived as a
+  plain Spell Scroll that did nothing. **Mass Apply** remakes it from the spell (the CGA version when there is one) the
+  way dnd5e makes scrolls: it casts with the scroll's save DC and attack bonus, spends no slot, and is used up when
+  read. Its quantity and container are kept.
+- **Staffs** (Staff of Healing, Staff of Fire and the other spell staffs) are **weapons**: a Quarterstaff you can hit
+  with, with its **charges** (recovering at dawn) and an action for each spell it casts, spending charges and no slot.
+  A website import brought them in as equipment that only described the spells; **Mass Apply** now swaps them for the
+  CGA staff. (A matching website change exports staffs as weapons.)
+- **Guided Strike** (War Domain): the prompt shows the attack roll and that it missed, not the target's AC, and there
+  is no prompt on a natural 1.
+- **Warding Flare** (1.1.1, Light Domain) asks only when a **hostile** creature within 30 ft makes an attack roll,
+  before it's rolled. It also asks when the Warding Flare item has no uses set up yet (a website import before Mass
+  Apply), instead of staying silent. midi-qol's own reaction prompt for it is turned off, so there's no second prompt.
+- **Tactical Mind**: the GM's card is short: **Did Tactical Mind change it from a failure into a success?**, then
+  "Was: 9 (d20 + 2)" and "Now: 15 (+6 from Tactical Mind)".
+
 ## 0.59.3
 
 - **Withering Strike** (Undead Thralls) now adds its Necrotic damage when your Undead attacks with no target selected.
