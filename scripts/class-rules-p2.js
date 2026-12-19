@@ -183,7 +183,8 @@ Hooks.on("midi-qol.preAttackRollConfig", async (workflow) => {
     }
   } catch (err) { console.warn(`${MODULE_ID} | Restore Balance failed`, err); }
 });
-// Warding Flare (Light Domain): a hostile creature the cleric can see within 30 ft makes an attack roll (against anyone) ->
+// Warding Flare (Light Domain): a creature the cleric can see within 30 ft makes an attack roll, and it's hostile to the
+// cleric or it targets one of the cleric's allies (or the cleric) ->
 // Reaction + a use: Disadvantage on that roll, before it's rolled. Improved Warding Flare (6) also gives the attack's
 // target 2d6 + WIS Temporary Hit Points. midi's own reaction prompt only asks the attack's target, so the item's
 // reaction activity is kept out of midi's prompts (useCondition "false") and this rule asks for every case.
@@ -197,7 +198,9 @@ Hooks.on("midi-qol.preAttackRollConfig", async (workflow) => {
     if (atkDoc.hidden || atkDoc.actor?.statuses?.has("invisible")) return; // the cleric must see the attacker
     const targets = Array.from(workflow.targets ?? []).map(tokenOf).filter((t) => t?.actor);
     for (const c of scene.tokens) {
-      if (!c.actor || c === atkDoc || c.disposition * atkDoc.disposition >= 0 || !hasFeat(c.actor, "warding-flare") || !canReact(c.actor) || c.actor.statuses?.has("blinded")) continue;
+      const hostile = c.disposition * atkDoc.disposition < 0;
+      const allyTargeted = targets.some((t) => t === c || (t.disposition === c.disposition && t.disposition !== CONST.TOKEN_DISPOSITIONS.NEUTRAL));
+      if (!c.actor || c === atkDoc || (!hostile && !allyTargeted) || !hasFeat(c.actor, "warding-flare") || !canReact(c.actor) || c.actor.statuses?.has("blinded")) continue;
       const wf = featItem(c.actor, "warding-flare");
       const left = wf?.system?.uses?.max ? usesLeft(wf) : null; // no uses set up yet (Mass Apply not run): ask anyway
       if (left === 0 || edgeDistance(c, atkDoc, scene) > 30) continue;

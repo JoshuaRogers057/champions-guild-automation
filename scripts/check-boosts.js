@@ -9,9 +9,10 @@
 //  - clicking rolls the die and posts the new total. When the roll had a DC (a requested check), the module knows
 //    whether it now succeeds and spends the use only then. Otherwise the GM gets a short whispered card: "Did Tactical
 //    Mind change it from a failure into a success?", then "Was: 9 (d20 + 2)" and "Now: 15 (+6 from Tactical Mind)".
+//    The card is made on the GM's client, so only GMs see it (the author of a whisper always does).
 //    Yes spends the use, No spends nothing (gmConfirmSpend,
 //    reusable for any "spent only if it worked" feature).
-import { MODULE_ID, automated } from "./main.js";
+import { MODULE_ID, automated, cgaSocketOf } from "./main.js";
 import { classLevel, featItem, psionicItem, psionicDie } from "./class-rules.js";
 
 const WINDOW_MS = 30 * 60 * 1000;
@@ -111,14 +112,23 @@ async function useBoost(message, key) {
  * @param {boolean} [opts.short]          The question alone in bold (no "Title:" in front).
  * @param {string[]} [opts.lines]         Lines under the question (HTML), e.g. "Was: 9 (d20 + 2)".
  */
-export async function gmConfirmSpend(item, { title, question, cost = "a use", n = 1, short = false, lines = [] } = {}) {
+export async function gmConfirmSpend(item, opts = {}) {
+  if (!item) return null;
+  if (game.user.isGM) return gmConfirmHere(item.uuid, opts);
+  const socket = cgaSocketOf();
+  if (!socket || !game.users.activeGM) { ui.notifications.warn("Champions Guild Automation: no GM is online to confirm this."); return null; }
+  return socket.executeAsGM("cgaGmConfirm", item.uuid, opts);
+}
+Hooks.once("socketlib.ready", () => cgaSocketOf()?.register("cgaGmConfirm", gmConfirmHere));
+async function gmConfirmHere(itemUuid, { title, question, cost = "a use", n = 1, short = false, lines = [] } = {}) {
+  const item = await fromUuid(itemUuid);
   const gms = game.users.filter((u) => u.isGM).map((u) => u.id);
   if (!item || !gms.length) return null;
   const head = (short ? `<p><strong>${question}</strong></p>` : `<p><strong>${esc(title)}:</strong> ${question}</p>`)
     + (lines.length ? `<p>${lines.join("<br>")}</p>` : "");
   return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: item.actor }), whisper: gms,
     content: `${head}<div class="cga-gm-confirm" style="display:flex;gap:4px"><button type="button" data-cga-confirm="yes"><i class="fa-solid fa-check"></i> Yes (spend ${esc(cost)})</button><button type="button" data-cga-confirm="no"><i class="fa-solid fa-xmark"></i> No</button></div>`,
-    flags: { [MODULE_ID]: { gmConfirm: { itemUuid: item.uuid, n, cost, head, state: "open" } } } });
+    flags: { [MODULE_ID]: { gmConfirm: { itemUuid: item.uuid, n, cost, head, state: "open" } } } }).then((m) => m?.id ?? null);
 }
 
 function wireConfirm(message, html) {
