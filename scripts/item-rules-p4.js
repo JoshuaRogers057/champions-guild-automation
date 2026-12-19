@@ -6,7 +6,10 @@
 //  - Staff of Fire / Staff of Healing: the spells only while the staff is held (equipped) and attuned; Cure Wounds from
 //    the Staff of Healing always asks for the level (1-4, a charge per level); expending the last charge rolls a d20
 //    and on a 1 the staff is gone.
-import { MODULE_ID } from "./main.js";
+//  - Animated Shield: Animate Shield / End Animation (Bonus Actions). While animated (1 minute) the shield keeps its AC
+//    but leaves the hands free, so midi-qol's "no Two-Handed or off-hand attacks with a shield" rule lets them through.
+//    It ends early if the wielder is Incapacitated or dies, or stops holding (equipped) or attuning to the shield.
+import { MODULE_ID, isIncapacitated } from "./main.js";
 import { isMagicItem, attuned, say, chg, PASSIVES, ITEM_TOGGLES } from "./item-rules.js";
 
 // ------------------------------------------------------------------ Thunderous Greatclub
@@ -66,3 +69,94 @@ Hooks.on("dnd5e.postUseActivity", async (activity, usageConfig, results) => {
     say(actor, `<strong>${staff.name}</strong> ${LAST_CHARGE[src.key]}.`);
   } catch (err) { console.warn(`${MODULE_ID} | staff last charge failed`, err); }
 });
+
+// ------------------------------------------------------------------ Animated Shield
+const ANIMATED = "animatedShield"; // effect flag: the shield's item id
+const animatedEffect = (actor) => actor?.effects?.find((e) => e.getFlag?.(MODULE_ID, ANIMATED));
+const isAnimatedShield = (item) => item?.type === "equipment" && item.system.type?.value === "shield" && isMagicItem(item, "animated-shield");
+// The animated shield is the one giving the AC right now, and it's still animate.
+function handsFree(actor) {
+  const effect = animatedEffect(actor);
+  const shield = actor?.system?.attributes?.ac?.equippedShield;
+  return !!effect && isAnimatedShield(shield) && effect.getFlag(MODULE_ID, ANIMATED) === shield.id;
+}
+async function endAnimation(actor, why) {
+  const effect = animatedEffect(actor);
+  if (!effect) return;
+  const shield = actor.items.get(effect.getFlag(MODULE_ID, ANIMATED));
+  try { await effect.delete(); }
+  catch (err) { await MidiQOL.socket().executeAsGM("removeEffects", { actorUuid: actor.uuid, effects: [effect.id] }).catch(() => {}); }
+  say(actor, `<strong>${shield?.name ?? "Animated Shield"}</strong> stops hovering${why ? ` (${why})` : ""} and falls to the ground, or into a free hand.`);
+}
+
+Hooks.on("dnd5e.preUseActivity", (activity) => {
+  try {
+    const shield = activity?.item;
+    if (!isAnimatedShield(shield) || activity.name !== "Animate Shield") return;
+    const actor = shield.actor;
+    if (shield.system.equipped === false || !attuned(shield)) {
+      ui.notifications.warn(`${shield.name}: you must be holding the shield (equipped) and attuned to it to animate it.`);
+      return false;
+    }
+    if (isIncapacitated(actor)) { ui.notifications.warn(`${actor.name} is Incapacitated.`); return false; }
+    if (animatedEffect(actor)) { ui.notifications.info(`${shield.name} is already animated.`); return false; }
+  } catch (err) { console.warn(`${MODULE_ID} | Animated Shield check failed`, err); }
+});
+
+Hooks.on("dnd5e.postUseActivity", async (activity) => {
+  try {
+    const shield = activity?.item;
+    if (!isAnimatedShield(shield)) return;
+    const actor = shield.actor;
+    if (activity.name === "End Animation") return endAnimation(actor);
+    if (activity.name !== "Animate Shield" || animatedEffect(actor)) return;
+    const combat = game.combat;
+    await actor.createEmbeddedDocuments("ActiveEffect", [{
+      name: "Animated Shield", img: shield.img, origin: shield.uuid, transfer: false,
+      description: `${shield.name} hovers in your space and protects you as if you were wielding it, leaving your hands free.`,
+      duration: { seconds: 60, rounds: combat ? 10 : undefined, startTime: game.time.worldTime, startRound: combat?.round, startTurn: combat?.turn, combat: combat?.id },
+      flags: { [MODULE_ID]: { [ANIMATED]: shield.id } }
+    }]);
+    say(actor, `<strong>${shield.name}</strong> leaps into the air and hovers to protect ${actor.name}, leaving their hands free (1 minute).`);
+  } catch (err) { console.warn(`${MODULE_ID} | Animated Shield failed`, err); }
+});
+
+// midi-qol refuses a Two-Handed or off-hand attack while ac.shield > 0. With the shield animated, that check sees 0 (the
+// AC total is already worked out and stays the same); the real value comes back once the attack is rolled.
+const restoring = new Map(); // actor uuid -> hook id
+function freeHands(actor, mode) {
+  if (!["twoHanded", "offhand"].includes(mode) || !handsFree(actor)) return;
+  const ac = actor.system.attributes.ac;
+  if (!(ac.shield > 0)) return;
+  const value = ac.shield;
+  ac.shield = 0;
+  if (restoring.has(actor.uuid)) return;
+  const done = () => { Hooks.off("dnd5e.rollAttack", id); restoring.delete(actor.uuid); if (ac.shield === 0) ac.shield = value; };
+  const id = Hooks.on("dnd5e.rollAttack", (rolls, { subject } = {}) => { if (subject?.actor === actor) done(); });
+  restoring.set(actor.uuid, id);
+  setTimeout(() => restoring.get(actor.uuid) === id && done(), 5 * 60 * 1000);
+}
+Hooks.on("dnd5e.preRollAttack", (config) => {
+  try { freeHands(config?.subject?.actor, config?.attackMode); } catch (err) { console.warn(`${MODULE_ID} | Animated Shield hands failed`, err); }
+});
+Hooks.on("dnd5e.postAttackRollConfiguration", (rolls, config) => {
+  try { freeHands(config?.subject?.actor, rolls?.[0]?.options?.attackMode); } catch (err) { console.warn(`${MODULE_ID} | Animated Shield hands failed`, err); }
+});
+
+// It ends when the wielder is Incapacitated or dies, or lets go of the shield (unequips it, ends the attunement).
+function checkAnimated(actor, userId) {
+  if (userId !== game.user.id || !actor) return;
+  const effect = animatedEffect(actor);
+  if (!effect) return;
+  const shield = actor.items.get(effect.getFlag(MODULE_ID, ANIMATED));
+  if (!shield) return endAnimation(actor, "the shield is gone");
+  if (shield.system.equipped === false) return endAnimation(actor, "no longer held");
+  if (!attuned(shield)) return endAnimation(actor, "attunement ended");
+  if (actor.statuses?.has("dead") || isIncapacitated(actor)) return endAnimation(actor, `${actor.name} is ${actor.statuses?.has("dead") ? "dead" : "Incapacitated"}`);
+}
+const later = (actor, userId) => setTimeout(() => checkAnimated(actor, userId), 50);
+Hooks.on("createActiveEffect", (effect, options, userId) => later(effect.parent, userId));
+Hooks.on("updateActiveEffect", (effect, changes, options, userId) => later(effect.parent, userId));
+Hooks.on("updateItem", (item, changes, options, userId) => later(item.parent, userId));
+Hooks.on("deleteItem", (item, options, userId) => later(item.parent, userId));
+Hooks.on("updateActor", (actor, changes, options, userId) => later(actor, userId));
