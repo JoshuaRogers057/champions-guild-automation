@@ -267,8 +267,8 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.1",
-        "notes": "Champions Guild Automation: CON save when cast, then for any creature entering the beam or ending its turn there (once per turn). Move the beam by dragging its region."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: CON save when cast, then for a creature the beam moves into, that enters it or ends its turn there (once per turn). While it lasts you have a Move Moonbeam feature in your favorites: a Magic action on a later turn, click where the beam goes (up to 60 ft)."
       }
     }
   }

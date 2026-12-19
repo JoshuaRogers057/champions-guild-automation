@@ -7,8 +7,9 @@
 // spends the resource whether or not the check then succeeds. Most checks are rolled from the sheet without a DC, so:
 //  - the button shows on the check's card for the actor's owners and the GM, for 30 minutes after the roll, once each;
 //  - clicking rolls the die and posts the new total. When the roll had a DC (a requested check), the module knows
-//    whether it now succeeds and spends the use only then. Otherwise the GM gets a whispered card: "Did Tactical Mind
-//    turn <Name>'s <check> from a failure into a success?" Yes spends the use, No spends nothing (gmConfirmSpend,
+//    whether it now succeeds and spends the use only then. Otherwise the GM gets a short whispered card: "Did Tactical
+//    Mind change it from a failure into a success?", then "Was: 9 (d20 + 2)" and "Now: 15 (+6 from Tactical Mind)".
+//    Yes spends the use, No spends nothing (gmConfirmSpend,
 //    reusable for any "spent only if it worked" feature).
 import { MODULE_ID, automated } from "./main.js";
 import { classLevel, featItem, psionicItem, psionicDie } from "./class-rules.js";
@@ -90,8 +91,12 @@ async function useBoost(message, key) {
   await ChatMessage.create({ speaker: message.speaker, whisper: message.whisper ?? [], blind: !!message.blind,
     content: `<p><strong>${b.label}:</strong> ${esc(actor.name)} adds ${formula} (<strong>${r.total}</strong>) to the ${esc(name)}: new total <strong>${total}</strong>.</p><p>${outcome}</p>`,
     flags: { [MODULE_ID]: { boost: { of: message.id, key } } } });
-  if (dc === null) await gmConfirmSpend(pool, { title: b.label, cost: b.cost,
-    question: `Did ${b.label} turn ${esc(actor.name)}'s ${esc(name)} (now ${total}) from a failure into a success?` });
+  if (dc === null) {
+    const was = String(roll.formula ?? "").replace(/\b1d20\b/g, "d20").replace(/\s*\+\s*-\s*/g, " - ").trim();
+    await gmConfirmSpend(pool, { title: b.label, cost: b.cost, short: true,
+      question: `Did ${b.label} change it from a failure into a success?`,
+      lines: [`Was: ${Number(roll.total)}${was ? ` (${esc(was)})` : ""}`, `Now: ${total} (+${r.total} from ${b.label})`] });
+  }
 }
 
 /**
@@ -103,11 +108,14 @@ async function useBoost(message, key) {
  * @param {string} opts.question          The question (HTML; escape names yourself).
  * @param {string} [opts.cost]            What a Yes spends, e.g. "a Second Wind use".
  * @param {number} [opts.n=1]             Uses spent on Yes.
+ * @param {boolean} [opts.short]          The question alone in bold (no "Title:" in front).
+ * @param {string[]} [opts.lines]         Lines under the question (HTML), e.g. "Was: 9 (d20 + 2)".
  */
-export async function gmConfirmSpend(item, { title, question, cost = "a use", n = 1 } = {}) {
+export async function gmConfirmSpend(item, { title, question, cost = "a use", n = 1, short = false, lines = [] } = {}) {
   const gms = game.users.filter((u) => u.isGM).map((u) => u.id);
   if (!item || !gms.length) return null;
-  const head = `<p><strong>${esc(title)}:</strong> ${question}</p>`;
+  const head = (short ? `<p><strong>${question}</strong></p>` : `<p><strong>${esc(title)}:</strong> ${question}</p>`)
+    + (lines.length ? `<p>${lines.join("<br>")}</p>` : "");
   return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: item.actor }), whisper: gms,
     content: `${head}<div class="cga-gm-confirm" style="display:flex;gap:4px"><button type="button" data-cga-confirm="yes"><i class="fa-solid fa-check"></i> Yes (spend ${esc(cost)})</button><button type="button" data-cga-confirm="no"><i class="fa-solid fa-xmark"></i> No</button></div>`,
     flags: { [MODULE_ID]: { gmConfirm: { itemUuid: item.uuid, n, cost, head, state: "open" } } } });

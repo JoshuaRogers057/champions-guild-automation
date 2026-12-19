@@ -392,8 +392,8 @@
     },
     "cat": {
       "automation": {
-        "version": "1.1.0",
-        "notes": "Champions Guild Automation: no token. Click the hound's space (30 ft, in sight); its marker and bite reach show only to you and the GM. Start of your turn: it bites one enemy within 5 ft (you pick if several; DEX save or 4d8 Force). Move Hound (Magic action, later turns): click within 30 ft of it. Ends after 8 hours, on Dismiss Hound, or beyond 300 ft.",
+        "version": "1.2.0",
+        "notes": "Champions Guild Automation: no token. Click the hound's space (30 ft, in sight); its marker and bite reach show only to you and the GM. Start of your turn: it bites one enemy within 5 ft (you pick if several; DEX save or 4d8 Force). Move Hound (Magic action, later turns): click within 30 ft of it. Ends after 8 hours, on Dismiss Hound, or beyond 300 ft. While the hound lasts you have a Move Hound feature in your favorites (no cast dialog).",
         "aliases": [
           "mordenkainens-faithful-hound"
         ]

@@ -144,7 +144,15 @@
       "_id": "Esyd01OZ3NCv8gtp",
       "type": "base",
       "system": {
-        "changes": [],
+        "changes": [
+          {
+            "key": "system.attributes.movement.jump",
+            "value": "30",
+            "type": "upgrade",
+            "priority": 20,
+            "phase": "initial"
+          }
+        ],
         "magical": true
       },
       "description": "<p>Once on each of its turns until the spell ends, this creature can jump up to 30 feet by spending 10 feet of movement: use its <strong>Jump (30 ft)</strong> feature.</p>",
@@ -166,8 +174,8 @@
     },
     "cat": {
       "automation": {
-        "version": "1.1.0",
-        "notes": "Champions Guild Automation: each target (one more per slot level above 1) gets a Jump (30 ft) feature for the minute: once per turn, click a spot within 30 ft (movement walls block it), the token lands there and chat notes the 10 ft of movement spent."
+        "version": "1.2.0",
+        "notes": "Champions Guild Automation: each target gets a 30 ft jump speed for 1 minute. Move the token with the Jump movement action: a jump under the spell costs a third of the distance (30 ft for 10 ft of movement), is at most 30 ft, and in combat comes once on each of the creature’s turns."
       }
     },
     "midi-qol": {

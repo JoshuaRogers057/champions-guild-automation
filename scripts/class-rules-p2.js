@@ -126,14 +126,15 @@ Hooks.on("midi-qol.preCheckHits", async (workflow) => {
       }
     }
     // Guided Strike (War Domain): you or a creature within 30 ft misses -> Channel Divinity for +10
-    if (roll.total < ac && roll.total + 10 >= ac) {
+    const natural = Number(roll.dice?.[0]?.total ?? roll.terms?.[0]?.total ?? 0);
+    if (roll.total < ac && roll.total + 10 >= ac && natural !== 1) { // a natural 1 misses whatever is added
       for (const c of scene?.tokens ?? []) {
         if (!c.actor || !hasFeat(c.actor, "guided-strike") || isIncapacitated(c.actor) || !alive(c.actor)) continue;
         const self = c.actor === attacker;
         if (!self && (c.disposition !== atkDoc.disposition || edgeDistance(c, atkDoc, scene) > 30 || !reactionFree(c.actor))) continue;
         const cd = channelDivinity(c.actor);
         if (usesLeft(cd) <= 0) continue;
-        if (!(await askOwner(c.actor, `Guided Strike: ${c.name}`, `<p>${self ? "Your" : `${atkDoc.name}'s`} attack (${roll.total}) misses ${tDoc.name} (AC ${ac}). Spend Channel Divinity (${usesLeft(cd)} left)${self ? "" : " and your Reaction"} to add +10?</p>`))) continue;
+        if (!(await askOwner(c.actor, `Guided Strike: ${c.name}`, `<p>${self ? "Your" : `${atkDoc.name}'s`} attack roll of ${roll.total} misses ${tDoc.name}. Spend Channel Divinity (${usesLeft(cd)} left)${self ? "" : " and your Reaction"} to add +10?</p>`))) continue;
         await spendUse(cd);
         if (!self) await useReaction(c.actor);
         say(c.actor, `<strong>Guided Strike:</strong> +10 to ${atkDoc.name}'s attack.`);
@@ -182,7 +183,7 @@ Hooks.on("midi-qol.preAttackRollConfig", async (workflow) => {
     }
   } catch (err) { console.warn(`${MODULE_ID} | Restore Balance failed`, err); }
 });
-// Warding Flare (Light Domain): a creature the cleric can see within 30 ft makes an attack roll (against anyone) ->
+// Warding Flare (Light Domain): a hostile creature the cleric can see within 30 ft makes an attack roll (against anyone) ->
 // Reaction + a use: Disadvantage on that roll, before it's rolled. Improved Warding Flare (6) also gives the attack's
 // target 2d6 + WIS Temporary Hit Points. midi's own reaction prompt only asks the attack's target, so the item's
 // reaction activity is kept out of midi's prompts (useCondition "false") and this rule asks for every case.
@@ -196,14 +197,16 @@ Hooks.on("midi-qol.preAttackRollConfig", async (workflow) => {
     if (atkDoc.hidden || atkDoc.actor?.statuses?.has("invisible")) return; // the cleric must see the attacker
     const targets = Array.from(workflow.targets ?? []).map(tokenOf).filter((t) => t?.actor);
     for (const c of scene.tokens) {
-      if (!c.actor || c === atkDoc || c.disposition === atkDoc.disposition || !hasFeat(c.actor, "warding-flare") || !canReact(c.actor) || c.actor.statuses?.has("blinded")) continue;
+      if (!c.actor || c === atkDoc || c.disposition * atkDoc.disposition >= 0 || !hasFeat(c.actor, "warding-flare") || !canReact(c.actor) || c.actor.statuses?.has("blinded")) continue;
       const wf = featItem(c.actor, "warding-flare");
-      if (usesLeft(wf) <= 0 || edgeDistance(c, atkDoc, scene) > 30) continue;
+      const left = wf?.system?.uses?.max ? usesLeft(wf) : null; // no uses set up yet (Mass Apply not run): ask anyway
+      if (left === 0 || edgeDistance(c, atkDoc, scene) > 30) continue;
       const improved = hasFeat(c.actor, "improved-warding-flare");
       const friends = targets.filter((t) => t.disposition === c.disposition || t === c);
       const against = targets.length ? ` against <strong>${targets.map((t) => t.name).join(", ")}</strong>` : "";
-      if (!(await askOwner(c.actor, `Warding Flare: ${c.name}`, `<p><strong>${atkDoc.name}</strong> is making an attack roll${against}. Use your Reaction and Warding Flare (${usesLeft(wf)} left) to give it Disadvantage${improved && friends.length ? ` and give ${friends.length === 1 ? friends[0].name : "its target"} 2d6 + WIS Temporary Hit Points` : ""}?</p>`))) continue;
-      await spendUse(wf); await useReaction(c.actor);
+      if (!(await askOwner(c.actor, `Warding Flare: ${c.name}`, `<p><strong>${atkDoc.name}</strong> is making an attack roll${against}. Use your Reaction and Warding Flare${left === null ? "" : ` (${left} left)`} to give it Disadvantage${improved && friends.length ? ` and give ${friends.length === 1 ? friends[0].name : "its target"} 2d6 + WIS Temporary Hit Points` : ""}?</p>`))) continue;
+      if (left !== null) await spendUse(wf);
+      await useReaction(c.actor);
       tr.disadvantage?.add?.("warding-flare", "Warding Flare");
       say(c.actor, `<strong>Warding Flare:</strong> light flares before ${atkDoc.name}'s attack: it has Disadvantage.`);
       if (improved && friends.length) {

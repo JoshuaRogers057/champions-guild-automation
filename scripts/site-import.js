@@ -579,25 +579,37 @@ Hooks.on("preCreateItem", (item) => {
 // ------------------------------------------------------------------ items an earlier import left wrong
 //  - Bag of Holding / Heward's Handy Haversack as a plain wondrous item (Mass Apply can't change an item's type): it
 //    becomes the CGA container, keeping its name, text and what it holds.
+//  - A magic staff as equipment (the website sends a staff without weapon numbers that way): it becomes the CGA staff,
+//    a Quarterstaff with its charges and spells, keeping its name, text, equipped, attuned and charges used.
 //  - "Shield +2" (and +N armor) imported as the plain item without its +N: it gets the +N back.
+//  - A spell scroll that can't cast ("Spell Scroll: Healing Word" from the website is the plain Spell Scroll): it's made
+//    again from the spell (the CGA version when there is one, so its automation comes along) the way dnd5e makes a
+//    scroll: the spell's actions with the scroll's save DC and attack bonus for its level, one use, used up when read.
+//    Its name, quantity and container are kept.
 export async function repairItems(actor) {
   const done = [];
-  const containers = actor.items.filter((i) => i.type === "equipment" && CONTAINERS.has(i.system.identifier));
-  if (containers.length) {
+  const staff = (i) => /^staff-of-|^staff$/.test(i.system.identifier ?? "") || /^staff of /i.test(i.name);
+  const retype = actor.items.filter((i) => i.type === "equipment" && (CONTAINERS.has(i.system.identifier) || staff(i)));
+  if (retype.length) {
     const pack = game.packs.get(PACKS.cgaItems);
     const index = await pack?.getIndex({ fields: ["system.identifier"] });
     const create = [];
-    for (const item of containers) {
-      const entry = index?.find((e) => e.system?.identifier === item.system.identifier);
+    for (const item of retype) {
+      const ident = item.system.identifier || item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const entry = index?.find((e) => e.system?.identifier === ident && e.type !== item.type);
       if (!entry) continue;
       const data = (await pack.getDocument(entry._id)).toObject();
       const s = item.system;
       Object.assign(data.system, { description: s.description, quantity: s.quantity ?? 1, container: s.container ?? null });
       if (s.price?.value) data.system.price = s.price;
+      if (entry.type === "weapon") {
+        Object.assign(data.system, { equipped: !!s.equipped, attuned: !!s.attuned });
+        if (data.system.uses && s.uses?.spent) data.system.uses.spent = s.uses.spent;
+      }
       create.push({ ...data, _id: item.id, name: item.name, sort: item.sort, folder: item.folder?.id ?? null,
         flags: foundry.utils.mergeObject(data.flags ?? {}, { [MODULE_ID]: item.flags?.[MODULE_ID] ?? {}, cat: { automation: { source: MODULE_ID } } }),
         _stats: { ...(data._stats ?? {}), compendiumSource: entry.uuid ?? `Compendium.${PACKS.cgaItems}.Item.${entry._id}`, duplicateSource: null } });
-      done.push(`${item.name} is a container`);
+      done.push(entry.type === "weapon" ? `${item.name} is a staff (a Quarterstaff with its charges and spells)` : `${item.name} is a container`);
     }
     if (create.length) {
       await actor.deleteEmbeddedDocuments("Item", create.map((d) => d._id), { cgaSiteFill: true });
@@ -610,6 +622,7 @@ export async function repairItems(actor) {
     await actor.updateEmbeddedDocuments("Item", plus.map((i) => ({ _id: i.id, "system.armor.magicalBonus": /\+\s*([1-3])\s*$/.exec(i.name)[1] })), { cgaSiteFill: true });
     done.push(...plus.map((i) => `${i.name} has its +${/\+\s*([1-3])\s*$/.exec(i.name)[1]}`));
   }
+  done.push(...await repairScrolls(actor));
   // Psionic Power belongs to both the Psi Warrior and the Soulknife; CAT picks each one's own automation by the subclass
   // that grants it. One added by hand isn't linked to a subclass: link it to the character's psionic subclass.
   const psiSubs = actor.items.filter((i) => i.type === "subclass" && ["psi-warrior", "soulknife"].includes(i.identifier));
@@ -619,6 +632,44 @@ export async function repairItems(actor) {
       await actor.updateEmbeddedDocuments("Item", loose.map((i) => ({ _id: i.id, "flags.dnd5e.advancementOrigin": `${psiSubs[0].id}.cgaSiteImport0000` })), { cgaSiteFill: true });
       done.push(...loose.map((i) => `${i.name} linked to ${psiSubs[0].name}`));
     }
+  }
+  return done;
+}
+
+const SCROLL_NAME = /^(?:spell\s*scroll\s*[:\-–]\s*|scroll of\s+)(.+?)(?:\s*\((?:level\s*)?(\d)(?:st|nd|rd|th)?(?:[- ]level)?\))?$/i;
+async function scrollSpell(name) {
+  const slug = name.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  for (const [key, ident] of [[PACKS.cgaSpells, slug], [PACKS.cgaSpells, SRD_SPELLS[slug]], [PACKS.spells, SRD_SPELLS[slug] ?? slug]]) {
+    if (!ident) continue;
+    const pack = game.packs.get(key);
+    const index = await pack?.getIndex({ fields: ["system.identifier"] });
+    const e = index?.find((x) => x.system?.identifier === ident) ?? index?.find((x) => x.name.toLowerCase() === name.toLowerCase());
+    if (e) return pack.getDocument(e._id);
+  }
+  return null;
+}
+async function repairScrolls(actor) {
+  const done = [];
+  const Item5e = CONFIG.Item.documentClass;
+  const broken = actor.items.filter((i) => i.type === "consumable" && i.system.type?.value === "scroll" && !(i.system.activities?.size) && SCROLL_NAME.test(i.name)
+    && !/^scroll of (protection|titan summoning)/i.test(i.name));
+  for (const item of broken) {
+    try {
+      const [, spellName, lvl] = SCROLL_NAME.exec(item.name);
+      const spell = await scrollSpell(spellName.trim());
+      if (!spell) continue;
+      const level = Number(lvl ?? item.flags?.[MODULE_ID]?.site?.spellLevel ?? spell.system.level) || spell.system.level;
+      const data = await Item5e.createScrollFromSpell(spell, {}, { dialog: false, explanation: "reference", level: Math.max(level, spell.system.level) });
+      const obj = data?.toObject?.() ?? data;
+      if (!obj?.system?.activities || !Object.keys(obj.system.activities).length) continue;
+      Object.assign(obj, { _id: item.id, name: item.name, sort: item.sort, folder: item.folder?.id ?? null });
+      Object.assign(obj.system, { quantity: item.system.quantity ?? 1, container: item.system.container ?? null, identifier: `spell-scroll-${spell.system.identifier || spellName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` });
+      if (item.system.price?.value) obj.system.price = item.system.price;
+      obj.flags = foundry.utils.mergeObject(obj.flags ?? {}, { [MODULE_ID]: item.flags?.[MODULE_ID] ?? {} });
+      await actor.deleteEmbeddedDocuments("Item", [item.id], { cgaSiteFill: true });
+      await actor.createEmbeddedDocuments("Item", [obj], { keepId: true, cgaSiteFill: true });
+      done.push(`${item.name} casts ${spell.name}`);
+    } catch (err) { console.warn(`${MODULE_ID} | couldn't remake ${item.name}`, err); }
   }
   return done;
 }

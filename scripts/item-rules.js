@@ -80,14 +80,17 @@ export function hasPart(item, number, denomination, type, extraOnly = false) {
 Hooks.on("midi-qol.DamageRollComplete", async (workflow) => {
   try {
     const item = workflow?.item;
-    if (!item || !workflow.activity?.attack || !workflow.hitTargets?.size) return;
+    // With no target selected, rolling damage means the table called it a hit: the bonus is added unless it depends on
+    // what the target is (a when(target) that reads its argument, like Holy Avenger's Fiends and Undead).
+    const untargeted = !workflow.targets?.size;
+    if (!item || !workflow.activity?.attack || (!workflow.hitTargets?.size && !untargeted)) return;
     // A rule matches the attacking item by identifier, or by its own match(workflow) (e.g. an effect on the attacker).
     // It adds { formula, type } when when(target) holds for a creature hit, or whatever its async bonus(workflow) returns.
     for (const rule of ON_HIT) {
       if (rule.match ? !rule.match(workflow) : (!isMagicItem(item, rule.ident) || !attuned(item))) continue;
       if (rule.builtIn?.(item, workflow)) continue;
       const parts = rule.bonus ? ((await rule.bonus(workflow, item)) ?? [])
-        : Array.from(workflow.hitTargets).some((t) => rule.when(tokenOf(t).actor, workflow)) ? [{ formula: rule.formula, type: rule.type }] : [];
+        : (untargeted ? rule.when.length === 0 : Array.from(workflow.hitTargets).some((t) => rule.when(tokenOf(t).actor, workflow))) ? [{ formula: rule.formula, type: rule.type }] : [];
       for (const p of parts) {
         const type = typeof p.type === "function" ? p.type(workflow) : p.type;
         const roll = await new CONFIG.Dice.DamageRoll(p.formula, item.getRollData(), { type, types: [type], flavor: `${p.label ?? rule.label} (${type})`, isCritical: p.crit ?? !!workflow.isCritical }).evaluate();

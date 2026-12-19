@@ -471,6 +471,8 @@ Hooks.on("midi-qol.RollComplete", async (workflow) => {
     if (isMagicItem(item, "sword-of-life-stealing") && attuned(item) && targets.some((t) => !hasType(t.actor, "construct") && !hasType(t.actor, "undead"))) {
       if (Number(actor.system.attributes.hp.temp ?? 0) < 15) { await gmUpdateActor(actor, { "system.attributes.hp.temp": 15 }); say(actor, `<strong>Sword of Life Stealing:</strong> ${actor.name} gains 15 Temporary Hit Points.`); }
     }
+    if (isSharpness(item) && attuned(item) && !workflow.targets?.size)
+      say(actor, `<strong>Sword of Sharpness:</strong> a 20 on the d20 - the creature hit gains 1 Exhaustion level (no target was selected, so apply it to them).`);
     if (isSharpness(item) && attuned(item)) for (const t of targets) {
       const lvl = Number(t.actor.system.attributes?.exhaustion ?? 0);
       if (lvl < 6) { await gmUpdateActor(t.actor, { "system.attributes.exhaustion": lvl + 1 }); say(t.actor, `<strong>Sword of Sharpness:</strong> ${t.name} gains 1 Exhaustion level.`); }

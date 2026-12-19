@@ -215,7 +215,7 @@
       "effectActivation": false,
       "rollAttackPerTarget": "default",
       "itemCondition": "",
-      "reactionCondition": "",
+      "reactionCondition": "false",
       "effectCondition": "",
       "otherCondition": "",
       "AoETargetType": "any",
@@ -276,7 +276,7 @@
     },
     "cat": {
       "automation": {
-        "version": "1.1.0",
+        "version": "1.1.1",
         "notes": "Champions Guild Automation: module rule prompts the Light cleric (Reaction + a use) when a creature they can see within 30 ft makes an attack roll against anyone; Disadvantage is added before the roll. Improved Warding Flare adds the temp HP and Short Rest recovery. Using the item by hand just spends the use and Reaction."
       },
       "macros": {

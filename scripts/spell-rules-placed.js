@@ -15,15 +15,19 @@
 // Mordenkainen's Faithful Hound (2024): no token. The hound's space is kept on the spell's effect on the caster and is
 //  drawn (a marker and its 5-ft bite reach) only for the caster's owners and the GM.
 //  - Cast: click an unoccupied space in sight within 30 ft. "Move Hound" (Magic action, a later turn of yours): click a
-//    space within 30 ft of the hound; moving it doesn't make it bite. "Dismiss Hound" ends it.
+//    space within 30 ft of the hound; moving it doesn't make it bite. While the hound lasts the caster has a "Move Hound"
+//    feature in their favorites that does just that (no cast dialog). "Dismiss Hound" ends it.
 //  - At the start of each of the caster's turns the hound bites one enemy within 5 ft of it (the caster picks when there
 //    are several): DEX save against the caster's spell save DC or 4d8 Force. No opportunity attacks.
 //  - Ends after 8 hours, when dismissed, or when the caster and the hound are more than 300 ft apart.
-// Jump (2024): each target gets a "Jump (30 ft)" feature while the spell lasts. Once on each of its turns, click a spot
-//  within 30 ft (walls that block movement block the jump); the token lands there and chat notes the 10 ft of movement.
+// Jump (2024): each target gets a 30 ft jump speed while the spell lasts (the spell's effect). Moving the token with the
+//  Jump movement action (token HUD or ruler) measures against it, and a jump under the spell costs a third of the
+//  distance (30 ft for 10 ft of movement). A jump is at most 30 ft, and in combat one jump on each of the creature's own
+//  turns; a longer or second one is stopped with a message.
 import { MODULE_ID, askChoice, edgeDistance, turnKey, cgaSocketOf, gmRollSave } from "./main.js";
 import { isGM, say } from "./item-rules.js";
-import { pickSpotHere, pickPointHere, teleportTo } from "./teleport.js";
+import { pickPointHere } from "./teleport.js";
+import { grantControl, registerControl } from "./spell-controls.js";
 
 const esc = (s) => foundry.utils.escapeHTML?.(String(s ?? "")) ?? String(s ?? "");
 const flagsOf = (doc) => doc?.flags?.[MODULE_ID] ?? {};
@@ -515,6 +519,27 @@ async function houndTooFar(effect, casterTokenDoc) {
   return true;
 }
 
+async function moveHound(caster, label) {
+  const e = houndEffects(caster).sort((a, b) => (b._stats?.createdTime ?? 0) - (a._stats?.createdTime ?? 0))[0];
+  if (!e) return void ui.notifications.warn(`${label}: there is no hound to move.`);
+  const f = flagsOf(e);
+  if (game.combat?.started) {
+    if (game.combat.combatant?.actor?.uuid !== caster.uuid && game.combat.combatant?.actorId !== caster.id) return void ui.notifications.warn(`${label}: you can move the hound only on your turn.`);
+    if (f.houndCast === turnKey()) return void ui.notifications.warn(`${label}: you can move the hound on your later turns, not the turn you cast it.`);
+  }
+  if (f.houndPos.sceneId !== canvas.scene?.id) return void ui.notifications.warn(`${label}: view the scene the hound is on to move it.`);
+  const spot = await pickPointHere({ from: houndCentre(canvas.scene, f.houndPos), feet: 30, label, verb: "Move the hound", unoccupied: true });
+  if (!spot) return;
+  await e.update({ [`flags.${MODULE_ID}.houndPos`]: { x: spot.x, y: spot.y, sceneId: canvas.scene.id } });
+  const tok = caster.getActiveTokens?.(false, true)?.find((t) => t.parent === canvas.scene);
+  if (tok) await houndTooFar(e, tok);
+}
+registerControl("move-hound", (item) => moveHound(item.actor, "Faithful Hound"));
+// Moving or dismissing the hound isn't a casting: no cast dialog for those two.
+Hooks.on("dnd5e.preUseActivity", (activity, usage, dialog) => {
+  if (activity?.item?.type === "spell" && [HOUND.move, HOUND.dismiss].includes(activity.id) && dialog) dialog.configure = false;
+});
+
 async function faithfulHoundMacro(pass, wf) {
   const caster = wf?.actor, spell = wf?.item, act = wf?.activity;
   if (!caster || !spell || !act) return;
@@ -532,21 +557,8 @@ async function faithfulHoundMacro(pass, wf) {
   }
   if (kind === "move") {
     if (pass !== "preItemRoll") return;
-    const e = mine[0];
-    if (!e) { ui.notifications.warn(`${label}: there is no hound to move.`); return false; }
-    const f = flagsOf(e);
-    if (game.combat?.started) {
-      if (game.combat.combatant?.actor?.uuid !== caster.uuid && game.combat.combatant?.actorId !== caster.id) {
-        ui.notifications.warn(`${label}: you can move the hound only on your turn.`); return false;
-      }
-      if (f.houndCast === turnKey()) { ui.notifications.warn(`${label}: you can move the hound on your later turns, not the turn you cast it.`); return false; }
-    }
-    if (f.houndPos.sceneId !== canvas.scene?.id) { ui.notifications.warn(`${label}: view the scene the hound is on to move it.`); return false; }
-    const spot = await pickPointHere({ from: houndCentre(canvas.scene, f.houndPos), feet: 30, label, verb: "Move the hound", unoccupied: true });
-    if (!spot) return false;
-    await e.update({ [`flags.${MODULE_ID}.houndPos`]: { x: spot.x, y: spot.y, sceneId: canvas.scene.id } });
-    if (tok && await houndTooFar(e, tok.document)) return;
-    return;
+    await moveHound(caster, label);
+    return false; // moving the hound is not a casting
   }
   // Cast
   if (pass === "preItemRoll") {
@@ -568,8 +580,10 @@ async function faithfulHoundMacro(pass, wf) {
   if (!spot) { await fresh.delete().catch(() => {}); return; }
   const level = Number(wf.castData?.castLevel ?? wf.spellLevel ?? spell.system.level) || 4;
   await fresh.update({ [`flags.${MODULE_ID}`]: { houndPos: spot, houndCast: turnKey(), houndItem: spell.id, houndLevel: level } });
+  await grantControl(caster, { key: "move-hound", name: "Move Hound", img: spell.img, activation: "action", condition: "Magic action on a later turn", effect: fresh,
+    description: "<p>From your <em>Mordenkainen's Faithful Hound</em>: as a Magic action on a later turn, move the hound up to 30 feet (click its new space). Moving it doesn't make it bite. This goes away when the spell ends.</p>" });
   ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: caster }), whisper: game.users.filter((u) => u.isGM || caster.testUserPermission(u, "OWNER")).map((u) => u.id),
-    content: `<p><strong>${esc(label)}:</strong> the hound is conjured (only you and the GM see its marker). At the start of each of your turns it bites one enemy within 5 ft of it. Move it with <em>Move Hound</em> on a later turn.</p>` });
+    content: `<p><strong>${esc(label)}:</strong> the hound is conjured (only you and the GM see its marker). At the start of each of your turns it bites one enemy within 5 ft of it. Move it with <em>Move Hound</em> (in your favorites) on a later turn.</p>` });
 }
 
 // The hound's marker and bite reach: drawn only for the caster's owners and the GM.
@@ -667,61 +681,69 @@ async function houndBite(effect, caster, target) {
 }
 
 // ================================================================== Jump
-const JUMP_IMG = "icons/creatures/mammals/deer-movement-leap-green.webp";
-const jumpItemData = (effect) => ({
-  name: "Jump (30 ft)", type: "feat", img: JUMP_IMG,
-  system: {
-    description: { value: "<p>From the <em>Jump</em> spell: once on each of your turns, jump up to 30 feet by spending 10 feet of movement. Click where you land; walls that block movement block the jump. It goes away when the spell ends.</p>" },
-    type: { value: "", subtype: "" }, source: { custom: "Champions Guild Automation", rules: "2024" },
-    activities: { cgaJumpActivity1: { _id: "cgaJumpActivity1", type: "utility", name: "Jump (30 ft)", img: JUMP_IMG,
-      activation: { type: "special", value: null, condition: "Once on each of your turns; costs 10 ft of movement" },
-      consumption: { targets: [], scaling: { allowed: false } }, range: { units: "ft", value: "30" },
-      target: { affects: { type: "self" } }, duration: { units: "inst" } } }
-  },
-  flags: { [MODULE_ID]: { jumpEffect: effect.id } }
-});
 async function jumpGrant(wf) {
   const spell = wf?.item;
   for (const t of Array.from(wf?.targets ?? [])) {
     const actor = (t.document ?? t)?.actor;
-    if (!actor) continue;
-    const effect = actor.effects.filter((e) => flagsOf(e).jump && !e.disabled)
-      .sort((a, b) => (b._stats?.createdTime ?? 0) - (a._stats?.createdTime ?? 0))[0];
-    if (!effect) continue;
-    const stale = actor.items.filter((i) => flagsOf(i).jumpEffect && !actor.effects.get(flagsOf(i).jumpEffect)).map((i) => i.id);
-    if (stale.length) await actorItems(actor, "delete", stale);
-    if (actor.items.some((i) => flagsOf(i).jumpEffect === effect.id)) continue;
-    await actorItems(actor, "create", [jumpItemData(effect)]);
+    const old = actor?.items.filter((i) => flagsOf(i).jumpEffect).map((i) => i.id) ?? [];
+    if (old.length) await actorItems(actor, "delete", old);
   }
   const names = Array.from(wf?.targets ?? []).map((t) => (t.document ?? t)?.name).filter(Boolean);
-  if (names.length && spell) say(wf.actor, `<strong>${esc(spell.name)}:</strong> ${esc(names.join(", "))} can jump up to 30 ft once on each of their turns for 1 minute (their <em>Jump (30 ft)</em> feature).`);
+  if (names.length && spell) say(wf.actor, `<strong>${esc(spell.name)}:</strong> ${esc(names.join(", "))} ${names.length > 1 ? "have" : "has"} a 30 ft jump speed for 1 minute: once on each of their turns, move with the <em>Jump</em> movement action to jump up to 30 ft for 10 ft of movement.`);
 }
-async function doJump(item) {
-  const actor = item.actor;
-  const effect = actor?.effects.get(flagsOf(item).jumpEffect);
-  if (!effect || effect.disabled || effect.duration?.expired) {
-    ui.notifications.warn("Jump: the spell has ended.");
-    if (actor?.isOwner) await item.delete().catch(() => {});
-    return;
-  }
-  if (game.combat?.started) {
-    const c = game.combat.combatant;
-    if (c?.actor?.uuid !== actor.uuid && c?.actorId !== actor.id) return void ui.notifications.warn("Jump: only on your own turn.");
-    if (flagsOf(item).jumpTurn === turnKey()) return void ui.notifications.warn("Jump: you've already jumped this turn.");
-  }
-  const tokenDoc = actor.getActiveTokens?.(false, true)?.find((t) => t.parent === canvas.scene) ?? actor.getActiveTokens?.(false, true)?.[0];
-  if (!tokenDoc) return void ui.notifications.warn("Jump: no token of yours on the scene.");
-  const pos = await pickSpotHere(tokenDoc, 30, "Jump", "move", "Jump");
-  if (!pos) return;
-  await teleportTo(tokenDoc, pos);
-  if (game.combat?.started) await item.setFlag(MODULE_ID, "jumpTurn", turnKey()).catch(() => {});
-  say(actor, `<strong>Jump:</strong> ${esc(tokenDoc.name)} jumps up to 30 ft, spending 10 ft of movement.`);
-}
-Hooks.on("dnd5e.preUseActivity", (activity) => {
-  const item = activity?.item;
-  if (!flagsOf(item).jumpEffect) return;
-  doJump(item).catch((err) => console.warn(`${MODULE_ID} | Jump failed`, err));
-  return false;
+// The spell's creatures: their Jump moves cost a third (30 ft for 10 ft of movement).
+const jumpOn = (actor) => !!actor?.effects?.some((e) => flagsOf(e).jump && !e.disabled && !e.duration?.expired);
+// dnd5e works the jump speed out from Strength (in prepareMovement, after every effect), so the spell's 30 ft is set
+// after that. The cost of a Jump move is a third, on the token's own movement cost function (midi-qol replaces the Jump
+// action's cost function at "ready", so a wrap there doesn't last).
+Hooks.once("setup", () => {
+  if (!globalThis.libWrapper) return console.warn(`${MODULE_ID} | libWrapper missing: Jump's 30 ft won't show`);
+  libWrapper.register(MODULE_ID, "dnd5e.dataModels.actor.AttributesFields.prepareMovement", function (wrapped, ...args) {
+    const out = wrapped(...args);
+    try {
+      const speeds = this.attributes?.movement?.speeds;
+      if (speeds && jumpOn(this.parent)) speeds.jump = Math.max(Number(speeds.jump) || 0, 30);
+    } catch (err) { /* keep dnd5e's number */ }
+    return out;
+  }, "WRAPPER");
+});
+Hooks.once("setup", () => {
+  if (!globalThis.libWrapper) return;
+  libWrapper.register(MODULE_ID, "CONFIG.Token.objectClass.prototype._getMovementCostFunction", function (wrapped, ...args) {
+    const cost = wrapped(...args);
+    if (typeof cost !== "function" || !jumpOn(this.document?.actor)) return cost;
+    // a jump clears what's under it: a third of the distance, whatever the ground
+    return (from, to, distance, segment) => {
+      const c = cost(from, to, distance, segment);
+      return segment?.action === "jump" && Number.isFinite(c) ? distance / 3 : c;
+    };
+  }, "WRAPPER");
+});
+// Prepared before their effects counted on load: creatures under the spell get their 30 ft jump speed again.
+Hooks.once("ready", () => {
+  const actors = new Set([...game.actors, ...game.scenes.contents.flatMap((sc) => sc.tokens.filter((t) => !t.actorLink && t.actor).map((t) => t.actor))]);
+  for (const a of actors) if (jumpOn(a)) { a.reset(); a.sheet?.rendered && a.sheet.render(); }
+});
+// A jump is up to 30 ft, once on each of the creature's own turns in combat.
+Hooks.on("preUpdateToken", (doc, changes, options) => {
+  try {
+    const m = options?.movement?.[doc.id];
+    if (!m?.waypoints?.some((w) => w.action === "jump") || !jumpOn(doc.actor) || doc.parent !== canvas.scene) return;
+    let prev = { x: doc.x, y: doc.y }, longest = 0, run = 0;
+    for (const w of m.waypoints) {
+      const next = { x: w.x ?? prev.x, y: w.y ?? prev.y };
+      if (w.action === "jump") { run += canvas.grid.measurePath([prev, next]).distance; longest = Math.max(longest, run); }
+      else run = 0;
+      prev = next;
+    }
+    if (longest > 30 + 0.01) { ui.notifications.warn(`Jump: a jump is up to 30 ft (this one is ${Math.round(longest)} ft).`); return false; }
+    const effect = doc.actor.effects.find((e) => flagsOf(e).jump && !e.disabled);
+    const c = game.combat?.started ? game.combat.combatant : null;
+    if (c && (c.actor?.uuid === doc.actor.uuid || c.tokenId === doc.id)) {
+      if (flagsOf(effect).jumpTurn === turnKey()) { ui.notifications.warn("Jump: you've already jumped this turn."); return false; }
+      if (effect?.isOwner) effect.setFlag(MODULE_ID, "jumpTurn", turnKey()).catch(() => {});
+    }
+  } catch (err) { console.warn(`${MODULE_ID} | Jump move check failed`, err); }
 });
 // The spell ends: its Jump features go.
 async function dropJumpItems(effect) {
