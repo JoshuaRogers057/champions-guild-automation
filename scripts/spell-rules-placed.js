@@ -36,14 +36,14 @@ const objOf = (t) => (t instanceof foundry.canvas.placeables.Token ? t : t?.obje
 // ------------------------------------------------------------------ GM helpers (players can't create walls)
 async function sceneDocsHere(sceneId, action, type, payload) {
   const scene = game.scenes.get(sceneId);
-  if (!scene || !["Drawing", "Wall"].includes(type)) return null;
+  if (!scene || !["Drawing", "Wall", "Region"].includes(type)) return null;
   if (action === "create") return (await scene.createEmbeddedDocuments(type, payload)).map((d) => d.id);
   const coll = scene.getEmbeddedCollection(type);
   const ids = (payload ?? []).filter((id) => coll.has(id));
   if (ids.length) await scene.deleteEmbeddedDocuments(type, ids);
   return true;
 }
-async function sceneDocs(scene, action, type, payload) {
+export async function sceneDocs(scene, action, type, payload) {
   if (game.user.isGM) return sceneDocsHere(scene.id, action, type, payload);
   const socket = cgaSocketOf();
   if (!socket || !game.users.activeGM) { ui.notifications.warn("Champions Guild Automation: a GM must be online for this."); return null; }
@@ -68,17 +68,17 @@ Hooks.once("socketlib.ready", () => {
 });
 
 // Run a spell's hidden activity on one creature as the active GM (the same way the summon auras do).
-async function runActivity(activity, tokenDoc, level) {
-  const usage = { midiOptions: { targetUuids: [tokenDoc.uuid], workflowOptions: { targetConfirmation: "none" } },
+export async function runActivity(activity, tokenDoc, level) {
+  const usage = { midiOptions: { targetUuids: [tokenDoc].flat().map((t) => t.uuid), workflowOptions: { targetConfirmation: "none" } },
     consume: { spellSlot: false, resources: false }, concentration: { begin: false, end: null }, create: { measuredTemplate: false } };
   if (level) usage.spell = { slot: `spell${level}` };
   return MidiQOL.completeActivityUse(activity, usage, { configure: false }, {});
 }
-const alive = (tokenDoc) => !!tokenDoc?.actor && !tokenDoc.hidden && Number(tokenDoc.actor.system.attributes?.hp?.value ?? 1) > 0;
+export const alive = (tokenDoc) => !!tokenDoc?.actor && !tokenDoc.hidden && Number(tokenDoc.actor.system.attributes?.hp?.value ?? 1) > 0;
 
 // ================================================================== Geometry (canvas pixels)
 const dist = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
-const footprint = (scene, tokenDoc, pos = tokenDoc) => {
+export const footprint = (scene, tokenDoc, pos = tokenDoc) => {
   const g = scene.grid.size, e = g * 0.1; // a little inset: touching an edge isn't being in it
   return { x: pos.x + e, y: pos.y + e, w: Math.max(1, (pos.width ?? tokenDoc.width) * g - 2 * e), h: Math.max(1, (pos.height ?? tokenDoc.height) * g - 2 * e) };
 };
@@ -101,7 +101,7 @@ function overlaps(P, Q) {
   }
   return true;
 }
-const nearDist = (c, r) => Math.hypot(c.x - Math.max(r.x, Math.min(c.x, r.x + r.w)), c.y - Math.max(r.y, Math.min(c.y, r.y + r.h)));
+export const nearDist = (c, r) => Math.hypot(c.x - Math.max(r.x, Math.min(c.x, r.x + r.w)), c.y - Math.max(r.y, Math.min(c.y, r.y + r.h)));
 const farDist = (c, r) => Math.max(...rectPoly(r).map((p) => dist(c, p)));
 
 // ================================================================== Wall of Fire
@@ -343,7 +343,7 @@ function wallDocuments(w, px, gridSize, flags, label) {
   return { drawings, walls: walls.filter((d) => d.c[0] !== d.c[2] || d.c[1] !== d.c[3]) };
 }
 
-function findConcentration(actor, item) {
+export function findConcentration(actor, item) {
   const conc = (e) => e.statuses?.has?.(CONFIG.specialStatusEffects?.CONCENTRATING ?? "concentrating") && !e.disabled;
   try { const e = MidiQOL.getConcentrationEffect?.(actor, item); if (e) return e; } catch (err) { /* older midi */ }
   return actor.effects.filter((e) => conc(e) && (e.flags?.dnd5e?.item?.id === item?.id || String(e.name ?? "").includes(item?.name ?? "\u0000")))

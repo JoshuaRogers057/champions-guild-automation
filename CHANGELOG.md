@@ -3,6 +3,56 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.60.5
+
+- **Wall of Force** (2.0.0) really is a wall now. Before, it only put a template down.
+  - **Placing it.** Casting asks for the form: a **dome** or **globe** (10 or 5 ft radius), an **upright wall** (up to 100 ft
+    long and 10 ft high, 50 by 20, 30 by 30, 20 by 50 or 10 by 100) or a **level sheet** clicked together from up to ten
+    10-ft panels, each sharing an edge with another. Then click it into place, starting within 120 ft. You can set its
+    elevation. Cancelling spends nothing.
+  - **Creatures in the way** are pushed to the side the caster picks.
+  - **It blocks movement**, at its own height: a flyer can pass over it. A dome's roof, a globe's roof and floor and a level
+    sheet stop going up or down. Sight and light pass, because the wall is Invisible. Teleporting past it works.
+  - **It blocks attacks, spells and touch**, whatever midi-qol's wall settings are. A target wholly behind it is refused
+    before an action or a slot is spent. Areas miss the creatures it shields. Shots over or around it still work.
+  - **Disintegrate** can be aimed at it and destroys it. Damage and **Dispel Magic** (1.0.1) don't affect it.
+  - A wall made by a player's character is drawn for everyone. One made by the GM's creature is drawn for the GM only, until
+    an attack or spell runs into it.
+  - It goes when Concentration ends. Copies already on characters work without Mass Apply, but ask one extra question first.
+- **Counterspell** (1.0.1) asks when it should: a creature on the other side starts casting a spell with Verbal, Somatic or
+  Material components, within 60 ft and in sight. It no longer comes up when you're hit by an attack.
+  - Only creatures that could cast it are asked: prepared (or from a feature, such as a Mage's Protective Magic), a level 3+
+    slot or use left, a Reaction left, not Incapacitated. The prompt closes by itself after 30 seconds.
+  - A failed Constitution save stops the spell before anything happens. The action is wasted, the spell slot isn't. Uses of an
+    item or a monster's feature are. Concentration on an earlier spell stays. A Counterspell can itself be countered.
+  - Players aren't told which spell it is; the GM is. A spell cast from a magic item needs no components, so nobody is asked
+    (a scroll still needs its Verbal and Somatic parts). Works without Mass Apply.
+- **Misty Step** and every other teleport keep the token facing the way it was. Copies from the system's own compendium now
+  ask for the place too, instead of only leaving a Teleport button in chat.
+- **Cloud's Jaunt** (Goliath) teleports: click a space within 30 ft. It also works from a text-only "Giant Ancestry" feature
+  with Cloud picked.
+- **Symbol** (2.0.0) is rebuilt.
+  - **Inscribe Glyph** asks for the effect and what sets it off, then click its place. Only the caster and the GM see it.
+  - **Setting it off:** the GM is asked when a creature steps on it. The GM and the caster can also do it from the chat card,
+    or the caster with **Set Off Glyph** on the spell.
+  - Every creature within 60 ft saves at once, and for 10 minutes so does each one that enters or ends its turn there, once
+    per turn. Walls stop it. The area is marked on the map; no light is added.
+  - **Discord** now gives Disadvantage on attack rolls and ability checks. **Sleep** ends when the creature takes damage.
+    **Fear** counts while the glyph is in sight, and chat reminds the creature to move 30 ft away each turn.
+  - Shaking a sleeper awake, and dispelling or breaking the glyph, stay by hand (delete the effect or the drawing).
+  - A copy already on a character gets the new version by itself when its glyph is set off, or with Mass Apply.
+- **Pact of the Blade** (Warlock; 2.0.0) is rebuilt. Before, it only gave a card to drop a weapon on.
+  - Using it asks what to bond with: any Simple or Martial Melee weapon, **conjured** into the inventory and equipped, or a
+    **magic weapon** the Warlock carries. A new bond ends the old one, and a conjured weapon disappears.
+  - The weapon's own attack uses **Charisma** when that's better than Strength or Dexterity, with proficiency. It used to be a
+    second attack on the weapon, with the character's main spellcasting ability.
+  - Each hit asks for the damage type: the weapon's own, Necrotic, Psychic or Radiant. Or pick one to use every time. Using
+    the feature again can change that or end the bond, without a Bonus Action.
+  - The bond ends when the Warlock dies. Leaving the weapon more than 5 ft away for a minute stays by hand (End the bond).
+  - Works without Mass Apply. Weapons bonded before keep working; bond again to drop their extra "Spellcasting Attack".
+- **Eldritch Smite** and **Lifedrinker** (1.2.0; Mass Apply) only work with the pact weapon now, not any weapon. Eldritch Smite
+  asks whether to knock the target Prone.
+
 ## 0.60.4
 
 - **Invoke Duplicity** (Trickery Cleric; 2.0.0) is rebuilt on the 2024 rules:

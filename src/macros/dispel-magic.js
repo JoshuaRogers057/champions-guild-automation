@@ -15,7 +15,9 @@ const levelOf = (e) => {
 for (const t of Array.from(wf.targets ?? [])) {
   const actor = t.actor;
   if (!actor) continue;
-  const spells = Array.from(actor.effects).filter((e) => !e.transfer && levelOf(e) > 0);
+  // Dispel Magic can't end a Wall of Force, so not its caster's Concentration on it either.
+  const force = (e) => (game.scenes.get(t.scene?.id ?? canvas.scene?.id)?.drawings ?? []).some((d) => d.flags?.["champions-guild-automation"]?.wallOfForce?.conc === e.uuid);
+  const spells = Array.from(actor.effects).filter((e) => !e.transfer && levelOf(e) > 0 && !force(e));
   if (!spells.length) {
     ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: wf.actor }), content: `<p><strong>Dispel Magic:</strong> no spell effects found on ${t.name}.</p>` });
     continue;

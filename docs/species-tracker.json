@@ -368,7 +368,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "Checked in v0.28.0 - the activity spends a use; move your token for the teleport",
+   "note": "Teleport by clicking a space within 30 ft for a use (scripts/teleport.js); also from a text-only Giant Ancestry with Cloud picked",
    "identifier": "clouds-jaunt"
   },
   {

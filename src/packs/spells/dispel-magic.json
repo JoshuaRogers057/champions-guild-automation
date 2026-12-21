@@ -128,7 +128,7 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: target a creature: spell effects on it of the slot's level or lower end; for higher ones you roll your spellcasting ability (DC 10 + its level)."
       }
     },

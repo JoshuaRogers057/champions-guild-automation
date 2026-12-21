@@ -2,7 +2,7 @@
   "name": "Counterspell",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Reaction when you see a creature within 60 ft casting a spell: target it. It makes a CON save; on a failure its spell dissipates and the action used to cast it is wasted (a slot isn't spent).</p>",
+      "value": "<p><em>Champions Guild Automation:</em> You're asked when an enemy you can see within 60 ft casts a spell with components. It makes a Constitution save. On a failure its spell dissipates and the action used to cast it is wasted, but not the spell slot.</p>",
       "chat": ""
     },
     "source": {
@@ -129,8 +129,8 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: Reaction: target the creature casting; it makes a CON save, and on a failure the spell fails (the DM cancels it)."
+        "version": "1.0.1",
+        "notes": "Champions Guild Automation: asked when an enemy in sight within 60 ft casts a spell with components (not when hit by an attack). On a failed CON save the spell is stopped, its action wasted and its slot kept."
       }
     }
   }

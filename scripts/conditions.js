@@ -101,6 +101,12 @@ export function attackModifiers(attacker, target, { ability } = {}) {
   return { advantage, disadvantage };
 }
 function fearInSight(token) {
+  // Fear of a place, not of a creature (Symbol's glyph): it has to be in sight too. The plain condition
+  // that comes with a spell's effect has no origin and says nothing about where the fear comes from.
+  const places = token.actor.effects.filter((e) => !e.disabled && e.statuses?.has("frightened") && e.origin).map((e) => e.flags?.[MODULE_ID]?.fearPoint ?? null);
+  if (places.length && places.every(Boolean)) return places.some((p) => {
+    try { return p.sceneId !== token.parent.id || !CONFIG.Canvas.polygonBackends.sight.testCollision(token.getCenterPoint?.() ?? token.object.center, p, { type: "sight", mode: "any" }); } catch (err) { return true; }
+  });
   const by = conditionSources(token.actor, "frightened", token.parent);
   return !by.length || by.some((s) => inLineOfSight(token, s));
 }

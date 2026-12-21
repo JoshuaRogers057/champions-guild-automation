@@ -2,7 +2,7 @@
   "name": "Symbol",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Inscribe a glyph with a trigger and one effect: Death (10d10 Necrotic, CON save for half), Discord, Fear, Pain, Sleep or Stunning (each a save). When it triggers, use that effect's activity on the creatures within 60 ft.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> <strong>Inscribe Glyph</strong> asks for the effect and the trigger, then click the glyph's place. Only you and the GM see it. The GM is asked when a creature steps on it, and can set it off from chat; you can with <strong>Set Off Glyph</strong>. Once set off, every creature within 60 ft makes the save, and for 10 minutes so does each one that enters that area or ends its turn there (once per turn).</p>",
       "chat": ""
     },
     "source": {
@@ -93,18 +93,18 @@
           "template": {
             "contiguous": false,
             "units": "ft",
-            "type": "circle",
-            "size": "1",
+            "type": "",
+            "size": "",
             "count": ""
           },
           "affects": {
             "choice": false,
-            "count": "1",
-            "type": "object",
+            "count": "",
+            "type": "",
             "special": ""
           },
           "override": true,
-          "prompt": true
+          "prompt": false
         },
         "uses": {
           "spent": 0,
@@ -127,10 +127,10 @@
         "name": "Death",
         "_id": "oCs1sUAtUAQJwxPU",
         "activation": {
-          "type": "",
+          "type": "special",
           "value": null,
           "override": true,
-          "condition": ""
+          "condition": "The glyph is set off"
         },
         "consumption": {
           "scaling": {
@@ -149,23 +149,27 @@
         },
         "effects": [],
         "range": {
-          "override": false
+          "override": true,
+          "units": "any",
+          "value": null,
+          "special": ""
         },
         "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "creature",
+            "count": "",
+            "choice": false,
+            "special": ""
+          },
           "template": {
             "contiguous": false,
             "units": "ft",
-            "type": "sphere",
-            "size": "60",
+            "type": "",
+            "size": "",
             "count": ""
-          },
-          "affects": {
-            "choice": false,
-            "count": "",
-            "type": "creature"
-          },
-          "override": true,
-          "prompt": true
+          }
         },
         "uses": {
           "spent": 0,
@@ -201,17 +205,22 @@
           }
         },
         "img": "",
-        "appliedEffects": []
+        "appliedEffects": [],
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "identifier": "symbolDeath"
+        }
       },
       "DHsotF5GdSA4Nrpz": {
         "type": "save",
         "name": "Discord",
         "_id": "DHsotF5GdSA4Nrpz",
         "activation": {
-          "type": "",
+          "type": "special",
           "value": null,
           "override": true,
-          "condition": ""
+          "condition": "The glyph is set off"
         },
         "consumption": {
           "scaling": {
@@ -231,28 +240,32 @@
         },
         "effects": [
           {
-            "_id": "YAwLt85sPQpUCIBI"
+            "_id": "YAwLt85sPQpUCIBI",
+            "onSave": false
           }
         ],
         "range": {
-          "override": false
+          "override": true,
+          "units": "any",
+          "value": null,
+          "special": ""
         },
         "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "creature",
+            "count": "",
+            "choice": false,
+            "special": ""
+          },
           "template": {
             "contiguous": false,
             "units": "ft",
-            "type": "sphere",
-            "size": "60",
+            "type": "",
+            "size": "",
             "count": ""
-          },
-          "affects": {
-            "choice": false,
-            "count": "",
-            "type": "creature",
-            "special": ""
-          },
-          "override": true,
-          "prompt": true
+          }
         },
         "uses": {
           "spent": 0,
@@ -274,17 +287,22 @@
         "img": "",
         "appliedEffects": [
           "YAwLt85sPQpUCIBI"
-        ]
+        ],
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "identifier": "symbolDiscord"
+        }
       },
       "7mW8h9xFzr7NNsrr": {
         "type": "save",
         "name": "Fear",
         "_id": "7mW8h9xFzr7NNsrr",
         "activation": {
-          "type": "",
+          "type": "special",
           "value": null,
           "override": true,
-          "condition": ""
+          "condition": "The glyph is set off"
         },
         "consumption": {
           "scaling": {
@@ -304,28 +322,32 @@
         },
         "effects": [
           {
-            "_id": "C5k5nGmPclTf9tZn"
+            "_id": "C5k5nGmPclTf9tZn",
+            "onSave": false
           }
         ],
         "range": {
-          "override": false
+          "override": true,
+          "units": "any",
+          "value": null,
+          "special": ""
         },
         "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "creature",
+            "count": "",
+            "choice": false,
+            "special": ""
+          },
           "template": {
             "contiguous": false,
             "units": "ft",
-            "type": "sphere",
-            "size": "60",
+            "type": "",
+            "size": "",
             "count": ""
-          },
-          "affects": {
-            "choice": false,
-            "count": "",
-            "type": "creature",
-            "special": ""
-          },
-          "override": true,
-          "prompt": true
+          }
         },
         "uses": {
           "spent": 0,
@@ -347,16 +369,21 @@
         "img": "",
         "appliedEffects": [
           "C5k5nGmPclTf9tZn"
-        ]
+        ],
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "identifier": "symbolFear"
+        }
       },
       "doNUpTnMIKmfuCIa": {
         "type": "save",
         "_id": "doNUpTnMIKmfuCIa",
         "activation": {
-          "type": "",
+          "type": "special",
           "value": null,
           "override": true,
-          "condition": ""
+          "condition": "The glyph is set off"
         },
         "consumption": {
           "scaling": {
@@ -375,28 +402,32 @@
         },
         "effects": [
           {
-            "_id": "D8tOj85XIpMRp3Yl"
+            "_id": "D8tOj85XIpMRp3Yl",
+            "onSave": false
           }
         ],
         "range": {
-          "override": false
+          "override": true,
+          "units": "any",
+          "value": null,
+          "special": ""
         },
         "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "creature",
+            "count": "",
+            "choice": false,
+            "special": ""
+          },
           "template": {
             "contiguous": false,
             "units": "ft",
-            "type": "sphere",
-            "size": "60",
+            "type": "",
+            "size": "",
             "count": ""
-          },
-          "affects": {
-            "choice": false,
-            "count": "",
-            "type": "creature",
-            "special": ""
-          },
-          "override": true,
-          "prompt": true
+          }
         },
         "uses": {
           "spent": 0,
@@ -419,17 +450,22 @@
         "img": "",
         "appliedEffects": [
           "D8tOj85XIpMRp3Yl"
-        ]
+        ],
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "identifier": "symbolPain"
+        }
       },
       "a2n9gGZMabXdO8Sp": {
         "type": "save",
         "name": "Sleep",
         "_id": "a2n9gGZMabXdO8Sp",
         "activation": {
-          "type": "",
+          "type": "special",
           "value": null,
           "override": true,
-          "condition": ""
+          "condition": "The glyph is set off"
         },
         "consumption": {
           "scaling": {
@@ -449,28 +485,32 @@
         },
         "effects": [
           {
-            "_id": "A1VA7t5gB7ODNsr6"
+            "_id": "A1VA7t5gB7ODNsr6",
+            "onSave": false
           }
         ],
         "range": {
-          "override": false
+          "override": true,
+          "units": "any",
+          "value": null,
+          "special": ""
         },
         "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "creature",
+            "count": "",
+            "choice": false,
+            "special": ""
+          },
           "template": {
             "contiguous": false,
             "units": "ft",
-            "type": "sphere",
-            "size": "60",
+            "type": "",
+            "size": "",
             "count": ""
-          },
-          "affects": {
-            "choice": false,
-            "count": "",
-            "type": "creature",
-            "special": ""
-          },
-          "override": true,
-          "prompt": true
+          }
         },
         "uses": {
           "spent": 0,
@@ -492,17 +532,22 @@
         "img": "",
         "appliedEffects": [
           "A1VA7t5gB7ODNsr6"
-        ]
+        ],
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "identifier": "symbolSleep"
+        }
       },
       "4TPw3B0RROokuGNg": {
         "type": "save",
         "name": "Stunning",
         "_id": "4TPw3B0RROokuGNg",
         "activation": {
-          "type": "",
+          "type": "special",
           "value": null,
           "override": true,
-          "condition": ""
+          "condition": "The glyph is set off"
         },
         "consumption": {
           "scaling": {
@@ -522,28 +567,32 @@
         },
         "effects": [
           {
-            "_id": "zZerWADc4a5rGJ9r"
+            "_id": "zZerWADc4a5rGJ9r",
+            "onSave": false
           }
         ],
         "range": {
-          "override": false
+          "override": true,
+          "units": "any",
+          "value": null,
+          "special": ""
         },
         "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "creature",
+            "count": "",
+            "choice": false,
+            "special": ""
+          },
           "template": {
             "contiguous": false,
             "units": "ft",
-            "type": "sphere",
-            "size": "60",
+            "type": "",
+            "size": "",
             "count": ""
-          },
-          "affects": {
-            "choice": false,
-            "count": "",
-            "type": "creature",
-            "special": ""
-          },
-          "override": true,
-          "prompt": true
+          }
         },
         "uses": {
           "spent": 0,
@@ -565,7 +614,75 @@
         "img": "",
         "appliedEffects": [
           "zZerWADc4a5rGJ9r"
-        ]
+        ],
+        "midiProperties": {
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "identifier": "symbolStunning"
+        }
+      },
+      "cgaSymbolSetOff0": {
+        "type": "utility",
+        "name": "Set Off Glyph",
+        "_id": "cgaSymbolSetOff0",
+        "activation": {
+          "type": "special",
+          "value": null,
+          "override": true,
+          "condition": "The glyph's trigger happens"
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "range": {
+          "override": true,
+          "units": "any",
+          "value": null,
+          "special": ""
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "affects": {
+            "type": "",
+            "count": "",
+            "choice": false,
+            "special": ""
+          },
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "count": ""
+          }
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "sort": 1,
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "img": ""
       }
     },
     "identifier": "symbol",
@@ -576,14 +693,33 @@
   "img": "icons/magic/symbols/rune-sigil-green-purple.webp",
   "effects": [
     {
-      "name": "Arguing",
+      "name": "Arguing (Symbol)",
       "img": "icons/skills/wounds/injury-face-impact-orange.webp",
       "origin": "Compendium.dnd5e.spells24.Item.phbsplSymbol0000",
       "transfer": false,
       "_id": "YAwLt85sPQpUCIBI",
       "type": "base",
       "system": {
-        "changes": [],
+        "changes": [
+          {
+            "key": "flags.midi-qol.disadvantage.attack.all",
+            "value": "1",
+            "priority": 20,
+            "type": "custom",
+            "phase": "initial",
+            "_id": "cgaChgSymbol0001",
+            "conditions": "{}"
+          },
+          {
+            "key": "flags.midi-qol.disadvantage.check.all",
+            "value": "1",
+            "priority": 20,
+            "type": "custom",
+            "phase": "initial",
+            "_id": "cgaChgSymbol0002",
+            "conditions": "{}"
+          }
+        ],
         "magical": true
       },
       "disabled": false,
@@ -597,13 +733,18 @@
       "tint": "#ffffff",
       "statuses": [],
       "sort": 0,
-      "flags": {},
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        }
+      },
       "start": null,
       "showIcon": 1,
       "folder": null
     },
     {
-      "name": "Frightened",
+      "name": "Frightened (Symbol)",
       "img": "systems/dnd5e/icons/svg/statuses/frightened.svg",
       "origin": "Compendium.dnd5e.spells24.Item.phbsplSymbol0000",
       "transfer": false,
@@ -620,19 +761,24 @@
         "expiry": "turnStart",
         "expired": false
       },
-      "description": "<p>While Frightened, the target must move at least 30 feet away from the glyph on each of its turns, if able.</p>",
+      "description": "<p>The target has the Frightened condition. On each of its turns it must move at least 30 feet away from the glyph, if able.</p>",
       "tint": "#ffffff",
       "statuses": [
         "frightened"
       ],
       "sort": 0,
-      "flags": {},
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        }
+      },
       "showIcon": 2,
       "start": null,
       "folder": null
     },
     {
-      "name": "Incapacitated",
+      "name": "Incapacitated (Symbol)",
       "img": "systems/dnd5e/icons/svg/statuses/incapacitated.svg",
       "origin": "Compendium.dnd5e.spells24.Item.phbsplSymbol0000",
       "transfer": false,
@@ -655,13 +801,18 @@
         "incapacitated"
       ],
       "sort": 0,
-      "flags": {},
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        }
+      },
       "showIcon": 2,
       "start": null,
       "folder": null
     },
     {
-      "name": "Sleeping",
+      "name": "Sleeping (Symbol)",
       "img": "systems/dnd5e/icons/svg/statuses/unconscious.svg",
       "origin": "Compendium.dnd5e.spells24.Item.phbsplSymbol0000",
       "transfer": false,
@@ -678,19 +829,27 @@
         "expiry": "turnStart",
         "expired": false
       },
-      "description": "<p>A creature awakens if it takes damage or if someone takes an action to shake it awake.</p>",
+      "description": "<p>The target has the Unconscious condition. It awakens if it takes damage or if someone takes an action to shake it awake (then delete this effect).</p>",
       "tint": "#ffffff",
       "statuses": [
         "unconscious"
       ],
       "sort": 0,
-      "flags": {},
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        },
+        "champions-guild-automation": {
+          "symbolSleep": true
+        }
+      },
       "showIcon": 2,
       "start": null,
       "folder": null
     },
     {
-      "name": "Stunned",
+      "name": "Stunned (Symbol)",
       "img": "systems/dnd5e/icons/svg/statuses/stunned.svg",
       "origin": "Compendium.dnd5e.spells24.Item.phbsplSymbol0000",
       "transfer": false,
@@ -713,7 +872,12 @@
         "stunned"
       ],
       "sort": 0,
-      "flags": {},
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "specialDuration": []
+        }
+      },
       "showIcon": 2,
       "start": null,
       "folder": null
@@ -728,8 +892,8 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: inscribe the glyph, then use the matching effect activity (Death, Discord, Fear, Pain, Sleep or Stunning) on creatures that trigger it."
+        "version": "2.0.0",
+        "notes": "Champions Guild Automation: Inscribe Glyph asks for the effect, the trigger and the place. Set off (the GM's prompt, the chat button or Set Off Glyph), it lasts 10 minutes: every creature within 60 ft saves at once, then each that enters or ends its turn there, once per turn. All six effects are applied."
       }
     }
   }

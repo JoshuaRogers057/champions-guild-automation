@@ -6048,7 +6048,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "Weapon-hit prompt: spend a pact slot for (1 + level)d8 Force + Prone.",
+   "note": "Prompt when the pact weapon hits, once per turn: spend a Pact Magic slot for (1 + level)d8 Force, Prone optional.",
    "identifier": "eldritch-smite"
   },
   {
@@ -6136,7 +6136,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "Once per turn +1d6 (type choice) and an optional Hit Die heal.",
+   "note": "Once per turn when the pact weapon hits: +1d6 (type choice) and an optional Hit Die heal.",
    "identifier": "lifedrinker"
   },
   {
@@ -6202,7 +6202,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium pact weapon enchant (CHA attacks, damage type)",
+   "note": "CGA item 2.0.0 (scripts/pact-blade.js): conjure a melee weapon or bond with a carried magic weapon; its own attack uses Charisma when better, damage type asked or fixed; a new bond or death ends the old one",
    "identifier": "pact-of-the-blade"
   },
   {

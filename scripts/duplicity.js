@@ -40,6 +40,12 @@ function onScene(scene) {
   return Array.from(shown.values()).filter((e) => live(e) && spaceOf(e).sceneId === scene?.id);
 }
 
+/** The middle of the actor's illusion on this scene (a spell can come from there), or null. */
+export function illusionCentre(actor, scene) {
+  const e = shown.size ? onScene(scene).find((x) => x.parent.uuid === actor?.uuid) : null;
+  return e ? centreOf(spaceOf(e), scene) : null;
+}
+
 // ------------------------------------------------------------------ Using the feature
 const channelDivinity = (actor) => {
   const all = ["channel-divinity-cleric", "channel-divinity"].map((i) => featItem(actor, i)).filter(Boolean);

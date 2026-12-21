@@ -5,7 +5,7 @@
   "img": "icons/skills/melee/strike-axe-energy-pink.webp",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Weapon-hit prompt: spend a pact slot for (1 + level)d8 Force + Prone.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> Prompt when your pact weapon hits, once per turn: spend a Pact Magic slot for (1 + level)d8 Force, and Prone if you want (Huge or smaller).</p>",
       "chat": ""
     },
     "source": {
@@ -111,8 +111,8 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.1.0",
-        "notes": "Champions Guild Automation: Weapon-hit prompt: spend a pact slot for (1 + level)d8 Force + Prone."
+        "version": "1.2.0",
+        "notes": "Champions Guild Automation: Prompt when your pact weapon hits, once per turn: spend a Pact Magic slot for (1 + level)d8 Force, and Prone if you want (Huge or smaller)."
       }
     }
   },

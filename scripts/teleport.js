@@ -255,6 +255,56 @@ export async function teleportByClick(actorOrToken, feet, label = "Teleport", { 
   return "moved";
 }
 
+// A teleport doesn't turn the token: midi-qol faces it along the line it travelled (its moveToken turns by default, and
+// so does a planned blink with Foundry's "auto-rotate" setting on). Ordinary movement still follows that setting.
+Hooks.on("preMoveToken", (doc, movement) => {
+  try {
+    const steps = movement?.passed?.waypoints ?? [];
+    if (movement?.autoRotate && steps.length && steps.every((w) => CONFIG.Token.movement.actions[w.action]?.teleport)) movement.autoRotate = false;
+  } catch (err) { console.warn(`${MODULE_ID} | couldn't keep a teleporting token's facing`, err); }
+});
+
+// Misty Step and Cloud's Jaunt that never got this module's copy (a character filled in from the website before Mass
+// Apply, or dragged in from dnd5e's compendium) only put a Teleport button in chat, after the use was spent.
+const SELF_TELEPORTS = new Set(["misty-step", "clouds-jaunt"]);
+Hooks.on("dnd5e.preUseActivity", (activity) => {
+  const own = activity?.midiTeleport;
+  if (activity?.type !== "teleport" || !own || own.movers !== "default" || !SELF_TELEPORTS.has(activity.item?.system?.identifier)) return;
+  Object.assign(own, { movers: "caster", plan: "auto", blocked: "refuse", requireSight: true });
+});
+
+// A Cloud Goliath's sheet can also have only the text: "Giant Ancestry" (with Cloud picked) or a Cloud's Jaunt with
+// nothing to use. Using one of those is using Cloud's Jaunt.
+const JAUNT = "clouds-jaunt", JAUNT_UUID = `Compendium.${MODULE_ID}.cga-features.Item.cgaFeaCloudJaunt`;
+const plain = (s) => String(s ?? "").toLowerCase().replace(/['’‘]/g, "");
+const isJaunt = (i) => i?.type === "feat" && (String(i.system.identifier ?? "").startsWith(JAUNT) || plain(i.name).includes("clouds jaunt"));
+function cloudAncestry(item) {
+  if (item?.type !== "feat" || !/giants? ancestry/.test(plain(item.name))) return false;
+  if (/cloud/.test(plain(item.name))) return true;
+  const race = item.actor.items.find((i) => i.type === "race");
+  const picked = [item, race].map((i) => i?.flags?.[MODULE_ID]?.site?.choice ?? /<strong>Chosen:<\/strong>\s*([^<]+)/i.exec(i?.system.description?.value ?? "")?.[1]);
+  return picked.some((p) => /^\s*cloud/i.test(p ?? "")) || item.actor.items.some((i) => isJaunt(i) && i.system.activities?.size);
+}
+async function useJaunt(item) {
+  const actor = item.actor;
+  let jaunt = actor.items.find((i) => isJaunt(i) && i.system.activities?.size);
+  if (!jaunt) {
+    const source = (await fromUuid(JAUNT_UUID))?.toObject();
+    if (!source) return void ui.notifications.warn("Cloud's Jaunt: the compendium copy is missing.");
+    const { activities, uses, identifier } = source.system;
+    const empty = actor.items.find((i) => isJaunt(i));
+    if (empty) await empty.update({ "system.activities": activities, "system.uses": uses, "system.identifier": identifier });
+    else { delete source._id; await actor.createEmbeddedDocuments("Item", [source]); }
+    jaunt = actor.items.find((i) => isJaunt(i) && i.system.activities?.size);
+  }
+  return jaunt?.use({}, {}, {});
+}
+Hooks.on("dnd5e.preDisplayCard", (item) => {
+  if (!item?.actor?.isOwner || item.system.activities?.size || !(isJaunt(item) || cloudAncestry(item))) return;
+  useJaunt(item).catch((err) => console.warn(`${MODULE_ID} | Cloud's Jaunt failed`, err));
+  return false;
+});
+
 // midi-qol's Teleport activity, caster only: pick the spot by click and give it to midi as the destination.
 Hooks.on("midi-qol.preTeleport", async (workflow, config) => {
   try {

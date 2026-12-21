@@ -23,6 +23,15 @@ const item = (identifier) => actor.items.find((i) => i.system?.identifier === id
 const has = (identifier) => !!item(identifier);
 const left = (it) => Number(it?.system?.uses?.value ?? 0);
 const spend = async (it, n = 1) => it && it.update({ "system.uses.spent": Number(it.system.uses.spent ?? 0) + n });
+// Pact of the Blade: the weapon carries the bond's enchantment (scripts/pact-blade.js, or dnd5e's own). A Warlock without
+// that feature on the sheet can use any weapon, as before.
+const isPactWeapon = (tell = false) => {
+  if (!isWeapon) return false;
+  const isBond = (e) => e.type === "enchantment" && !e.disabled && (e.flags?.["champions-guild-automation"]?.pactBlade || e.flags?.dnd5e?.enchantmentProfile === "QElum2XYhYUYQ5l2");
+  if (!has("pact-of-the-blade") || usedItem.effects?.some(isBond)) return true;
+  if (tell && !actor.items.some((i) => i.type === "weapon" && i.effects.some(isBond))) ui.notifications.info(`${feat.name}: ${usedItem.name} isn't your pact weapon. Use Pact of the Blade to conjure or bond with one.`);
+  return false;
+};
 const isUnarmed = (it) => it?.system?.identifier === "unarmed-strike" || /unarmed strike/i.test(it?.name ?? "");
 const monkWeapon = (it) => isUnarmed(it) || (it?.type === "weapon" && (it.system.type?.value === "simpleM" || (it.system.type?.value === "martialM" && it.system.properties?.has("lgt"))));
 const attackAbility = () => activity?.ability ?? usedItem?.system?.abilityMod ?? "";
@@ -542,28 +551,30 @@ switch (id) {
   // ======================================================================= Warlock
   case "eldritch-smite": {
     if (pass === "DamageBonus") {
-      if (!isWeapon || !activity?.attack || usedThisTurn() || !firstCall(pass)) return;
+      if (!isPactWeapon(true) || !activity?.attack || usedThisTurn() || !firstCall(pass)) return;
       const pact = actor.system.spells?.pact;
       if (!(Number(pact?.value ?? 0) > 0)) return;
       const t = hitTokens().find((x) => x.actor && x !== me);
       if (!t) return;
       const lv = Number(pact.level ?? 1);
-      if (!(await confirm("Eldritch Smite", `<p>Spend a Pact Magic slot (${pact.value} left) for ${1 + lv}d8 Force damage? A Huge or smaller target is also knocked Prone.</p>`))) return;
+      const canFall = sizeRank(t.actor) <= Number(CONFIG.DND5E.actorSizes?.huge?.numerical ?? 4);
+      const how = await choose("Eldritch Smite", `<p>Spend a Pact Magic slot (${pact.value} left) for ${1 + lv}d8 Force damage?</p>`, [
+        ...(canFall ? [{ action: "prone", label: "Smite and knock Prone", default: true }] : []), { action: "smite", label: canFall ? "Smite only" : "Smite", default: !canFall }, { action: "no", label: "No" }]);
+      if (how !== "prone" && how !== "smite") return;
       await markUsed();
       await actor.update({ "system.spells.pact.value": Number(pact.value) - 1 });
-      wf.cgaSmite = t.document.uuid;
+      if (how === "prone") wf.cgaSmite = t.document.uuid;
       return { damageRoll: `${1 + lv}d8`, damageType: "force", flavor: "Eldritch Smite" };
     }
     if (pass === "postActiveEffects" && wf?.cgaSmite && firstCall("smite-prone")) {
       const t = canvas.tokens.placeables.find((p) => p.document.uuid === wf.cgaSmite);
-      if (t?.actor && sizeRank(t.actor) <= Number(CONFIG.DND5E.actorSizes?.huge?.numerical ?? 4))
-        await MidiQOL.socket().executeAsGM("toggleStatusEffect", { actorUuid: t.actor.uuid, statusId: "prone", options: { active: true } });
+      if (t?.actor) await MidiQOL.socket().executeAsGM("toggleStatusEffect", { actorUuid: t.actor.uuid, statusId: "prone", options: { active: true } });
     }
     return;
   }
   case "lifedrinker": {
     if (pass === "DamageBonus") {
-      if (!isWeapon || !activity?.attack || usedThisTurn() || !hitTokens().length || !firstCall(pass)) return;
+      if (!isPactWeapon() || !activity?.attack || usedThisTurn() || !hitTokens().length || !firstCall(pass)) return;
       await markUsed();
       wf.cgaLifedrinker = true;
       const type = await pickType(["necrotic", "psychic", "radiant"], "Lifedrinker");

@@ -553,7 +553,7 @@ Warlock|Eldritch Invocation||Ascendant Step|SRD|done|3|CGA item (Mass Apply) sin
 Warlock|Eldritch Invocation||Devil’s Sight|SRD|done|1|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium darkvision 120 (sees magical darkness)
 Warlock|Eldritch Invocation||Devouring Blade|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: Extra attack
 Warlock|Eldritch Invocation||Eldritch Mind|SRD|done|1|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium Advantage on concentration
-Warlock|Eldritch Invocation||Eldritch Smite|SRD|done|2|Weapon-hit prompt: spend a pact slot for (1 + level)d8 Force + Prone.
+Warlock|Eldritch Invocation||Eldritch Smite|SRD|done|2|Prompt when the pact weapon hits, once per turn: spend a Pact Magic slot for (1 + level)d8 Force, Prone optional.
 Warlock|Eldritch Invocation||Eldritch Spear|SRD|done|2|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium range enchant
 Warlock|Eldritch Invocation||Fiendish Vigor|SRD|done|2|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium max temp HP
 Warlock|Eldritch Invocation||Gaze of Two Minds|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: Manual
@@ -561,13 +561,13 @@ Warlock|Eldritch Invocation||Gift of the Depths|SRD|done|3|CGA item (Mass Apply)
 Warlock|Eldritch Invocation||Gift of the Protectors|SRD|done|3|Reminder; apply the 1 HP by hand.
 Warlock|Eldritch Invocation||Investment of the Chain Master|SRD|done|2|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium familiar options
 Warlock|Eldritch Invocation||Lessons of the First Ones|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: Sheet/advancement or manual
-Warlock|Eldritch Invocation||Lifedrinker|SRD|done|2|Once per turn +1d6 (type choice) and an optional Hit Die heal.
+Warlock|Eldritch Invocation||Lifedrinker|SRD|done|2|Once per turn when the pact weapon hits: +1d6 (type choice) and an optional Hit Die heal.
 Warlock|Eldritch Invocation||Mask of Many Faces|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium
 Warlock|Eldritch Invocation||Master of Myriad Forms|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium
 Warlock|Eldritch Invocation||Misty Visions|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium
 Warlock|Eldritch Invocation||One with Shadows|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium
 Warlock|Eldritch Invocation||Otherworldly Leap|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium
-Warlock|Eldritch Invocation||Pact of the Blade|SRD|done|1|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium pact weapon enchant (CHA attacks, damage type)
+Warlock|Eldritch Invocation||Pact of the Blade|SRD|done|1|CGA item 2.0.0 (scripts/pact-blade.js): conjure a melee weapon or bond with a carried magic weapon; its own attack uses Charisma when better, damage type asked or fixed; a new bond or death ends the old one
 Warlock|Eldritch Invocation||Pact of the Chain|SRD|done|1|Fixed copy: Find Familiar without a spell slot (the compendium version tried to spend a resource that doesn't exist).
 Warlock|Eldritch Invocation||Pact of the Tome|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: Sheet/advancement or manual
 Warlock|Eldritch Invocation||Repelling Blast|SRD|done|1|Repelling Blast toggle

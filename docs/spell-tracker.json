@@ -1487,7 +1487,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "Teleport",
+   "note": "Teleport by clicking a space; the token keeps its facing",
    "aka": null,
    "identifier": "misty-step"
   },
@@ -1857,7 +1857,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "Reaction; the target caster makes a CON save",
+   "note": "CGA item 1.0.1 (scripts/counterspell.js): asked when an enemy in sight within 60 ft casts a spell with components, never on being hit; a failed CON save stops the spell and keeps the slot",
    "aka": null,
    "identifier": "counterspell"
   },
@@ -3307,7 +3307,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)",
+   "note": "CGA item 2.0.0 (scripts/wall-of-force.js): dome, globe, upright wall or level sheet clicked into place; stops movement, attacks, spells and areas at its own height; pushes creatures it cuts; Disintegrate destroys it",
    "aka": null,
    "identifier": "wall-of-force"
   },
@@ -3957,7 +3957,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "Triggered glyph with several effects",
+   "note": "CGA item 2.0.0 (scripts/symbol.js): hidden glyph, set off by the GM's prompt, chat or Set Off Glyph; 60 ft for 10 minutes, on entering or ending a turn; all six effects applied",
    "aka": null,
    "identifier": "symbol"
   },

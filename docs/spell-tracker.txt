@@ -153,7 +153,7 @@
 2|Melf's Acid Arrow|SRD|done|2|aka Acid Arrow. Half on miss; extra acid at end of target's next turn
 2|Mind Spike|SRD|done|3|
 2|Mirror Image|SRD|done|1|Duplicates absorb hits; mirror-image macro exists (needs the PHB-module flag replaced)
-2|Misty Step|SRD|done|1|Teleport
+2|Misty Step|SRD|done|1|Teleport by clicking a space; the token keeps its facing
 2|Moonbeam|SRD|done|1|Zone: CON save radiant on entering/starting turn; move the beam as a bonus action
 2|Nystul's Magic Aura|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: aka Arcanist's Magic Aura
 2|Pass without Trace|SRD|done|2|CGA item (Mass Apply) since v0.45.0: midi-qol 14.7 removed its sample item, so the module keeps that version - +10 Stealth aura
@@ -190,7 +190,7 @@
 3|Conjure Animals|SRD|done|2|2024: pack of spirits deals damage to creatures near it
 3|Conjure Barrage|PHB|done|2|Cone DEX save
 3|Conjure Constructs|FR|done|1|CGA item + Construct Spirits token: Clockwork Force (DEX save 3d6 Force) and Orderly Ward (1d6 + mod temp HP) activities scaling with the cast slot
-3|Counterspell|SRD|done|2|Reaction; the target caster makes a CON save
+3|Counterspell|SRD|done|2|CGA item 1.0.1 (scripts/counterspell.js): asked when an enemy in sight within 60 ft casts a spell with components, never on being hit; a failed CON save stops the spell and keeps the slot
 3|Create Food and Water|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 3|Crusader's Mantle|PHB|done|2|Aura: allies' weapon hits deal +1d4 radiant
 3|Daylight|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
@@ -335,7 +335,7 @@
 5|Telekinesis|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 5|Teleportation Circle|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 5|Tree Stride|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
-5|Wall of Force|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
+5|Wall of Force|SRD|done|3|CGA item 2.0.0 (scripts/wall-of-force.js): dome, globe, upright wall or level sheet clicked into place; stops movement, attacks, spells and areas at its own height; pushes creatures it cuts; Disintegrate destroys it
 5|Wall of Stone|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 5|Waves of Exhaustion|AU|done|2|CGA item + module rule: Wave activity, failed CON save = +1 Exhaustion (max 4), removed when the spell ends
 5|Yolande's Regal Presence|PHB|done|3|Zone: WIS save psychic, prone or pushed; the cast targets only enemies (v0.57.0)
@@ -400,7 +400,7 @@
 7|Sequester|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 7|Simbul’s Synostodweomer|FR|done|3|CGA item + module rule: the target casting with a slot is offered Hit Dice healing + your modifier
 7|Simulacrum|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
-7|Symbol|SRD|done|3|Triggered glyph with several effects
+7|Symbol|SRD|done|3|CGA item 2.0.0 (scripts/symbol.js): hidden glyph, set off by the GM's prompt, chat or Set Off Glyph; 60 ft for 10 minutes, on entering or ending a turn; all six effects applied
 7|Teleport|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 7|Transfix|AU|done|3|CGA item + module rule: CHA save or Charmed + Incapacitated, 4d8 Psychic when it ends its turn within 5 ft; moving it is by hand
 8|Animal Shapes|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
