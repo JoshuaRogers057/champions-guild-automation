@@ -1,10 +1,10 @@
 {
   "name": "Improved Duplicity",
   "type": "feat",
-  "img": "icons/magic/control/silhouette-aura-energy.webp",
+  "img": "icons/magic/defensive/illusion-evasion-echo-purple.webp",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Ally Advantage near the duplicate and a heal when it ends (module rule).</p>",
+      "value": "<p><em>Champions Guild Automation:</em> You and your allies have Advantage on attacks against a creature within 5 ft of your illusion. When it ends, you or a creature within 5 ft of it regains Hit Points equal to your Cleric level.</p>",
       "chat": ""
     },
     "identifier": "improved-duplicity",
@@ -43,8 +43,8 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: Ally Advantage near the duplicate and a heal when it ends (module rule)."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: You and your allies have Advantage on attacks against a creature within 5 ft of your illusion. When it ends, you or a creature within 5 ft of it regains Hit Points equal to your Cleric level."
       }
     }
   }

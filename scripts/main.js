@@ -979,7 +979,7 @@ Hooks.once("ready", async () => {
   });
   await game.settings.set(MODULE_ID, "lastSeenVersion", mod.version);
 });
-// Create tokens on a scene through the GM (players usually can't create tokens), for features like Invoke Duplicity.
+// Create tokens on a scene through the GM (players usually can't create tokens), for features that summon a copy.
 export async function createTokens(scene, data) {
   if (game.user.isGM) return (await scene.createEmbeddedDocuments("Token", data)).map((d) => d.id);
   return cgaSocket?.executeAsGM("createTokens", scene.id, data);

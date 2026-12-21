@@ -3,6 +3,27 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.60.4
+
+- **Invoke Duplicity** (Trickery Cleric; 2.0.0) is rebuilt on the 2024 rules:
+  - **No Concentration.** It lasts 1 minute, and ends early when the cleric dismisses it, is Incapacitated or drops to 0.
+  - **The illusion isn't a token any more.** It's intangible and doesn't occupy its space, so nothing can target or damage
+    it and it has no turn. It's the cleric's own picture, tinted and see-through, drawn on the map for everyone who can see
+    that space. Nothing is added to the scene: its place is one small setting on the cleric's effect.
+  - Using the feature asks where the illusion appears (click a space within 30 ft). Using it again opens a menu: **Move it**
+    (Bonus Action, 30 ft, within 120 ft of the cleric) or **Dismiss it** (no action). Neither spends a Channel Divinity use.
+  - **Spells reach from the illusion's space.** A target that's out of the cleric's reach but not the illusion's just works
+    (Inflict Wounds, Cure Wounds, Word of Radiance ...), and chat says so. A ranged spell attack comes from the illusion
+    when that avoids the Disadvantage of an enemy beside the cleric. Thunderclap and similar ask which space to use.
+  - Advantage when the cleric and the illusion are both within 5 ft of the target, unless the target is Blinded.
+  - A brighter icon. Copies already on characters work the new way without Mass Apply; it updates their icon and text.
+    Duplicate tokens left by the old version are removed when the GM loads the world.
+- **Trickster's Transposition** (2.0.0): you're asked when you create the illusion, it's in the menu when you move it, and
+  its own button swaps right away. It won't put you on top of a creature standing in the illusion's space.
+- **Improved Duplicity** (1.1.0): the cleric gets the Advantage near the illusion too, not only allies. The healing can
+  go to the cleric from any distance and to a creature at 0 Hit Points, and lists only creatures missing Hit Points.
+- **Thunderclap** and **Arms of Hadar** (1.0.1; run Mass Apply) no longer target the caster.
+
 ## 0.60.3
 
 - **Arcane Ward** (2.0.0; run Mass Apply) is rebuilt on the 2024 rules, replacing midi-qol's sample macro:

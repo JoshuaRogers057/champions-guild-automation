@@ -1824,7 +1824,7 @@
    "source": "PHB",
    "category": "done",
    "priority": 2,
-   "note": "Creates a duplicate token (removed with the effect); Advantage when you and it flank a target.",
+   "note": "Illusion drawn on the map (no token): create, move, dismiss, cast from its space, Advantage when you both flank a target.",
    "identifier": "invoke-duplicity"
   },
   {
@@ -1835,7 +1835,7 @@
    "source": "PHB",
    "category": "done",
    "priority": 3,
-   "note": "Swaps your token with the duplicate.",
+   "note": "Swaps your token with the illusion (own button, on creating and on moving it).",
    "identifier": "tricksters-transposition"
   },
   {
@@ -1846,7 +1846,7 @@
    "source": "PHB",
    "category": "done",
    "priority": 3,
-   "note": "Ally Advantage near the duplicate and a heal when it ends (module rule).",
+   "note": "You and allies have Advantage near the illusion; a heal when it ends (module rule).",
    "identifier": "improved-duplicity"
   },
   {

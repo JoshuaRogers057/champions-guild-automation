@@ -28,6 +28,7 @@
     "scripts/class-rules.js",
     "scripts/class-rules-p2.js",
     "scripts/arcane-ward.js",
+    "scripts/duplicity.js",
     "scripts/check-boosts.js",
     "scripts/nick-mastery.js",
     "scripts/class-rules-p3.js",

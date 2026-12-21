@@ -1,10 +1,10 @@
 {
   "name": "Trickster's Transposition",
   "type": "feat",
-  "img": "icons/magic/control/silhouette-aura-energy.webp",
+  "img": "icons/magic/defensive/illusion-evasion-echo-purple.webp",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Swaps your token with the duplicate.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> Bonus Action: you and your Invoke Duplicity illusion swap places. You're also asked when you create the illusion, and it's in the menu when you move it.</p>",
       "chat": ""
     },
     "identifier": "tricksters-transposition",
@@ -193,16 +193,13 @@
   "effects": [],
   "_id": "cgaCftrickste731",
   "flags": {
-    "midi-qol": {
-      "onUseMacroName": "[postActiveEffects]ItemMacro"
-    },
+    "midi-qol": {},
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.1.0",
-        "notes": "Champions Guild Automation: Swaps your token with the duplicate."
+        "version": "2.0.0",
+        "notes": "Champions Guild Automation: Bonus Action: you and your Invoke Duplicity illusion swap places. You're also asked when you create the illusion, and it's in the menu when you move it."
       }
     }
-  },
-  "_cgaMacro": "class-features-p3.js"
+  }
 }

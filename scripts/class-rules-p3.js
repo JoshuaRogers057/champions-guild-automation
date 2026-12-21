@@ -1,7 +1,7 @@
 // Champions Guild Automation - priority-3 class feature rules (2024 Player's Handbook) that run from module hooks.
 //  - Initiative: Superior Inspiration (Bardic Inspiration back to 2), Perfect Focus (Focus back to 4), Tandem Footwork.
 //  - Damage: Rage of the Gods' Revivification, Undying Sentinel, Beguiling Defenses, Thought Shield, Spell Resistance.
-//  - Attacks: Unbreakable Majesty, Glorious Defense (before hits are checked), Shadowy Dodge, Improved Duplicity.
+//  - Attacks: Unbreakable Majesty, Glorious Defense (before hits are checked), Shadowy Dodge.
 //  - Start of turn: Avenging Angel's frightful aura, Searing Vengeance.
 //  - Relentless Hunter (damage doesn't break Hunter's Mark concentration), Indomitable Might (STR score floor).
 //  - Rests: Celestial Resilience temp HP, Overchannel resets. Light from Corona of Light goes back when it ends.
@@ -151,7 +151,7 @@ Hooks.on("midi-qol.preCheckHits", async (workflow) => {
   } catch (err) { console.warn(`${MODULE_ID} | P3 attack reactions failed`, err); }
 });
 
-// Shadowy Dodge (Gloom Stalker 15) and Improved Duplicity (Trickery 17): once Advantage/Disadvantage is known.
+// Shadowy Dodge (Gloom Stalker 15): once Advantage/Disadvantage is known.
 Hooks.on("midi-qol.preAttackRollConfig", async (workflow) => {
   try {
     const tr = workflow?.attackRollModifierTracker;
@@ -171,30 +171,7 @@ Hooks.on("midi-qol.preAttackRollConfig", async (workflow) => {
       });
       setTimeout(() => Hooks.off("midi-qol.RollComplete", hookId), 120000);
     }
-    // Improved Duplicity: allies have Advantage against a creature within 5 ft of your illusory duplicate
-    for (const dupe of atkDoc.parent.tokens.filter((t) => t.flags?.world?.cgaDuplicate)) {
-      const owner = fromUuidSync(dupe.flags.world.cgaDuplicate);
-      if (!owner || owner === workflow.actor || !hasFeat(owner, "improved-duplicity")) continue;
-      const ownerTok = owner.getActiveTokens?.()[0]?.document;
-      if (ownerTok?.disposition !== atkDoc.disposition || edgeDistance(dupe, tDoc, tDoc.parent) > 5) continue;
-      tr.advantage?.add?.("improved-duplicity", "Improved Duplicity");
-      break;
-    }
   } catch (err) { console.warn(`${MODULE_ID} | P3 attack config rules failed`, err); }
-});
-// Improved Duplicity: when the duplicate vanishes, a creature within 5 ft of it regains HP equal to your Cleric level
-Hooks.on("deleteToken", async (doc) => {
-  try {
-    if (!isGM() || !doc.flags?.world?.cgaDuplicate) return;
-    const owner = fromUuidSync(doc.flags.world.cgaDuplicate);
-    if (!owner || !hasFeat(owner, "improved-duplicity")) return;
-    const near = doc.parent.tokens.filter((t) => t.actor && t.id !== doc.id && alive(t.actor) && edgeDistance(doc, t, doc.parent) <= 5);
-    if (!near.length) return;
-    const pick = await askChoice(owner, `Improved Duplicity: ${owner.name}`, `<p>Your illusion vanishes. Which creature within 5 ft of it regains ${classLevel(owner, "cleric")} Hit Points?</p>`,
-      [...near.map((t, i) => ({ action: t.id, label: t.name, default: i === 0 })), { action: "none", label: "No one" }]);
-    const t = near.find((x) => x.id === pick);
-    if (t) await MidiQOL.applyTokenDamage([{ value: classLevel(owner, "cleric"), type: "healing" }], classLevel(owner, "cleric"), new Set([t.object]), null, new Set(), {});
-  } catch (err) { console.warn(`${MODULE_ID} | Improved Duplicity heal failed`, err); }
 });
 
 // ------------------------------------------------------------------ Start of turn

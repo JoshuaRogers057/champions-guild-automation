@@ -169,9 +169,9 @@ Cleric|Light Domain|6|Improved Warding Flare|PHB|done|2|Warding Flare recharges 
 Cleric|Light Domain|17|Corona of Light|PHB|done|3|Light and an enemy save-Disadvantage aura for 1 minute (module rule).
 Cleric|Trickery Domain|3|Blessing of the Trickster|PHB|done|2|Activity effect: Advantage on Stealth until a Long Rest.
 Cleric|Trickery Domain|3|Trickery Domain Spells|PHB|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Sheet/advancement or manual
-Cleric|Trickery Domain|3|Invoke Duplicity|PHB|done|2|Creates a duplicate token (removed with the effect); Advantage when you and it flank a target.
-Cleric|Trickery Domain|6|Trickster’s Transposition|PHB|done|3|Swaps your token with the duplicate.
-Cleric|Trickery Domain|17|Improved Duplicity|PHB|done|3|Ally Advantage near the duplicate and a heal when it ends (module rule).
+Cleric|Trickery Domain|3|Invoke Duplicity|PHB|done|2|Illusion drawn on the map (no token): create, move, dismiss, cast from its space, Advantage when you both flank a target.
+Cleric|Trickery Domain|6|Trickster’s Transposition|PHB|done|3|Swaps your token with the illusion (own button, on creating and on moving it).
+Cleric|Trickery Domain|17|Improved Duplicity|PHB|done|3|You and allies have Advantage near the illusion; a heal when it ends (module rule).
 Cleric|War Domain|3|Guided Strike|PHB|done|2|Prompt on a near miss by you or an ally within 30 ft: Channel Divinity for +10 (module rule).
 Cleric|War Domain|3|War Domain Spells|PHB|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Sheet/advancement or manual
 Cleric|War Domain|3|War Priest|PHB|done|1|Bonus Action attack activity (pick the weapon), WIS-mod uses per Short Rest

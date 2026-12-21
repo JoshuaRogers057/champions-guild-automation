@@ -184,16 +184,6 @@ switch (id) {
     if (pass === "postActiveEffects" && ownActivity()) { await lightUp(60, 90); say("sunlight shines from you in a 60-ft emanation (enemies in it have Disadvantage on saves against your Fire and Radiant effects) for 1 minute."); }
     return;
   }
-  case "tricksters-transposition": {
-    if (pass !== "postActiveEffects" || !ownActivity() || !me) return;
-    const dupe = me.document.parent.tokens.find((t) => t.flags?.world?.cgaDuplicate === actor.uuid);
-    if (!dupe) return say("you have no illusory duplicate to swap with.");
-    const a = { x: me.document.x, y: me.document.y }, b = { x: dupe.x, y: dupe.y };
-    await me.document.update(b, { animate: false, teleport: true });
-    // The duplicate is a copy of your token, so you own it and can move it.
-    await dupe.update(a, { animate: false, teleport: true }).catch(() => MidiQOL.socket().executeAsGM("moveToken", { tokenUuid: dupe.uuid, newCenter: { x: a.x + dupe.parent.grid.size * dupe.width / 2, y: a.y + dupe.parent.grid.size * dupe.height / 2 }, animate: false }));
-    return;
-  }
 
   // ======================================================================= Druid
   case "lunar-form": {

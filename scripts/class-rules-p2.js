@@ -339,15 +339,6 @@ Hooks.on("deleteActiveEffect", async (effect) => {
   const riders = effect.parent.effects.filter((e) => e.flags?.world?.cgaRageRider);
   if (riders.length) await effect.parent.deleteEmbeddedDocuments("ActiveEffect", riders.map((e) => e.id)).catch(() => {});
 });
-// Invoke Duplicity: the duplicate vanishes when its effect ends
-Hooks.on("deleteActiveEffect", async (effect) => {
-  if (!effect.flags?.world?.cgaDuplicity || !isGM()) return;
-  const owner = effect.parent?.uuid;
-  for (const scene of game.scenes) {
-    const dupes = scene.tokens.filter((t) => t.flags?.world?.cgaDuplicate === owner);
-    if (dupes.length) await scene.deleteEmbeddedDocuments("Token", dupes.map((t) => t.id)).catch(() => {});
-  }
-});
 
 // ------------------------------------------------------------------ Improved Circle Forms: in Wild Shape only
 Hooks.on("dnd5e.transformActor", (original, source, data) => {

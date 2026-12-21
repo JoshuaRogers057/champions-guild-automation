@@ -27,7 +27,7 @@
         "type": "creature",
         "count": "",
         "choice": false,
-        "special": "Each creature within 5 feet of you, other than you"
+        "special": "Each creature within 5 feet of you, other than you;-self"
       },
       "template": {
         "type": "radius",
@@ -161,7 +161,7 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: CON save, thunder damage to every creature within 5 ft, cantrip scaling."
       }
     }

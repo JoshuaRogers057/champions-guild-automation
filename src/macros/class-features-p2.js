@@ -249,28 +249,6 @@ switch (id) {
       content: `<p><strong>${esc(feat.name)}</strong> works automatically: when you, or an ally within 30 ft, misses an attack roll by 10 or less, you are asked whether to spend a Channel Divinity use${cd ? ` (${left(cd)} left)` : ""} for +10 (and your Reaction if it's someone else's attack). The roll is then checked again against the target's AC.</p>` });
     return;
   }
-  case "invoke-duplicity": {
-    if (pass === "postActiveEffects" && ownActivity() && me) {
-      const scene = me.document.parent;
-      const old = scene.tokens.filter((t) => t.flags?.world?.cgaDuplicate === actor.uuid);
-      if (old.length) await MidiQOL.socket().executeAsGM("deleteToken", { tokenUuid: old[0].uuid }).catch(() => {});
-      const data = me.document.toObject();
-      delete data._id;
-      Object.assign(data, { name: `${me.name} (Illusion)`, x: me.document.x + scene.grid.size * me.document.width, actorLink: false, alpha: 0.75,
-        flags: { ...(data.flags ?? {}), world: { ...(data.flags?.world ?? {}), cgaDuplicate: actor.uuid } } });
-      await game.modules.get("champions-guild-automation")?.api?.createTokens(scene, [data]);
-      say("an illusory duplicate appears (move it up to 30 ft as a Bonus Action). You can cast spells as though you were in its space, and you have Advantage on attacks against a creature when you and the illusion are both within 5 ft of it.");
-      return;
-    }
-    if (pass === "preAttackRoll" && me && firstCall(pass)) {
-      const dupe = me.document.parent.tokens.find((t) => t.flags?.world?.cgaDuplicate === actor.uuid)?.object;
-      const t = asTokens(wf.targets)[0];
-      if (!dupe || !t || MidiQOL.computeDistance?.(dupe, t) > 5 || MidiQOL.computeDistance?.(me, t) > 5) return;
-      if (wf.attackRollModifierTracker?.advantage?.add) wf.attackRollModifierTracker.advantage.add("invoke-duplicity", "Invoke Duplicity");
-      else wf.advantage = true;
-    }
-    return;
-  }
 
   // ======================================================================= Druid
   case "circle-of-the-land-spells": {

@@ -137,10 +137,11 @@ export async function pickSpotHere(tokenRef, feet, label = "Teleport", sight = t
 /**
  * Pick a spot that no token moves to: the space of something conjured there (Mordenkainen's Faithful Hound). A ring of
  * `feet` around `from` (a canvas point) and a ghost of `squares` x `squares` grid squares that follows the mouse.
+ *   leash: { from, feet } - the spot must also be this close to a second point (the caster), or null
  *   unoccupied: no visible token may be there;  sightFrom: a canvas point the spot must be in sight of (or null)
  * Resolves the spot's top-left {x, y} or null when cancelled (right click / Esc).
  */
-export async function pickPointHere({ from, feet, squares = 1, label = "Place", verb = "Place", unoccupied = true, sightFrom = null } = {}) {
+export async function pickPointHere({ from, feet, squares = 1, label = "Place", verb = "Place", unoccupied = true, sightFrom = null, leash = null } = {}) {
   if (!canvas.ready || !from) return null;
   active?.cancel();
   const g = canvas.grid.size;
@@ -149,6 +150,7 @@ export async function pickPointHere({ from, feet, squares = 1, label = "Place", 
     const to = { x: pos.x + w / 2, y: pos.y + h / 2 };
     const dist = canvas.grid.measurePath([from, to])?.distance ?? Infinity;
     if (dist > feet + 0.01) return `too far (${Math.round(dist)} ft)`;
+    if (leash && (canvas.grid.measurePath([leash.from, to])?.distance ?? Infinity) > leash.feet + 0.01) return `more than ${leash.feet} ft from you`;
     const scene = canvas.dimensions.sceneRect;
     if (pos.x < scene.x || pos.y < scene.y || pos.x + w > scene.x + scene.width || pos.y + h > scene.y + scene.height) return "off the map";
     const inset = 2;

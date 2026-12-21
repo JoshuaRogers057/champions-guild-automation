@@ -1,10 +1,10 @@
 {
   "name": "Invoke Duplicity",
   "type": "feat",
-  "img": "icons/magic/control/silhouette-aura-energy.webp",
+  "img": "icons/magic/defensive/illusion-evasion-echo-purple.webp",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Creates a duplicate token (removed with the effect); Advantage when you and it flank a target.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> Bonus Action and a Channel Divinity use: click a space within 30 ft and your illusion appears there for 1 minute (no Concentration; it isn't a token, so it can't be targeted or damaged). Use it again to move the illusion (Bonus Action) or dismiss it. Spells reach from its space too, and you have Advantage on attacks against a creature when you and the illusion are both within 5 ft of it.</p>",
       "chat": ""
     },
     "identifier": "invoke-duplicity",
@@ -44,19 +44,12 @@
           "value": ""
         },
         "duration": {
-          "value": "1",
           "units": "minute",
-          "special": "",
-          "concentration": true,
+          "value": "1",
+          "concentration": false,
           "override": false
         },
-        "effects": [
-          {
-            "_id": "cgaCffxinvoke538",
-            "uuid": null,
-            "level": {}
-          }
-        ],
+        "effects": [],
         "range": {
           "units": "self",
           "override": false
@@ -131,7 +124,7 @@
           "automationOnly": false,
           "otherActivityCompatible": true,
           "otherActivityAsParentType": true,
-          "identifier": "cd-duplicity",
+          "identifier": "",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -197,124 +190,16 @@
       "revision": 1
     }
   },
-  "effects": [
-    {
-      "_id": "cgaCffxinvoke538",
-      "name": "Invoke Duplicity",
-      "img": "icons/magic/control/silhouette-aura-energy.webp",
-      "type": "base",
-      "transfer": false,
-      "disabled": false,
-      "description": "",
-      "duration": {
-        "value": 60,
-        "units": "seconds",
-        "expiry": null,
-        "expired": false
-      },
-      "statuses": [],
-      "showIcon": 1,
-      "system": {
-        "changes": [],
-        "origin": {
-          "actor": null,
-          "behavior": null,
-          "effect": null,
-          "item": null,
-          "message": null
-        },
-        "conditions": "{}",
-        "magical": false,
-        "rider": {
-          "statuses": []
-        }
-      },
-      "flags": {
-        "dae": {
-          "specialDuration": [],
-          "stackable": "noneName",
-          "transfer": false,
-          "showIcon": true
-        },
-        "world": {
-          "cgaDuplicity": true
-        }
-      },
-      "start": null,
-      "origin": null,
-      "tint": "#ffffff",
-      "folder": null,
-      "sort": 0
-    },
-    {
-      "_id": "cgaCffxinvoke539",
-      "name": "Invoke Duplicity (automation)",
-      "img": "icons/magic/control/silhouette-aura-energy.webp",
-      "type": "base",
-      "transfer": true,
-      "disabled": false,
-      "description": "",
-      "duration": {
-        "value": null,
-        "units": "seconds",
-        "expiry": null,
-        "expired": false
-      },
-      "statuses": [],
-      "showIcon": 0,
-      "system": {
-        "changes": [
-          {
-            "key": "flags.midi-qol.onUseMacroName",
-            "value": "ItemMacro,preAttackRoll",
-            "priority": 20,
-            "type": "custom",
-            "phase": "initial",
-            "_id": "cgaFtChg60120000",
-            "conditions": "{}",
-            "replacement": ""
-          }
-        ],
-        "origin": {
-          "actor": null,
-          "behavior": null,
-          "effect": null,
-          "item": null,
-          "message": null
-        },
-        "conditions": "{}",
-        "magical": false,
-        "rider": {
-          "statuses": []
-        }
-      },
-      "flags": {
-        "dae": {
-          "specialDuration": [],
-          "stackable": "noneName",
-          "transfer": true,
-          "showIcon": false
-        }
-      },
-      "start": null,
-      "origin": null,
-      "tint": "#ffffff",
-      "folder": null,
-      "sort": 0
-    }
-  ],
+  "effects": [],
   "_id": "cgaCfinvokedu536",
   "flags": {
-    "midi-qol": {
-      "onUseMacroName": "[preItemRoll]ItemMacro,[postActiveEffects]ItemMacro"
-    },
+    "midi-qol": {},
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.1.0",
-        "notes": "Champions Guild Automation: Creates a duplicate token (removed with the effect); Advantage when you and it flank a target."
+        "version": "2.0.0",
+        "notes": "Champions Guild Automation: Bonus Action and a Channel Divinity use: click a space within 30 ft and your illusion appears there for 1 minute (no Concentration; it isn't a token, so it can't be targeted or damaged). Use it again to move the illusion (Bonus Action) or dismiss it. Spells reach from its space too, and you have Advantage on attacks against a creature when you and the illusion are both within 5 ft of it."
       }
     }
-  },
-  "_cgaMacro": "class-features-p2.js"
+  }
 }
