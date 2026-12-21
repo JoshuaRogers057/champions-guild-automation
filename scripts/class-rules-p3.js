@@ -71,8 +71,6 @@ Hooks.on("midi-qol.preTargetDamageApplication", async (token, { ditem, workflow 
   const dealt = () => Math.max(0, (ditem.hpDamage ?? 0) + (ditem.tempDamage ?? 0));
   const wasHit = !!workflow?.activity?.attack && Array.from(workflow.hitTargets ?? []).some((t) => tokenOf(t) === tokenDoc);
   try {
-    // Spell Resistance (Abjurer 14): Resistance to the damage of spells
-    if (hasFeat(actor, "spell-resistance") && workflow?.item?.type === "spell") reduceDamage(ditem, Math.ceil(dealt() / 2));
     // Beguiling Defenses (Archfey 10): Reaction when a creature hits you - halve the damage, WIS save or it takes psychic
     const bd = featItem(actor, "beguiling-defenses");
     if (wasHit && bd && attacker && attacker !== actor && canReact(actor) && usesLeft(bd) > 0 && dealt() > 1
@@ -246,12 +244,56 @@ for (const h of ["dnd5e.rollAbilityCheck", "dnd5e.rollSavingThrow"]) Hooks.on(h,
   say(subject, `<strong>Indomitable Might:</strong> the Strength roll counts as ${score}.`);
 });
 
+// ------------------------------------------------------------------ Lay On Hands: Remove Poison ends the Poisoned condition
+Hooks.on("midi-qol.RollComplete", async (workflow) => {
+  try {
+    if (workflow?.item?.system?.identifier !== "lay-on-hands" || !/poison/i.test(workflow.activity?.name ?? "")) return;
+    const targets = Array.from(workflow.targets ?? []).map((t) => (t.document ?? t).actor).filter(Boolean);
+    for (const actor of targets) {
+      const ids = actor.effects.filter((e) => e.statuses.has("poisoned")).map((e) => e.id);
+      if (ids.length) await MidiQOL.socket().executeAsGM("removeEffects", { actorUuid: actor.uuid, effects: ids });
+      say(actor, `<strong>Lay On Hands:</strong> ${actor.name} ${ids.length ? "is no longer Poisoned" : "wasn't Poisoned"}.`);
+    }
+  } catch (err) { console.warn(`${MODULE_ID} | Lay On Hands failed`, err); }
+});
+
+// ------------------------------------------------------------------ Martial Arts: Bonus Unarmed Strike
+// The Bonus Action is the feature's button; it then opens the Unarmed Strike (Punch, Grapple or Shove).
+Hooks.on("dnd5e.preUseActivity", (activity) => {
+  if (activity?.id !== "cgaBonusUnarmed0") return;
+  const worn = activity.actor.items.find((i) => i.type === "equipment" && i.system.equipped && ["light", "medium", "heavy", "shield"].includes(i.system.type?.value));
+  const no = worn ? `Martial Arts doesn't work with ${worn.name}.` : !featItem(activity.actor, "unarmed-strike") ? `${activity.actor.name} has no Unarmed Strike item.` : null;
+  if (!no) return;
+  ui.notifications.warn(no);
+  return false;
+});
+Hooks.on("dnd5e.postUseActivity", (activity) => {
+  if (activity?.id !== "cgaBonusUnarmed0") return;
+  const strike = featItem(activity.actor, "unarmed-strike");
+  setTimeout(() => strike?.use({}, {}, {}).catch?.((err) => console.warn(`${MODULE_ID} | Bonus Unarmed Strike failed`, err)), 200);
+});
+
+// ------------------------------------------------------------------ Font of Inspiration: don't spend a slot for nothing
+Hooks.on("dnd5e.preUseActivity", (activity) => {
+  if (activity?.item?.system?.identifier !== "font-of-inspiration") return;
+  const bi = featItem(activity.actor, "bardic-inspiration");
+  if (!bi || Number(bi.system.uses?.spent ?? 0) > 0) return;
+  ui.notifications.info(`${activity.actor.name} already has all their Bardic Inspiration.`);
+  return false;
+});
+
 // ------------------------------------------------------------------ Rests and light
 Hooks.on("dnd5e.restCompleted", async (actor, result, config) => {
   try {
     if (!actor.isOwner) return;
     const long = config?.type === "long" || result?.longRest;
     if (long) { const oc = featItem(actor, "overchannel"); if (oc?.getFlag("world", "cgaOverchannelUses")) await oc.unsetFlag("world", "cgaOverchannelUses"); }
+    // Font of Inspiration (Bard 5): a Short Rest gives back all Bardic Inspiration too
+    const inspiration = !long && hasFeat(actor, "font-of-inspiration") ? featItem(actor, "bardic-inspiration") : null;
+    if (Number(inspiration?.system.uses?.spent ?? 0) > 0) {
+      await inspiration.update({ "system.uses.spent": 0 });
+      say(actor, `<strong>Font of Inspiration:</strong> ${actor.name} regains all Bardic Inspiration (${inspiration.system.uses.max}).`);
+    }
     // Celestial Resilience (Celestial 10): temp HP = Warlock level + CHA after a Short or Long Rest
     if (hasFeat(actor, "celestial-resilience")) {
       const temp = classLevel(actor, "warlock") + mod(actor, "cha");

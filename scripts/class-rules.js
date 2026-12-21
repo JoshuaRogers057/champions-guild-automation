@@ -1,6 +1,7 @@
 // Champions Guild Automation - class feature rules that don't fit on an item (2024 Player's Handbook).
 // They run from module hooks, so they work as soon as the module updates (the feature items still need Mass Apply).
-//  - Auras: Aura of Protection (+CHA to saves for you and allies in 10 ft / 30 ft at 18; one paladin aura per creature).
+//  - Auras: Aura of Protection (+CHA to saves for you and allies in 10 ft / 30 ft at 18; one paladin aura per creature),
+//    added as the save is rolled. The other auras are effects on the creatures in range (aura-sync.js).
 //  - Damage-reduction Reactions offered to the owner: Deflect Attacks (Monk, with Redirect), Parry (Battle Master),
 //    Protective Field (Psi Warrior).
 //  - Attack-roll Reactions before hits are checked: Precision Attack (Battle Master), Cutting Words (College of Lore).
@@ -11,6 +12,7 @@
 //  - Martial Arts: Monk weapons and the Unarmed Strike get Finesse, the Martial Arts die and the better of STR/DEX
 //    (Grapple/Shove DC too), as an enchantment on each weapon that switches off in armor or with a Shield.
 import { MODULE_ID, reduceDamage, hasFeat, askOwner, edgeDistance, isIncapacitated, turnKey, automated } from "./main.js";
+import { registerAuras, scheduleActorAuras } from "./aura-sync.js";
 
 export const classLevel = (actor, cls) => Number(actor?.classes?.[cls]?.system?.levels ?? 0);
 export const featItem = (actor, identifier) => actor?.items?.find((i) => i.system?.identifier === identifier);
@@ -50,17 +52,59 @@ export function psionicItem(actor, sub) {
 export const martialArtsDie = (actor) => { const l = classLevel(actor, "monk"); return l >= 17 ? 12 : l >= 11 ? 10 : l >= 5 ? 8 : 6; };
 export const bardicDie = (actor) => { const l = classLevel(actor, "bard"); return l >= 15 ? 12 : l >= 10 ? 10 : l >= 5 ? 8 : 6; };
 
-// ------------------------------------------------------------------ Auras
+// ------------------------------------------------------------------ Aura of Protection
+// Worked out when a saving throw is rolled, not kept as an effect on everyone near the Paladin: adding and removing
+// those as tokens moved is what made the game stutter. The bonus shows in the roll, labelled.
+const paladinRange = (a) => (classLevel(a, "paladin") >= 18 ? 30 : 10);
+const auraUp = (a) => !isIncapacitated(a) && Number(a.system.attributes?.hp?.value ?? 0) > 0;
+const protection = (a) => (hasFeat(a, "aura-of-protection") && auraUp(a) ? Math.max(1, Number(a.system.abilities?.cha?.mod ?? 0)) : 0);
+// The creature's tokens on the scene being viewed, else on the active scene.
+function savingTokens(actor) {
+  if (actor.isToken) return actor.token?.parent ? [actor.token] : [];
+  for (const scene of [canvas.scene, game.scenes.active]) {
+    const own = scene?.tokens.filter((t) => t.actor === actor) ?? [];
+    if (own.length) return own;
+  }
+  return [];
+}
+/** The Aura of Protection bonus to this creature's saves right now: its own aura or an ally's in range, the best one. */
+export function protectionBonus(actor) {
+  let best = protection(actor);
+  for (const me of savingTokens(actor)) for (const src of me.parent.tokens) {
+    if (src === me || !src.actor || src.disposition !== me.disposition) continue;
+    const v = protection(src.actor);
+    if (v > best && edgeDistance(src, me, me.parent) <= paladinRange(src.actor)) best = v;
+  }
+  return best;
+}
+const oldProtection = (e) => e.flags?.[MODULE_ID]?.aura?.key === "paladin-aura"; // the effect used up to 0.60.2
+// Death and Concentration saves come through here too. This must be the plain hook, registered as the module loads: it
+// runs before midi-qol's own handler, which empties the roll for an automatic success or failure.
+Hooks.on("dnd5e.preRollSavingThrow", (config) => {
+  try {
+    const actor = config?.subject;
+    if (!(actor instanceof Actor) || !config.rolls?.length || actor.effects.some((e) => oldProtection(e) && e.active)) return;
+    const bonus = protectionBonus(actor);
+    if (!bonus) return;
+    for (const r of config.rolls) if (!r.options?.midiAutoResult) r.parts = [...(r.parts ?? []), `${bonus}[Aura of Protection]`];
+  } catch (err) { console.warn(`${MODULE_ID} | Aura of Protection failed`, err); }
+});
+// Effects left by an older version, on characters with no token on the scene (the aura scan clears the others).
+Hooks.once("ready", async () => {
+  if (!isGM()) return;
+  for (const a of game.actors) {
+    const ids = a.effects.filter(oldProtection).map((e) => e.id);
+    if (ids.length) await a.deleteEmbeddedDocuments("ActiveEffect", ids, { animate: false }).catch(() => {});
+  }
+});
+
+// ------------------------------------------------------------------ Auras that are effects on the creatures in range
 const AURAS = [
-  { feature: "aura-of-protection", key: "paladin-aura", range: (a) => (classLevel(a, "paladin") >= 18 ? 30 : 10),
-    value: (a) => Math.max(1, Number(a.system.abilities.cha?.mod ?? 0)),
-    effect: (a, v) => ({ name: `Aura of Protection (+${v})`, img: "icons/magic/holy/barrier-shield-winged-blue.webp",
-      changes: [{ key: "system.bonuses.abilities.save", value: `+${v}`, type: "add", priority: 20, phase: "initial" }] }) },
-  { feature: "aura-of-courage", key: "paladin-courage", range: (a) => (classLevel(a, "paladin") >= 18 ? 30 : 10), value: () => 1,
+  { feature: "aura-of-courage", key: "paladin-courage", range: paladinRange, value: () => 1,
     effect: () => ({ name: "Aura of Courage", img: "icons/magic/holy/prayer-hands-glowing-yellow.webp", changes: [chg("system.traits.ci.value", "frightened", "add")] }) },
-  { feature: "aura-of-devotion", key: "paladin-devotion", range: (a) => (classLevel(a, "paladin") >= 18 ? 30 : 10), value: () => 1,
+  { feature: "aura-of-devotion", key: "paladin-devotion", range: paladinRange, value: () => 1,
     effect: () => ({ name: "Aura of Devotion", img: "icons/magic/holy/saint-glass-portrait-halo.webp", changes: [chg("system.traits.ci.value", "charmed", "add")] }) },
-  { feature: "aura-of-warding", key: "paladin-warding", range: (a) => (classLevel(a, "paladin") >= 18 ? 30 : 10), value: () => 1,
+  { feature: "aura-of-warding", key: "paladin-warding", range: paladinRange, value: () => 1,
     effect: () => ({ name: "Aura of Warding", img: "icons/magic/defensive/shield-barrier-glowing-triangle-green.webp",
       changes: ["necrotic", "psychic", "radiant"].map((t) => chg("system.traits.dr.value", t, "add")) }) },
   // Aura of Alacrity: allies in the aura move 10 ft faster (your own +10 ft is on the feature).
@@ -87,59 +131,37 @@ const AURAS = [
       changes: [chg("flags.midi-qol.disadvantage.save.all", `workflow?.actor?.uuid === "${a.uuid}"`)] }) }
 ];
 function chg(key, value, type = "override") { return { key, value, type, priority: 20, phase: "initial" }; }
-const auraTimers = new Map();
-function scheduleAuras(scene) {
-  if (!scene || !isGM()) return;
-  clearTimeout(auraTimers.get(scene.id));
-  auraTimers.set(scene.id, setTimeout(() => sweepAuras(scene).catch((err) => console.warn(`${MODULE_ID} | aura sweep failed`, err)), 400));
-}
-async function sweepAuras(scene) {
-  const tokens = scene.tokens.filter((t) => t.actor);
-  // Desired aura effect per token and key: the strongest source wins.
-  const want = new Map();
+registerAuras((scene, tokens) => {
+  const best = new Map(); // creature -> aura key -> the strongest source
   for (const src of tokens) {
+    const feats = new Set(src.actor.items.map((i) => i.system?.identifier));
     for (const aura of AURAS) {
-      if (!hasFeat(src.actor, aura.feature) || isIncapacitated(src.actor) || (src.actor.system.attributes.hp.value ?? 0) <= 0) continue;
-      if (aura.active && !aura.active(src.actor)) continue;
+      if (!feats.has(aura.feature) || !auraUp(src.actor) || (aura.active && !aura.active(src.actor))) continue;
       const v = aura.value(src.actor), range = aura.range(src.actor);
       for (const t of tokens) {
         if (t === src && (aura.self === false || aura.targets === "enemies")) continue;
         const sideOk = aura.targets === "enemies" ? t.disposition !== src.disposition && t.disposition !== 0 : t.disposition === src.disposition;
         if (t !== src && (!sideOk || edgeDistance(src, t, scene) > range)) continue;
-        const k = `${t.id}|${aura.key}`;
-        if ((want.get(k)?.v ?? -Infinity) >= v) continue;
-        want.set(k, { t, aura, v, src });
+        if (!best.has(t.actor)) best.set(t.actor, new Map());
+        const mine = best.get(t.actor);
+        if ((mine.get(aura.key)?.v ?? -Infinity) < v) mine.set(aura.key, { aura, v, src });
       }
     }
   }
-  for (const t of tokens) {
-    const have = t.actor.effects.filter((e) => e.flags?.[MODULE_ID]?.aura);
-    for (const aura of AURAS) {
-      const w = want.get(`${t.id}|${aura.key}`);
-      const cur = have.filter((e) => e.flags[MODULE_ID].aura.key === aura.key);
-      const keep = w ? cur.find((e) => e.flags[MODULE_ID].aura.source === w.src.actor.uuid && e.flags[MODULE_ID].aura.value === w.v) : null;
-      const drop = cur.filter((e) => e !== keep);
-      if (drop.length) await t.actor.deleteEmbeddedDocuments("ActiveEffect", drop.map((e) => e.id)).catch(() => {});
-      if (w && !keep) {
-        const data = w.aura.effect(w.src.actor, w.v, w.src);
-        await t.actor.createEmbeddedDocuments("ActiveEffect", [{ ...data, transfer: false, origin: featItem(w.src.actor, aura.feature)?.uuid,
-          system: { changes: data.changes }, flags: { [MODULE_ID]: { aura: { key: aura.key, source: w.src.actor.uuid, value: w.v } } } }]).catch(() => {});
-      }
-    }
-  }
-}
-for (const h of ["moveToken", "createToken", "deleteToken"]) Hooks.on(h, (doc) => scheduleAuras(doc.parent));
-Hooks.on("updateToken", (doc, changes) => { if (["disposition", "hidden", "x", "y", "elevation"].some((k) => k in changes)) scheduleAuras(doc.parent); });
+  const want = new Map();
+  for (const [actor, mine] of best) want.set(actor, Array.from(mine, ([key, { aura, v, src }]) => {
+    const source = src.actor.uuid, { changes, ...rest } = aura.effect(src.actor, v, src);
+    return {
+      same: (e) => { const f = e.flags[MODULE_ID].aura; return f.key === key && f.source === source && f.value === v; },
+      data: { ...rest, origin: featItem(src.actor, aura.feature)?.uuid, system: { changes }, flags: { [MODULE_ID]: { aura: { key, source, value: v } } } }
+    };
+  }));
+  return { owns: (e) => !!e.flags?.[MODULE_ID]?.aura, want };
+});
+// Conditions, Rage and the toggled auras switch these on and off (tokens, Hit Points and features: aura-sync.js).
 for (const h of ["createActiveEffect", "deleteActiveEffect", "updateActiveEffect"]) Hooks.on(h, (e) => {
-  if (e.flags?.[MODULE_ID]?.aura || !(e.parent instanceof Actor) || !(e.statuses?.size || e.flags?.world?.cgaRage || e.flags?.world?.cgaAuraSource)) return;
-  for (const t of e.parent.getActiveTokens?.() ?? []) scheduleAuras(t.document.parent);
+  if (!e.flags?.[MODULE_ID]?.aura && (e.statuses?.size || e.flags?.world?.cgaRage || e.flags?.world?.cgaAuraSource)) scheduleActorAuras(e.parent);
 });
-Hooks.on("updateActor", (actor, changes) => {
-  if (!foundry.utils.hasProperty(changes, "system.attributes.hp.value") && !foundry.utils.hasProperty(changes, "system.abilities")) return;
-  for (const t of actor.getActiveTokens?.() ?? []) scheduleAuras(t.document.parent);
-});
-for (const h of ["createItem", "deleteItem"]) Hooks.on(h, (item) => { if (item.parent instanceof Actor) for (const t of item.parent.getActiveTokens?.() ?? []) scheduleAuras(t.document.parent); });
-Hooks.on("canvasReady", () => scheduleAuras(canvas.scene));
 
 // ------------------------------------------------------------------ Damage-reduction Reactions
 Hooks.on("midi-qol.preTargetDamageApplication", async (token, { ditem, workflow }) => {
@@ -317,6 +339,13 @@ const maChanges = (actor, w, monk) => {
     const base = w.system._source?.damage?.base ?? w.system.damage?.base ?? {};
     if (!base.custom?.enabled && Number(base.number ?? 1) <= 1 && Number(base.denomination ?? 0) < die) {
       out.push(chgMA("system.damage.base.number", 1), chgMA("system.damage.base.denomination", die));
+      // Two-handed, a Versatile weapon rolls its own bigger die or the Martial Arts die. Left blank, dnd5e would step the
+      // Martial Arts die up a size (1d12 for a level 11 Monk's Spear).
+      if (w.system.properties?.has("ver")) {
+        const steps = CONFIG.DND5E.dieSteps, own = w.system._source?.damage?.versatile ?? {};
+        const two = Number(own.denomination) || steps[steps.indexOf(Number(base.denomination)) + 1] || 0;
+        out.push(chgMA("system.damage.versatile.number", 1), chgMA("system.damage.versatile.denomination", Math.max(two, die)));
+      }
     }
   }
   return out;

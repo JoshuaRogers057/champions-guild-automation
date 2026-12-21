@@ -178,6 +178,13 @@ Hooks.on("updateActor", async (actor, changes) => {
 //                                                                   takes the same damage
 const resistanceUsed = new Map(); // actor uuid -> combat turn key
 export const turnKey = () => (game.combat?.started ? `${game.combat.id}:${game.combat.round}:${game.combat.turn}` : `t${Math.floor(Date.now() / 6000)}`);
+// Rules that take damage off a creature after Resistances and before anything that happens at 0 Hit Points (Death Ward
+// ...): async (token, ditem, workflow) functions.
+export const BEFORE_DROP = [];
+// All the damage still coming, including what goes past 0 Hit Points (hpDamage stops at the Hit Points left).
+export const damageLeft = (ditem) => Math.floor(((ditem.calculatedDamages ?? ditem.damageDetail) ?? [])
+  .reduce((sum, d) => sum + (NOT_DAMAGE.has(d.type) ? 0 : Math.max(0, d.value ?? 0)), 0));
+const NOT_DAMAGE = new Set(["temphp", "healing", "vitality", "maximum", "midi-none"]);
 export function reduceDamage(ditem, amount, types) {
   let left = amount;
   for (const d of (ditem.calculatedDamages ?? ditem.damageDetail) ?? []) {
@@ -190,12 +197,15 @@ export function reduceDamage(ditem, amount, types) {
   }
   const done = amount - left;
   if (!done) return 0;
+  // Damage past 0 Hit Points goes first (hpDamage and tempDamage stop at what the creature has), then HP damage, then
+  // temp HP damage.
+  const past = Math.max(0, (ditem.totalDamage ?? 0) - Math.max(0, ditem.hpDamage ?? 0) - Math.max(0, ditem.tempDamage ?? 0));
   ditem.totalDamage = Math.max(0, (ditem.totalDamage ?? 0) - done);
-  // Take the reduction from HP damage first, then from temp HP damage.
-  const fromHp = Math.min(done, Math.max(0, ditem.hpDamage ?? 0));
+  const landed = Math.max(0, done - past);
+  const fromHp = Math.min(landed, Math.max(0, ditem.hpDamage ?? 0));
   ditem.hpDamage = (ditem.hpDamage ?? 0) - fromHp;
   ditem.newHP = (ditem.newHP ?? 0) + fromHp;
-  const fromTemp = done - fromHp;
+  const fromTemp = landed - fromHp;
   if (fromTemp > 0) {
     ditem.tempDamage = Math.max(0, (ditem.tempDamage ?? 0) - fromTemp);
     ditem.newTempHP = (ditem.newTempHP ?? 0) + fromTemp;
@@ -260,16 +270,6 @@ Hooks.on("midi-qol.preTargetDamageApplication", async (token, { ditem, workflow 
     }
     // Interception (fighting style): an ally within 5 ft may use its Reaction to cut the damage.
     if (wasHit && (ditem.hpDamage ?? 0) + (ditem.tempDamage ?? 0) > 0) await interception(token, ditem, workflow);
-    // Mage Slayer: a concentrating creature damaged by someone with the feat has Disadvantage on that Concentration save.
-    if (hasFeat(workflow?.actor, "mage-slayer") && workflow.actor !== actor && actor.statuses?.has("concentrating")
-      && (ditem.hpDamage ?? 0) + (ditem.tempDamage ?? 0) > 0) {
-      await MidiQOL.socket().executeAsGM("createEffects", { actorUuid: actor.uuid, effects: [{
-        name: "Mage Slayer: Disadvantage on Concentration", img: "icons/magic/control/debuff-energy-hold-teal-blue.webp", transfer: false,
-        duration: { seconds: 6 },
-        system: { changes: [{ key: "flags.midi-qol.disadvantage.concentration", value: "1", type: "override", priority: 50, phase: "initial" }] },
-        flags: { dae: { specialDuration: ["isSave"], stackable: "noneName" } }
-      }] }).catch((err) => console.warn(`${MODULE_ID} | Mage Slayer failed`, err));
-    }
     // Resistance (cantrip)
     const types = foundry.utils.getProperty(actor, `flags.${MODULE_ID}.resistance`);
     if (types && resistanceUsed.get(actor.uuid) !== turnKey()) {
@@ -282,6 +282,20 @@ Hooks.on("midi-qol.preTargetDamageApplication", async (token, { ditem, workflow 
           roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `Resistance: ${actor.name} takes ${cut} less ${list.join("/")} damage` });
         }
       }
+    }
+    // Damage something else takes instead (Arcane Ward, Projected Ward)
+    for (const rule of BEFORE_DROP) {
+      try { await rule(token, ditem, workflow); } catch (err) { console.warn(`${MODULE_ID} | damage rule failed`, err); }
+    }
+    // Mage Slayer: a concentrating creature damaged by someone with the feat has Disadvantage on that Concentration save.
+    if (hasFeat(workflow?.actor, "mage-slayer") && workflow.actor !== actor && actor.statuses?.has("concentrating")
+      && (ditem.hpDamage ?? 0) + (ditem.tempDamage ?? 0) > 0) {
+      await MidiQOL.socket().executeAsGM("createEffects", { actorUuid: actor.uuid, effects: [{
+        name: "Mage Slayer: Disadvantage on Concentration", img: "icons/magic/control/debuff-energy-hold-teal-blue.webp", transfer: false,
+        duration: { seconds: 6 },
+        system: { changes: [{ key: "flags.midi-qol.disadvantage.concentration", value: "1", type: "override", priority: 50, phase: "initial" }] },
+        flags: { dae: { specialDuration: ["isSave"], stackable: "noneName" } }
+      }] }).catch((err) => console.warn(`${MODULE_ID} | Mage Slayer failed`, err));
     }
     // Death Ward
     if (foundry.utils.getProperty(actor, `flags.${MODULE_ID}.deathWard`) && (ditem.oldHP ?? 0) > 0 && (ditem.newHP ?? 1) <= 0) {
@@ -653,7 +667,7 @@ export async function askOwner(actor, title, html) {
   try { return !!(await cgaSocket?.executeAsUser("askYesNo", user.id, title, html)); } catch (err) { return false; }
 }
 // A choice for the owner of `actor`: buttons = [{ action, label, default? }]. Resolves the picked action, or null.
-async function askChoiceHere(title, html, buttons, seconds = 30) {
+export async function askChoiceHere(title, html, buttons, seconds = 30) {
   return new Promise((resolve) => {
     let done = false;
     const finish = (v) => { if (!done) { done = true; resolve(v ?? null); } };

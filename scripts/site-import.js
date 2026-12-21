@@ -370,6 +370,33 @@ async function addFrom(actor, entries, siteKey) {
 
 // What the player picked. The website's note is lost if Mass Apply replaced the item first, but its text keeps it too.
 const choiceOf = (item) => siteFlag(item)?.choice ?? (/<strong>Chosen:<\/strong>\s*([^<]+)/i.exec(item.system.description?.value ?? "")?.[1]?.trim() || undefined);
+// Class features whose pick is a feature of its own in the compendium ("Elemental Fury: Primal Strike", "Blessed Strikes:
+// Divine Strike", "Primal Order: Warden"). The website sends the feature with the pick as text, so the picked one is added.
+const PICKED_FEATURES = ["elemental-fury", "blessed-strikes", "primal-order", "divine-order"];
+async function addPickedFeatures(actor) {
+  const { byIdent } = await lookups();
+  const pool = [...Object.values(byIdent.cga ?? {}).flat(), ...Object.values(byIdent.classes ?? {}).flat()].filter((e) => e.type === "feat");
+  const out = [];
+  for (const feat of actor.items.filter((i) => i.type === "feat" && PICKED_FEATURES.includes(i.system.identifier))) {
+    const prefix = `${feat.name.trim().toLowerCase()}: `;
+    if (actor.items.some((i) => i.type === "feat" && i.name.toLowerCase().startsWith(prefix))) continue;
+    const text = words(choiceOf(feat));
+    const entry = pool.find((e) => e.name.toLowerCase().startsWith(prefix) && text.includes(words(e.name.slice(prefix.length))));
+    if (!entry) {
+      if (siteFlag(feat)) ui.notifications.warn(`${actor.name}: no option is picked for ${feat.name}. Pick it on the website and export again, or drag the option onto the sheet.`);
+      continue;
+    }
+    const data = (await fromUuid(entry.uuid)).toObject();
+    delete data._id;
+    data._stats = { ...(data._stats ?? {}), compendiumSource: entry.uuid, duplicateSource: null };
+    const origin = feat.flags?.dnd5e?.advancementOrigin ?? grantedBy(actor, feat);
+    if (origin) foundry.utils.setProperty(data, "flags.dnd5e.advancementOrigin", origin);
+    foundry.utils.setProperty(data, `flags.${MODULE_ID}.site`, { kind: "added", key: feat.name, filled: entry.uuid });
+    await actor.createEmbeddedDocuments("Item", [data], { cgaSiteFill: true });
+    out.push(data.name);
+  }
+  return out;
+}
 async function addChoices(actor) {
   const { byIdent } = await lookups();
   const out = [];
@@ -579,36 +606,64 @@ Hooks.on("preCreateItem", (item) => {
 // ------------------------------------------------------------------ items an earlier import left wrong
 //  - Bag of Holding / Heward's Handy Haversack as a plain wondrous item (Mass Apply can't change an item's type): it
 //    becomes the CGA container, keeping its name, text and what it holds.
-//  - A magic staff as equipment (the website sends a staff without weapon numbers that way): it becomes the CGA staff,
-//    a Quarterstaff with its charges and spells, keeping its name, text, equipped, attuned and charges used.
+//  - A magic staff as equipment (the website sent a staff without weapon numbers that way): it becomes the CGA staff, the
+//    dnd5e one or a plain Quarterstaff with its charges and spells, keeping its name, text, equipped, attuned and charges
+//    used. A staff weapon without damage dice (dnd5e's Staff of the Python) gets the Quarterstaff's.
+//  - The option picked for Elemental Fury, Blessed Strikes, Primal Order or Divine Order, when it's only text.
 //  - "Shield +2" (and +N armor) imported as the plain item without its +N: it gets the +N back.
 //  - A spell scroll that can't cast ("Spell Scroll: Healing Word" from the website is the plain Spell Scroll): it's made
 //    again from the spell (the CGA version when there is one, so its automation comes along) the way dnd5e makes a
 //    scroll: the spell's actions with the scroll's save DC and attack bonus for its level, one use, used up when read.
 //    Its name, quantity and container are kept.
+const STAFF_DICE = { number: 1, denomination: 6, types: ["bludgeoning"] };
+const hasDice = (system) => !!Number(system.damage?.base?.denomination) || !!system.damage?.base?.custom?.enabled;
+const fillStaffDice = (system) => { foundry.utils.mergeObject((system.damage ??= {}).base ??= {}, STAFF_DICE); };
+const isBareStaff = (item) => item.type === "weapon" && item.system.type?.baseItem === "quarterstaff" && !hasDice(item._source.system);
+Hooks.on("preCreateItem", (item) => {
+  if (item.parent instanceof Actor && isBareStaff(item)) item.updateSource({ "system.damage.base": STAFF_DICE });
+});
 export async function repairItems(actor) {
   const done = [];
-  const staff = (i) => /^staff-of-|^staff$/.test(i.system.identifier ?? "") || /^staff of /i.test(i.name);
+  const staff = (i) => /(^|-)staff(-|$)/.test(i.system.identifier ?? "") || /^staff of /i.test(i.name);
   const retype = actor.items.filter((i) => i.type === "equipment" && (CONTAINERS.has(i.system.identifier) || staff(i)));
   if (retype.length) {
     const pack = game.packs.get(PACKS.cgaItems);
     const index = await pack?.getIndex({ fields: ["system.identifier"] });
+    const { byIdent } = await lookups();
     const create = [];
     for (const item of retype) {
       const ident = item.system.identifier || item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      const entry = index?.find((e) => e.system?.identifier === ident && e.type !== item.type);
-      if (!entry) continue;
-      const data = (await pack.getDocument(entry._id)).toObject();
+      // "Staff of Striking +3" and "Staff of Skulls (Ominous)" are the book's Staff of Striking and Staff of Skulls.
+      const names = staff(item) ? [ident, ident.replace(/-\d$/, ""), ident.replace(/-[a-z]+$/, "")] : [ident];
+      let entry = null, source = null;
+      for (const n of names) if ((entry = index?.find((e) => e.system?.identifier === n && e.type !== item.type))) break;
+      if (entry) source = await pack.getDocument(entry._id);
+      else if (staff(item)) {
+        for (const n of [...names.slice(0, 2), "quarterstaff"]) if ((entry = byIdent.items[n]?.find((e) => e.type === "weapon"))) break;
+        source = entry && await fromUuid(entry.uuid);
+      }
+      if (!source) continue;
+      const data = source.toObject();
+      const ours = source.pack === PACKS.cgaItems;
       const s = item.system;
       Object.assign(data.system, { description: s.description, quantity: s.quantity ?? 1, container: s.container ?? null });
       if (s.price?.value) data.system.price = s.price;
       if (entry.type === "weapon") {
-        Object.assign(data.system, { equipped: !!s.equipped, attuned: !!s.attuned });
+        Object.assign(data.system, { equipped: !!s.equipped, attuned: !!item._source.system.attuned });
         if (data.system.uses && s.uses?.spent) data.system.uses.spent = s.uses.spent;
+        if (!ours) {
+          data.system.identifier = ident;
+          if (s.rarity) data.system.rarity = s.rarity;
+          if (s.attunement) data.system.attunement = s.attunement;
+          data.system.properties = [...new Set([...(data.system.properties ?? []), ...(s.properties ?? []), "foc"])];
+        }
+        const plus = /\+\s*([1-3])\s*$/.exec(item.name)?.[1];
+        if (plus) data.system.magicalBonus = plus;
+        if (!hasDice(data.system)) fillStaffDice(data.system);
       }
       create.push({ ...data, _id: item.id, name: item.name, sort: item.sort, folder: item.folder?.id ?? null,
-        flags: foundry.utils.mergeObject(data.flags ?? {}, { [MODULE_ID]: item.flags?.[MODULE_ID] ?? {}, cat: { automation: { source: MODULE_ID } } }),
-        _stats: { ...(data._stats ?? {}), compendiumSource: entry.uuid ?? `Compendium.${PACKS.cgaItems}.Item.${entry._id}`, duplicateSource: null } });
+        flags: foundry.utils.mergeObject(data.flags ?? {}, { [MODULE_ID]: item.flags?.[MODULE_ID] ?? {}, ...(ours ? { cat: { automation: { source: MODULE_ID } } } : {}) }),
+        _stats: { ...(data._stats ?? {}), compendiumSource: source.uuid, duplicateSource: null } });
       done.push(entry.type === "weapon" ? `${item.name} is a staff (a Quarterstaff with its charges and spells)` : `${item.name} is a container`);
     }
     if (create.length) {
@@ -622,6 +677,12 @@ export async function repairItems(actor) {
     await actor.updateEmbeddedDocuments("Item", plus.map((i) => ({ _id: i.id, "system.armor.magicalBonus": /\+\s*([1-3])\s*$/.exec(i.name)[1] })), { cgaSiteFill: true });
     done.push(...plus.map((i) => `${i.name} has its +${/\+\s*([1-3])\s*$/.exec(i.name)[1]}`));
   }
+  const bare = actor.items.filter((i) => isBareStaff(i));
+  if (bare.length) {
+    await actor.updateEmbeddedDocuments("Item", bare.map((i) => ({ _id: i.id, "system.damage.base": STAFF_DICE })), { cgaSiteFill: true });
+    done.push(...bare.map((i) => `${i.name} has a Quarterstaff's damage`));
+  }
+  done.push(...await addPickedFeatures(actor));
   done.push(...await repairScrolls(actor));
   // Psionic Power belongs to both the Psi Warrior and the Soulknife; CAT picks each one's own automation by the subclass
   // that grants it. One added by hand isn't linked to a subclass: link it to the character's psionic subclass.

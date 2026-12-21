@@ -72,13 +72,37 @@ Hooks.on("midi-qol.preSavesComplete", async (workflow) => {
 });
 
 // ------------------------------------------------------------------ Bloodlust, Powerful Recovery: Hit Point Dice of 1-2 count as 3
-Hooks.on("dnd5e.preRollHitDieV2", (config) => {
+Hooks.on("dnd5e.preRollHitDieV2", (config, dialog, message) => {
   try {
     if (!feat(config?.subject, "bloodlust")) return;
     const r = config.rolls?.[0];
     if (!r?.parts?.length || /min3/.test(r.parts[0])) return;
-    r.parts[0] = r.parts[0].replace(/(\d*d\d+)(?![\dA-Za-z])/, "$1min3");
+    r.parts[0] = r.parts[0].replace(/(\d*d\d+)/, "$1min3");
+    // The die still shows its 1 or 2, so say on the card what it counted as.
+    const data = message?.data;
+    if (data) data.flavor = `${data.flavor ?? ""} (Bloodlust: a 1 or 2 counts as 3)`.trim();
   } catch (err) { console.warn(`${MODULE_ID} | Powerful Recovery failed`, err); }
+});
+
+// ------------------------------------------------------------------ Bloodlust, Sanguine Feast
+async function sanguineFeast(actor, bl, cls) {
+  markTurn("sanguine", actor);
+  await spend(bl); await spendHitDie(cls);
+  const r = await new Roll(`1${cls.system.hd.denomination}min3 + @abilities.con.mod`, actor.getRollData()).evaluate();
+  const gain = Math.max(0, r.total);
+  await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `Sanguine Feast: ${actor.name} regains ${gain} Hit Points (a 1 or 2 counts as 3)` });
+  const cur = hpOf(actor);
+  await updateActor(actor, { "system.attributes.hp.value": Math.min(Number(cur.effectiveMax ?? cur.max), Number(cur.value) + gain) });
+}
+// The feat's button, for a hit the module didn't see (no target selected, damage rolled by hand).
+Hooks.on("dnd5e.preUseActivity", (activity) => {
+  if (activity?.id !== "cgaSanguineFeast") return;
+  const bl = activity.item, actor = activity.actor, cls = hitDieClasses(actor)[0];
+  const no = usesLeft(bl, prof(actor)) <= 0 ? "Sanguine Feast has no uses left." : !cls ? `${actor.name} has no Hit Point Dice left.`
+    : usedThisTurn("sanguine", actor) ? "Sanguine Feast works once per turn." : null;
+  if (no) ui.notifications.warn(no);
+  else sanguineFeast(actor, actor.items.get(bl.id), cls).catch((err) => console.warn(`${MODULE_ID} | Sanguine Feast failed`, err));
+  return false;
 });
 
 // ------------------------------------------------------------------ Hits: Sanguine Feast, Frostbite, Flustering Strike
@@ -99,15 +123,7 @@ Hooks.on("midi-qol.RollComplete", async (workflow) => {
     if (bl && workflow.cgaBloodied?.length && !usedThisTurn("sanguine", actor) && usesLeft(bl, prof(actor)) > 0) {
       const hp = hpOf(actor), cls = hitDieClasses(actor)[0];
       if (cls && Number(hp.value) < Number(hp.effectiveMax ?? hp.max)
-        && await askOwner(actor, `Sanguine Feast: ${actor.name}`, `<p>You hit a Bloodied creature. Spend a Hit Point Die (${cls.system.hd.denomination}) to regain Hit Points (${usesLeft(bl, prof(actor))} uses left)?</p>`)) {
-        markTurn("sanguine", actor);
-        await spend(bl); await spendHitDie(cls);
-        const r = await new Roll(`1${cls.system.hd.denomination}min3 + @abilities.con.mod`, actor.getRollData()).evaluate();
-        const gain = Math.max(0, r.total);
-        await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `Sanguine Feast: ${actor.name} regains ${gain} Hit Points` });
-        const cur = hpOf(actor);
-        await updateActor(actor, { "system.attributes.hp.value": Math.min(Number(cur.effectiveMax ?? cur.max), Number(cur.value) + gain) });
-      }
+        && await askOwner(actor, `Sanguine Feast: ${actor.name}`, `<p>You hit a Bloodied creature. Spend a Hit Point Die (${cls.system.hd.denomination}) to regain Hit Points (${usesLeft(bl, prof(actor))} uses left)?</p>`)) await sanguineFeast(actor, bl, cls);
     }
     // Frostbite: once per turn, a hit dealing Cold damage
     const cc = feat(actor, "cold-caster");

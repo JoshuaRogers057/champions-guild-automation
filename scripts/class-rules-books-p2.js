@@ -15,6 +15,7 @@ import { canReact, useReaction, say, tokenOf, isGM, chg, creatureType, spellClas
 import { feat, spend, saveStatuses } from "./background-feats.js";
 import { addEffect, updateActor, usedThisTurn, markTurn, hpOf, isBloodied } from "./feat-rules-books.js";
 import { classLevel } from "./class-rules.js";
+import { registerAuras, scheduleAuras } from "./aura-sync.js";
 import { runAct, bonusRoll, heal, tempHP, removeEffects, statusEffect, spItem, summonOrigin, summonerOf, hits, targetsOf, sceneTokens, tokensOf,
   hostile, myTurn, mod, usesOf, alive, isAttack, rangedAttack, hidden, artificerSpell, onceKey, rollTypes, cap } from "./class-rules-books.js";
 
@@ -82,7 +83,7 @@ Hooks.on("midi-qol.RollComplete", async (workflow) => {
     const tgt = hits(workflow)[0] ?? targetsOf(workflow)[0];
 
     // ---- activities
-    if (/^genie-shield-/.test(id)) { await item.setFlag("world", "cgaShieldType", id.slice(13)); scheduleAuras(); return say(actor, `<strong>Aura of Elemental Shielding:</strong> ${cap(id.slice(13))} Resistance.`); }
+    if (/^genie-shield-/.test(id)) { await item.setFlag("world", "cgaShieldType", id.slice(13)); scheduleAuras(canvas.scene); return say(actor, `<strong>Aura of Elemental Shielding:</strong> ${cap(id.slice(13))} Resistance.`); }
     if (id === "mystic-focus-convert") return slotToFocus(actor);
     if (id === "distant-restore") { const bt = feat(actor, "benign-transposition"); if (bt && Number(bt.system.uses.spent) > 0) await bt.update({ "system.uses.spent": Number(bt.system.uses.spent) - 1 }); return say(actor, "<strong>Distant Transposition:</strong> one Benign Transposition use restored."); }
     if (id === "cgacd-dispelling-restore") { const dr = feat(actor, "dispelling-recovery"); if (dr) await dr.update({ "system.uses.spent": 0 }); return say(actor, "<strong>Dispelling Recovery</strong> is ready again."); }
@@ -621,14 +622,13 @@ Hooks.on("deleteActiveEffect", async (effect) => {
 });
 
 // ------------------------------------------------------------------ Auras: Aura of Elemental Shielding, Vestige Power (shared Resistance)
-let auraTimer = null;
-function scheduleAuras() { if (!isGM()) return; clearTimeout(auraTimer); auraTimer = setTimeout(() => sweepAuras(canvas.scene).catch((err) => console.warn(`${MODULE_ID} | P2 auras failed`, err)), 400); }
 const VESTIGE_TYPE = { celestial: "radiant", fiend: "fire", undead: "necrotic" };
-async function sweepAuras(scene) {
-  if (!scene) return;
-  const want = new Map(); // actor -> [{key, name, changes}]
-  const add = (a, e) => { if (!want.has(a)) want.set(a, []); want.get(a).push(e); };
-  const toks = scene.tokens.contents.filter((t) => t.actor);
+registerAuras((scene, toks) => {
+  const want = new Map();
+  const add = (a, { key, name, img, changes }) => {
+    if (!want.has(a)) want.set(a, []);
+    want.get(a).push({ same: (e) => e.flags.world.cgaBookAura === key && e.name === name, data: { name, img, flags: { world: { cgaBookAura: key } }, system: { changes } } });
+  };
   for (const p of toks) {
     const a = p.actor;
     const ae = feat(a, "aura-of-elemental-shielding");
@@ -644,16 +644,5 @@ async function sweepAuras(scene) {
       }
     }
   }
-  for (const t of toks) {
-    const a = t.actor, have = a.effects.filter((e) => e.flags?.world?.cgaBookAura), need = want.get(a) ?? [];
-    const drop = have.filter((e) => !need.some((n) => n.key === e.flags.world.cgaBookAura && n.name === e.name)).map((e) => e.id);
-    if (drop.length) await removeEffects(a, drop);
-    for (const n of need) if (!have.some((e) => e.flags.world.cgaBookAura === n.key && e.name === n.name))
-      await addEffect(a, { name: n.name, img: n.img, transfer: false, flags: { world: { cgaBookAura: n.key } }, system: { changes: n.changes } });
-  }
-}
-for (const h of ["moveToken", "createToken", "deleteToken"]) Hooks.on(h, () => scheduleAuras());
-Hooks.on("updateToken", (doc, changes) => { if ("x" in changes || "y" in changes || "disposition" in changes) scheduleAuras(); });
-Hooks.on("createItem", (item) => { if (["aura-of-elemental-shielding", "vestige-power"].includes(item.system?.identifier)) scheduleAuras(); });
-Hooks.on("deleteItem", (item) => { if (["aura-of-elemental-shielding", "vestige-power"].includes(item.system?.identifier)) scheduleAuras(); });
-Hooks.on("canvasReady", () => scheduleAuras());
+  return { owns: (e) => !!e.flags?.world?.cgaBookAura, want };
+});

@@ -210,7 +210,7 @@ switch (id) {
   // ======================================================================= Cleric / Druid strikes
   case "blessed-strikes-divine-strike":
   case "elemental-fury-primal-strike": {
-    if (pass !== "DamageBonus" || !activity?.attack || usedThisTurn() || !hitTokens().length || !firstCall(pass)) return;
+    if (pass !== "DamageBonus" || !activity?.attack || !isMyTurn() || usedThisTurn() || !hitTokens().length || !firstCall(pass)) return; // "once on each of your turns"
     const primal = id === "elemental-fury-primal-strike";
     const beastAttack = primal && !!actor.flags?.dnd5e?.isPolymorphed;
     if (!(isWeapon || beastAttack)) return;

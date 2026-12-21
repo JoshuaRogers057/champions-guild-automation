@@ -2011,7 +2011,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "Primal Strike 2d8 handled by Elemental Fury; range extension manual.",
+   "note": "Primal Strike 2d8 handled by Elemental Fury; Potent Spellcasting +300 ft on Druid cantrips (module).",
    "identifier": "improved-elemental-fury"
   },
   {
@@ -3760,7 +3760,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "+CHA to saves for you and allies in 10/30 ft, kept up to date as tokens move (module rule)",
+   "note": "+CHA to saves for you and allies in 10/30 ft, added when the save is rolled (module rule)",
    "identifier": "aura-of-protection"
   },
   {

@@ -9,6 +9,7 @@
 //  - Animated Shield: Animate Shield / End Animation (Bonus Actions). While animated (1 minute) the shield keeps its AC
 //    but leaves the hands free, so midi-qol's "no Two-Handed or off-hand attacks with a shield" rule lets them through.
 //    It ends early if the wielder is Incapacitated or dies, or stops holding (equipped) or attuning to the shield.
+//  - Driftglobe: Light and Daylight replace each other (one globe), and Put Out the Light ends either.
 import { MODULE_ID, isIncapacitated } from "./main.js";
 import { isMagicItem, attuned, say, chg, PASSIVES, ITEM_TOGGLES } from "./item-rules.js";
 
@@ -21,12 +22,36 @@ PASSIVES.push(
 );
 ITEM_TOGGLES.push({ ident: "thunderous-greatclub", keys: ["system.abilities.str.value"], off: () => true });
 
+// ------------------------------------------------------------------ Driftglobe
+Hooks.on("dnd5e.postUseActivity", (activity) => {
+  if (!["cgaDriftLight000", "cgaDriftDaylight", "cgaDriftOff00000"].includes(activity?.id) || !activity.actor) return;
+  const lit = activity.actor.effects.filter((e) => e.flags?.[MODULE_ID]?.driftglobe).map((e) => e.id);
+  if (lit.length) activity.actor.deleteEmbeddedDocuments("ActiveEffect", lit).catch(() => {});
+});
+
 // ------------------------------------------------------------------ Staffs that cast spells from charges
 // What happens to the staff when the last charge is spent and the d20 comes up 1.
 const LAST_CHARGE = {
   "staff-of-healing": "vanishes in a flash of light, lost forever",
-  "staff-of-fire": "crumbles into cinders and is destroyed"
+  "staff-of-fire": "crumbles into cinders and is destroyed",
+  "staff-of-birdcalls": "explodes in a harmless cloud of bird feathers and is lost forever",
+  "staff-of-flowers": "turns into flower petals and is lost forever"
 };
+async function lastCharge(actor, staff, key) {
+  if (!staff?.system.uses?.max || Number(staff.system.uses.value ?? 0) > 0) return;
+  const roll = await new Roll("1d20").evaluate();
+  await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `${staff.name}: the last charge is spent (on a 1 the staff ${LAST_CHARGE[key]})` });
+  if (roll.total !== 1) return;
+  await actor.deleteEmbeddedDocuments("Item", [staff.id]);
+  say(actor, `<strong>${staff.name}</strong> ${LAST_CHARGE[key]}.`);
+}
+// The Staff of Birdcalls and the Staff of Flowers spend their charge on their own button.
+Hooks.on("dnd5e.postUseActivity", (activity, usageConfig, results) => {
+  if (activity?.id !== "cgaStaffCharge00" || !results?.updates?.item?.length) return;
+  const { actor, item } = activity;
+  const key = Object.keys(LAST_CHARGE).find((k) => isMagicItem(item, k));
+  if (key) lastCharge(actor, actor.items.get(item.id), key).catch((err) => console.warn(`${MODULE_ID} | staff last charge failed`, err));
+});
 // The staff (and its cast activity) behind a spell the character cast from it. The spell is dnd5e's cached copy on
 // the character, linked to the staff's cast activity.
 function staffOf(activity) {
@@ -60,13 +85,7 @@ Hooks.on("dnd5e.postUseActivity", async (activity, usageConfig, results) => {
     // Only a casting that spent the staff's charges (results.updates lists the staff's own update).
     if (!src || !isCasting(activity) || !results?.updates?.item?.some?.((u) => u._id === src.staff.id)) return;
     const actor = src.staff.actor;
-    const staff = actor?.items.get(src.staff.id);
-    if (!staff || !staff.system.uses?.max || Number(staff.system.uses.value ?? 0) > 0) return;
-    const roll = await new Roll("1d20").evaluate();
-    await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `${staff.name}: the last charge is spent (on a 1 the staff ${LAST_CHARGE[src.key]})` });
-    if (roll.total !== 1) return;
-    await actor.deleteEmbeddedDocuments("Item", [staff.id]);
-    say(actor, `<strong>${staff.name}</strong> ${LAST_CHARGE[src.key]}.`);
+    await lastCharge(actor, actor?.items.get(src.staff.id), src.key);
   } catch (err) { console.warn(`${MODULE_ID} | staff last charge failed`, err); }
 });
 

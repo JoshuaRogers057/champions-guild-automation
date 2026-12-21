@@ -14,7 +14,7 @@
 //    a saved spell of level 7 or lower has no effect), Periapt of Wound Closure (death saves of 9 or lower count as
 //    10, Hit Point Dice heal double), Sword of Answering (Reaction attack with Advantage at a creature that damages you).
 import { MODULE_ID, askOwner, askChoice, edgeDistance, isIncapacitated, turnKey, reduceDamage } from "./main.js";
-import { isMagicItem, wasThrown, magicItem, attuned, creatureType, spendUse, canReact, useReaction, say, chg, tokenOf, isGM,
+import { isMagicItem, isSwordOf, wasThrown, magicItem, attuned, creatureType, spendUse, canReact, useReaction, say, chg, tokenOf, isGM,
   ON_HIT, PASSIVES, ITEM_TOGGLES, wearsArmor } from "./item-rules.js";
 
 const hasType = (actor, t) => new RegExp(`\\b${t}`).test(creatureType(actor));
@@ -441,17 +441,20 @@ const isSharpness = (item) => item?.type === "weapon" && (isMagicItem(item, "swo
   || /(^|-)of-sharpness(-|$)/.test(item.system?.identifier ?? "") || /(^|-)of-sharpness(-|$)/.test(slugOf(item.name))
   || !!item.effects?.some(SHARPNESS_FX));
 ON_HIT.push(
-  { ident: "sword-of-life-stealing", label: "Sword of Life Stealing", builtIn: hasMidiMacro, bonus: async (wf) => (natural20(wf)
+  { ident: "sword-of-life-stealing", label: "Life Stealing", match: (wf) => isSwordOf(wf.item, "life-stealing") && attuned(wf.item), builtIn: hasMidiMacro, bonus: async (wf) => (natural20(wf)
       && hits(wf).some((t) => !hasType(t.actor, "construct") && !hasType(t.actor, "undead")) ? [{ formula: "15", type: "necrotic", crit: false }] : null) },
   { ident: "sword-of-sharpness", label: "Sword of Sharpness", match: (wf) => isSharpness(wf.item) && attuned(wf.item), builtIn: hasMidiMacro,
     bonus: async (wf) => (natural20(wf) ? [{ formula: "14", type: "slashing", crit: false }] : null) }
 );
-// dnd5e's 2024 Sword of Sharpness enchantment gives the attack "+14d1[necrotic]" on every critical hit (a 19 for a
-// Champion too, and the wrong damage type). The rule above is the extra damage, so that change is taken off the weapon.
+// dnd5e's 2024 enchantments for Sharpness ("+14d1[necrotic]", the wrong type) and Life Stealing ("+15[necrotic]") add their
+// damage on every critical hit (a 19 for a Champion too, and against Constructs and Undead). The rules above are the extra
+// damage, so that change is taken off the weapon.
+const LIFE_FX = (e) => e.type === "enchantment" && /life stealing/i.test(e.name ?? "");
+const CRIT_FX = (e) => SHARPNESS_FX(e) || LIFE_FX(e);
 const CRIT_KEY = "activities[attack].damage.critical.bonus";
 async function fixSharpness(item) {
   if (!isGM() || item?.type !== "weapon" || !(item.parent instanceof Actor)) return;
-  for (const e of item.effects.filter(SHARPNESS_FX)) {
+  for (const e of item.effects.filter(CRIT_FX)) {
     const src = e._source.system?.changes ?? e._source.changes ?? [];
     if (!src.some((c) => c.key === CRIT_KEY)) continue;
     const keep = src.filter((c) => c.key !== CRIT_KEY);
@@ -459,7 +462,7 @@ async function fixSharpness(item) {
       .catch((err) => console.warn(`${MODULE_ID} | Sharpness critical bonus removal failed`, err));
   }
 }
-Hooks.on("createActiveEffect", (effect) => { if (effect.parent instanceof Item && SHARPNESS_FX(effect)) fixSharpness(effect.parent); });
+Hooks.on("createActiveEffect", (effect) => { if (effect.parent instanceof Item && CRIT_FX(effect)) fixSharpness(effect.parent); });
 Hooks.on("createItem", (item) => fixSharpness(item));
 Hooks.once("ready", () => { if (isGM()) for (const a of game.actors) for (const i of a.items) fixSharpness(i); });
 Hooks.on(`${MODULE_ID}.applied`, (actor) => { for (const i of actor?.items ?? []) fixSharpness(i); });
@@ -468,8 +471,12 @@ Hooks.on("midi-qol.RollComplete", async (workflow) => {
     const item = workflow?.item, actor = workflow?.actor;
     if (!item || !actor || !natural20(workflow) || hasMidiMacro(item)) return;
     const targets = hits(workflow);
-    if (isMagicItem(item, "sword-of-life-stealing") && attuned(item) && targets.some((t) => !hasType(t.actor, "construct") && !hasType(t.actor, "undead"))) {
-      if (Number(actor.system.attributes.hp.temp ?? 0) < 15) { await gmUpdateActor(actor, { "system.attributes.hp.temp": 15 }); say(actor, `<strong>Sword of Life Stealing:</strong> ${actor.name} gains 15 Temporary Hit Points.`); }
+    const drained = isSwordOf(item, "life-stealing") && attuned(item) ? targets.find((t) => !hasType(t.actor, "construct") && !hasType(t.actor, "undead")) : null;
+    if (drained) {
+      // The Necrotic damage it took: 15, or what an Immunity, Resistance or Vulnerability makes of it.
+      const tr = drained.actor.system.traits ?? {}, has = (k) => !!tr[k]?.value?.has?.("necrotic");
+      const temp = has("di") ? 0 : Math.floor(15 * (has("dr") ? 0.5 : 1)) * (has("dv") ? 2 : 1);
+      if (Number(actor.system.attributes.hp.temp ?? 0) < temp) { await gmUpdateActor(actor, { "system.attributes.hp.temp": temp }); say(actor, `<strong>Life Stealing:</strong> ${actor.name} gains ${temp} Temporary Hit Points.`); }
     }
     if (isSharpness(item) && attuned(item) && !workflow.targets?.size)
       say(actor, `<strong>Sword of Sharpness:</strong> a 20 on the d20 - the creature hit gains 1 Exhaustion level (no target was selected, so apply it to them).`);

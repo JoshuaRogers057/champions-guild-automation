@@ -152,6 +152,65 @@
           "includeBase": true,
           "parts": []
         }
+      },
+      "cgaStaffCharge00": {
+        "_id": "cgaStaffCharge00",
+        "type": "utility",
+        "name": "Make a Bird Sound",
+        "sort": 1,
+        "description": {
+          "chatFlavor": "A finch’s chirp, a raven’s caw, a duck’s quack, a chicken’s cluck, a goose’s honk, a loon’s call, a turkey’s gobble, a seagull’s cry, an owl’s hoot or an eagle’s shriek, heard out to 120 feet."
+        },
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "Magic action, while holding the staff",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "itemUses",
+              "target": "",
+              "value": "1",
+              "scaling": {}
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": true
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "override": true,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        }
       }
     },
     "ammunition": {},
@@ -169,8 +228,8 @@
   "flags": {
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: built for the website import (picture, type, uses); rules text comes from the character's item."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: a Quarterstaff; its button spends a charge (last charge: d20, on a 1 the staff is lost)."
       }
     }
   },

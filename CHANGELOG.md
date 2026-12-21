@@ -3,6 +3,70 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.60.3
+
+- **Arcane Ward** (2.0.0; run Mass Apply) is rebuilt on the 2024 rules, replacing midi-qol's sample macro:
+  - **The ward stops the damage.** Before, the same damage hit the ward and the character, and a hit that dropped the
+    character to 0 ignored the ward. Now the ward takes it first (before Temporary Hit Points, after Resistances and
+    Vulnerabilities) and only what's left over reaches the character. This covers attacks, spells, damage typed on the
+    token and the damage tools; setting Hit Points to a number doesn't touch the ward. midi-qol's Undo gives the ward its
+    Hit Points back.
+  - **Casting an Abjuration spell with a spell slot creates the ward**, or restores twice the slot's level if it's up.
+    Cantrips, rituals and castings without a slot don't. The Create Ward button is gone.
+  - **Restore Ward** asks which spell slot to expend, showing the slots left and the Hit Points each restores.
+  - The ward lasts until a Long Rest, even at 0 Hit Points. Its Hit Points are the feature's uses on the sheet.
+- **Projected Ward** counts all the damage, including what goes past 0 Hit Points, needs the Abjurer to see the creature,
+  and is asked before Death Ward and similar features are spent.
+- **Spell Resistance** (Abjurer 14) is counted before the ward, and no longer halves damage the character already resists.
+- **Auras no longer stutter the game** when a Paladin (or anyone near one) moves. No Mass Apply needed:
+  - **Aura of Protection** is worked out when a saving throw is rolled, instead of being an effect added to and removed
+    from everyone who walks in and out. The roll shows it ("+ 4[Aura of Protection]"), Death and Concentration saves
+    included. The effect icon is gone, and the save numbers on the sheet no longer include it. Old Aura of Protection
+    effects are removed when the GM loads the world.
+  - The auras that change the sheet (Courage, Devotion, Warding, Alacrity, Elemental Shielding, Holy Avenger, Fortified
+    Position ...) are still effects, but one scan handles them all and sends every change as a single update, without the
+    floating "+(Aura of Courage)" text.
+- Damage reductions work out correctly when the damage is more than the creature's Hit Points, so features that trigger
+  on dropping to 0 aren't skipped or spent by mistake.
+- **Features that let you choose how much to spend now ask.** midi-qol always spent the least without asking. Lay On
+  Hands, Warrior of the Gods, Font of Magic, Wand of Fireballs, Wand of Magic Missiles and every other item built this
+  way ask for the points, dice, charges or slot level first. Closing the dialog spends nothing. No Mass Apply needed.
+- **Lay On Hands**: the amount starts at, and can't go over, the Hit Points the target is missing. **Remove Poison** now
+  ends the Poisoned condition (it spent the 5 points and left it).
+- **Find Steed** (2.0.0; run Mass Apply) is one action that always asks for the slot level and the steed's type. The
+  steed arrives with full Hit Points and, from a level 4+ slot, a 60 ft Fly Speed. A new steed replaces the old one, and
+  a steed at 0 Hit Points disappears. Faithful Steed's free casting asks only for the type.
+- **Reactions that have nothing to do with being hit** (Feather Fall, Counterspell, Slow Fall, Cutting Words, Flash of
+  Genius ...) are no longer offered when an attack hits. Shield and the like still are.
+- **Font of Inspiration**: a Short Rest restores all Bardic Inspiration, not only a Long Rest. Trading a slot asks which
+  one, and is refused when Bardic Inspiration is full.
+- **Bloodlust** (1.1.0; run Mass Apply): **Sanguine Feast** also has its own button on the feat, once per turn, besides
+  the question after a hit on a Bloodied creature. The Hit Die card says that a 1 or 2 counts as 3.
+- **Driftglobe** (2.0.0; run Mass Apply): **Light**, **Daylight** (once per dawn), **Float** and **Put Out the Light**.
+  Light and Daylight replace each other.
+- **Hag Eye** (2.0.0; run Mass Apply): casts **Darkvision** and **See Invisibility** on the wearer, one charge each.
+- **Weapons of Wounding, Life Stealing and Vicious weapons** work for every weapon type, from the website, the
+  compendium or renamed by hand (they only knew the swords). No Mass Apply needed:
+  - **Wounding**: 2d6 Necrotic damage, added once, and the Constitution save. A wounded creature can't regain Hit Points
+    by any means, Hit Dice included, until it makes the save at the end of its turn.
+  - **Vicious**: 2d6 of the weapon's own type on every hit, not doubled up when the weapon already has it built in.
+  - **Life Stealing**: only on a 20 on the d20 (it was any Critical Hit), not against Constructs or Undead. The Temporary
+    Hit Points match the Necrotic damage dealt after Resistance.
+- **Martial Arts** (1.4.0; run Mass Apply): a **Bonus Unarmed Strike** button (Bonus Action) that opens the Unarmed
+  Strike. It's refused in armor or with a Shield. A Versatile Monk weapon used two-handed rolls the Martial Arts die or
+  its own two-handed die, whichever is bigger; it rolled one size too high (1d12 at level 11).
+- **Elemental Fury, Blessed Strikes, Primal Order, Divine Order** (run Mass Apply): a character from the website had the
+  pick only as text, so Potent Spellcasting, Primal Strike or Divine Strike never did anything. Mass Apply now adds the
+  picked option, also to characters imported earlier, and says so when nothing was picked.
+  - **Primal Strike** and **Divine Strike** (1.2.0) work on your own turn only, not on Opportunity Attacks.
+  - **Improved Elemental Fury** (1.1.0) with Potent Spellcasting: Druid cantrips with a range of 10 ft or more reach 300 ft
+    further.
+- **Staffs** (run Mass Apply): every magic staff is a weapon you can attack with like a Quarterstaff. Ones imported
+  earlier as plain equipment (Staff of Striking, Withering, Thunder and Lightning, the Python, Skulls, Continual Flames)
+  are turned into the weapon. The Staff of the Python has a Quarterstaff's damage (dnd5e's has none).
+  - **Staff of Birdcalls** and **Staff of Flowers** (1.1.0) have a button that spends a charge, with the d20 for the last one.
+  - **Staff of Skulls** (1.1.0) is a weapon.
+
 ## 0.60.2
 
 - **Animated Shield** (new, 1.0.0; run Mass Apply): **Animate Shield** (Bonus Action, while holding and attuned to the

@@ -5,7 +5,7 @@
 //  - Attack-roll Reactions: Guided Strike (+10), Homing Strikes (psi die), Illusory Self (the attack misses),
 //    Restore Balance (cancel Advantage/Disadvantage), Warding Flare (Disadvantage; Improved: target's temp HP).
 //  - Countercharm: reroll a failed save against Charmed/Frightened with Advantage.
-//  - Damage: Multiattack Defense, Bastion of Law ward dice, Projected Ward (Arcane Ward for someone else).
+//  - Damage: Multiattack Defense, Bastion of Law ward dice.
 //  - Eldritch Hex: Hex also gives Disadvantage on saves of the hexed ability.
 //  - Improved Circle Forms: +WIS to CON saves (and the Radiant option) in Wild Shape.
 //  - Cosmic Omen (Weal/Woe) rolled on every Long Rest; Improved Warding Flare recharges on a Short Rest.
@@ -64,21 +64,6 @@ Hooks.on("midi-qol.preTargetDamageApplication", async (token, { ditem, workflow 
         if (dice - n <= 0) asGM("deleteEffectsByUuid", { effectsToDelete: [ward.uuid] });
         else asGM("updateEffects", { actorUuid: actor.uuid, updates: [{ _id: ward.id, "flags.world.cgaBastion": dice - n, name: `Bastion of Law: ${dice - n}d8` }] });
       }
-    }
-    // Projected Ward: an Abjurer within 30 ft spends Arcane Ward HP (and a Reaction) on someone else
-    for (const w of scene?.tokens ?? []) {
-      if (dealt() <= 0) break;
-      if (!w.actor || w === tokenDoc || w.disposition !== tokenDoc.disposition || !hasFeat(w.actor, "projected-ward") || !canReact(w.actor)) continue;
-      const wardItem = featItem(w.actor, "arcane-ward");
-      const act = wardItem?.system?.activities?.contents?.[0];
-      const hp = Number(act?.uses?.value ?? 0);
-      if (hp <= 0 || edgeDistance(w, tokenDoc, scene) > 30) continue;
-      if (!(await askOwner(w.actor, `Projected Ward: ${w.name}`, `<p>${tokenDoc.name} takes ${dealt()} damage. Use your Reaction to have your Arcane Ward (${hp} HP) take it?</p>`))) continue;
-      const cut = reduceDamage(ditem, Math.min(hp, dealt()));
-      await useReaction(w.actor);
-      await asGM("updateItems", { actorUuid: w.actor.uuid, updates: [{ _id: wardItem.id, [`system.activities.${act.id}.uses.spent`]: Number(act.uses.spent ?? 0) + cut }] });
-      say(w.actor, `<strong>Projected Ward:</strong> ${w.name}'s Arcane Ward absorbs ${cut} damage for ${tokenDoc.name} (${hp - cut} left).`);
-      break;
     }
     // Multiattack Defense (Hunter): the attacker has Disadvantage on its other attacks against you this turn
     if (wasHit && attacker && attacker !== actor && featItem(actor, "defensive-tactics")?.getFlag("world", "cgaTactic") === "multiattack") {

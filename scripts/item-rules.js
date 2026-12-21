@@ -16,6 +16,7 @@
 //  - Passive effects: Mantle of Spell Resistance, Adamantine Armor (no crits against you), Bracers of Defense (off in
 //    armor or with a Shield). Boots of Speed: Opportunity Attacks against you have Disadvantage while they are active.
 import { MODULE_ID, reduceDamage, askOwner, askChoice, edgeDistance, isIncapacitated, turnKey, automated } from "./main.js";
+import { registerAuras, scheduleActorAuras } from "./aura-sync.js";
 
 export const isGM = () => game.users.activeGM?.isSelf;
 export const tokenOf = (t) => t?.document ?? t;
@@ -30,6 +31,15 @@ export function isMagicItem(item, ident) {
   const id = item?.system?.identifier ?? "";
   return id === ident || id.startsWith(`${ident}-`) || slug(item?.name).startsWith(ident);
 }
+// The book's "Sword of Wounding" is any of six weapons, so it's really a "Glaive of Wounding" (a website or hand-made item)
+// or a Glaive carrying the compendium's enchantment, which keeps the glaive's identifier: match them all.
+const enchantedAs = (item, re) => !!item?.effects?.some?.((e) => e.type === "enchantment" && !e.disabled && re.test(slug(e.name)));
+export const isSwordOf = (item, what) => {
+  const re = new RegExp(`(^|-)of-${what}(-|$)`);
+  return item?.type === "weapon" && (isMagicItem(item, `sword-of-${what}`) || re.test(item.system?.identifier ?? "") || re.test(slug(item.name)) || enchantedAs(item, re));
+};
+export const isVicious = (item) => item?.type === "weapon"
+  && (/^vicious-/.test(item.system?.identifier ?? "") || /^vicious-/.test(slug(item.name)) || enchantedAs(item, /^vicious-/));
 export const attuned = (i) => i.system?.attunement !== "required" || !!i.system?.attuned;
 // The class a spell belongs to ("warlock"), "other" for a spell a feat or species grants, or "" when the spell doesn't
 // say (a website import). dnd5e 6 keeps it in sourceItem ("class:warlock", read through classIdentifier); the old
@@ -69,9 +79,17 @@ export const ON_HIT = [
     when: (target) => /\bundead\b/.test(creatureType(target)), builtIn: (item) => hasPart(item, 1, 8, "radiant", true) },
   // Sword of Wounding (2024): +2d6 Necrotic, then a DC 15 CON save or no regaining HP (see woundTargets below).
   // midi-qol's sample "Longsword of Wounding" is the 2014 item with its own macro: leave that one alone.
-  { ident: "sword-of-wounding", label: "Sword of Wounding", formula: "2d6", type: "necrotic", when: () => true,
-    builtIn: (item) => !!(item.flags?.["midi-qol"]?.onUseMacroName || item.flags?.dae?.macro?.command) }
+  // The compendium's enchantment adds the 2d6 to the attack itself.
+  { ident: "sword-of-wounding", label: "Wounding", formula: "2d6", type: "necrotic", when: () => true,
+    match: (wf) => isSwordOf(wf.item, "wounding") && attuned(wf.item), builtIn: (item, wf) => ownMacro(item)
+      || !!wf?.damageRolls?.some((r) => r.options?.type === "necrotic" && /\dd6/.test(r.formula)) },
+  // Vicious Weapon (2024): +2d6 of the weapon's own damage type on every hit. The compendium's enchantment and the
+  // website import put it in the weapon's base damage.
+  { ident: "vicious-weapon", label: "Vicious", formula: "2d6", type: (wf) => wf.damageRolls?.[0]?.options?.type ?? wf.item.system.damage?.base?.types?.first?.() ?? "slashing",
+    when: () => true, match: (wf) => isVicious(wf.item), builtIn: (item) => /2d6/.test(item.system.damage?.base?.bonus ?? "")
+      || item.system.activities.some((a) => a.type === "attack" && (a.damage?.parts ?? []).some((p, i) => i > 0 && p.number === 2 && p.denomination === 6)) }
 ];
+const ownMacro = (item) => !!(item.flags?.["midi-qol"]?.onUseMacroName || item.flags?.dae?.macro?.command);
 // Does one of the item's activities already roll this extra damage die (not counting the weapon's own first part)?
 export function hasPart(item, number, denomination, type, extraOnly = false) {
   return Object.values(item.system.activities?.contents ?? item.system.activities ?? {}).some((a) => (a.damage?.parts ?? [])
@@ -110,53 +128,34 @@ export const ITEM_AURAS = [
       description: "<p>Advantage on saving throws against spells and other magical effects (Holy Avenger).</p>",
       changes: [chg("flags.midi-qol.magicResistance.all", "1")] }) }
 ];
-const auraTimers = new Map();
-function scheduleItemAuras(scene) {
-  if (!scene || !isGM()) return;
-  clearTimeout(auraTimers.get(scene.id));
-  auraTimers.set(scene.id, setTimeout(() => sweepItemAuras(scene).catch((err) => console.warn(`${MODULE_ID} | item aura sweep failed`, err)), 450));
-}
-async function sweepItemAuras(scene) {
-  const tokens = scene.tokens.filter((t) => t.actor);
+registerAuras((scene, tokens) => {
   const want = new Map();
-  for (const src of tokens) {
-    for (const aura of ITEM_AURAS) {
-      const item = magicItem(src.actor, aura.ident, { worn: aura.worn !== false });
-      if (item && aura.active && !aura.active(src.actor, item)) continue;
-      if (!item || isIncapacitated(src.actor) || Number(src.actor.system.attributes.hp.value ?? 0) <= 0) continue;
-      const range = aura.range(src.actor);
-      for (const t of tokens) {
-        if (t === src && aura.self === false) continue;
-        if (t !== src && ((aura.targets !== "all" && t.disposition !== src.disposition) || edgeDistance(src, t, scene) > range)) continue;
-        if (!want.has(`${t.id}|${aura.key}`)) want.set(`${t.id}|${aura.key}`, { t, aura, src, item });
-      }
+  for (const src of tokens) for (const aura of ITEM_AURAS) {
+    const item = magicItem(src.actor, aura.ident, { worn: aura.worn !== false });
+    if (!item || (aura.active && !aura.active(src.actor, item)) || isIncapacitated(src.actor) || Number(src.actor.system.attributes?.hp?.value ?? 0) <= 0) continue;
+    const range = aura.range(src.actor), source = src.actor.uuid;
+    for (const t of tokens) {
+      if (t === src && aura.self === false) continue;
+      if (t !== src && ((aura.targets !== "all" && t.disposition !== src.disposition) || edgeDistance(src, t, scene) > range)) continue;
+      if (!want.has(t.actor)) want.set(t.actor, []);
+      const mine = want.get(t.actor);
+      if (mine.some((n) => n.key === aura.key)) continue;
+      const { name, img, description, changes } = aura.effect(src.actor);
+      mine.push({ key: aura.key, same: (e) => { const f = e.flags[MODULE_ID].itemAura; return f.key === aura.key && f.source === source; },
+        data: { name, img, description, origin: item.uuid, system: { changes }, flags: { [MODULE_ID]: { itemAura: { key: aura.key, source } } } } });
     }
   }
-  for (const t of tokens) {
-    const have = t.actor.effects.filter((e) => e.flags?.[MODULE_ID]?.itemAura);
-    for (const aura of ITEM_AURAS) {
-      const w = want.get(`${t.id}|${aura.key}`);
-      const cur = have.filter((e) => e.flags[MODULE_ID].itemAura.key === aura.key);
-      const keep = w ? cur.find((e) => e.flags[MODULE_ID].itemAura.source === w.src.actor.uuid) : null;
-      const drop = cur.filter((e) => e !== keep);
-      if (drop.length) await t.actor.deleteEmbeddedDocuments("ActiveEffect", drop.map((e) => e.id)).catch(() => {});
-      if (w && !keep) {
-        const data = w.aura.effect(w.src.actor);
-        await t.actor.createEmbeddedDocuments("ActiveEffect", [{ name: data.name, img: data.img, description: data.description, transfer: false, origin: w.item.uuid,
-          system: { changes: data.changes }, flags: { [MODULE_ID]: { itemAura: { key: aura.key, source: w.src.actor.uuid } } } }]).catch(() => {});
-      }
-    }
-  }
-}
-for (const h of ["moveToken", "createToken", "deleteToken"]) Hooks.on(h, (doc) => scheduleItemAuras(doc.parent));
-Hooks.on("updateToken", (doc, changes) => { if (["disposition", "hidden", "x", "y", "elevation"].some((k) => k in changes)) scheduleItemAuras(doc.parent); });
-const rescanActor = (actor) => { if (actor instanceof Actor) for (const t of actor.getActiveTokens?.() ?? []) scheduleItemAuras(t.document.parent); };
-for (const h of ["createItem", "deleteItem"]) Hooks.on(h, (item) => rescanActor(item.parent));
-Hooks.on("updateItem", (item, changes) => { if (foundry.utils.hasProperty(changes, "system.equipped") || foundry.utils.hasProperty(changes, "system.attuned")) rescanActor(item.parent); });
-Hooks.on("updateActor", (actor, changes) => { if (foundry.utils.hasProperty(changes, "system.attributes.hp.value")) rescanActor(actor); });
-// Any effect change can switch an aura on or off (a status, or an item "active" effect such as a lit candle).
-for (const h of ["createActiveEffect", "deleteActiveEffect", "updateActiveEffect"]) Hooks.on(h, (e) => { if (!e.flags?.[MODULE_ID]?.itemAura && !e.flags?.[MODULE_ID]?.passive) { rescanActor(e.parent); if (e.parent instanceof Actor) schedulePassives(e.parent); } });
-Hooks.on("canvasReady", () => scheduleItemAuras(canvas.scene));
+  return { owns: (e) => !!e.flags?.[MODULE_ID]?.itemAura, want };
+});
+Hooks.on("updateItem", (item, changes) => { if (foundry.utils.hasProperty(changes, "system.equipped") || foundry.utils.hasProperty(changes, "system.attuned")) scheduleActorAuras(item.parent); });
+// Any effect change can switch an aura on or off (a status, or an item "active" effect such as a lit candle), except the
+// aura effects themselves.
+for (const h of ["createActiveEffect", "deleteActiveEffect", "updateActiveEffect"]) Hooks.on(h, (e) => {
+  const mine = e.flags?.[MODULE_ID], isAura = !!mine?.aura || !!e.flags?.world?.cgaBookAura || !!e.flags?.world?.cgaShimmer;
+  if (mine?.itemAura || mine?.passive || !(e.parent instanceof Actor)) return;
+  if (!isAura) scheduleActorAuras(e.parent);
+  schedulePassives(e.parent);
+});
 
 // ------------------------------------------------------------------ Defender (first attack each turn)
 const defenderAsked = new Map(); // actor uuid -> turn key
@@ -306,7 +305,7 @@ Hooks.on("midi-qol.RollComplete", async (workflow) => {
   try {
     const item = workflow?.item;
     if (!item || !workflow.activity?.attack || !workflow.hitTargets?.size || !attuned(item)) return;
-    if (isMagicItem(item, "sword-of-wounding") && !ON_HIT.find((r) => r.ident === "sword-of-wounding").builtIn(item)) {
+    if (isSwordOf(item, "wounding") && !ownMacro(item)) {
       for (const t of Array.from(workflow.hitTargets)) {
         const target = tokenOf(t).actor;
         if (!target || Number(target.system.attributes?.hp?.value ?? 0) <= 0) continue;
@@ -334,6 +333,19 @@ Hooks.on("midi-qol.RollComplete", async (workflow) => {
       }
     }
   } catch (err) { console.warn(`${MODULE_ID} | on-hit item saves failed`, err); }
+});
+
+// Healing outside midi-qol's workflows (a chat card's Healing button, a Hit Point Die) doesn't work on them either.
+const cantHeal = (actor) => !!actor?.effects?.some?.((e) => !e.disabled && (e.system?.changes ?? e.changes ?? []).some((c) => c.key === `flags.${MODULE_ID}.noHealing`));
+Hooks.on("dnd5e.preApplyDamage", (actor, amount, updates, options) => {
+  if (!(Number(amount) < 0) || options?.midiUndo || !cantHeal(actor)) return;
+  say(actor, `<strong>Wounded:</strong> ${actor.name} can't regain Hit Points.`);
+  return false;
+});
+Hooks.on("dnd5e.rollHitDie", (rolls, { subject, updates } = {}) => {
+  if (!cantHeal(subject) || updates?.actor?.["system.attributes.hp.value"] === undefined) return;
+  delete updates.actor["system.attributes.hp.value"];
+  say(subject, `<strong>Wounded:</strong> ${subject.name} can't regain Hit Points.`);
 });
 
 // ------------------------------------------------------------------ Damage application: Holy Water, no-healing effects

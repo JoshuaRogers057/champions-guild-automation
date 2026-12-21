@@ -1,11 +1,65 @@
 {
-  "type": "equipment",
+  "type": "weapon",
   "system": {
     "type": {
-      "value": "trinket",
-      "subtype": ""
+      "value": "simpleM",
+      "baseItem": "quarterstaff"
     },
     "activities": {
+      "cgaIbSkulAttack0": {
+        "type": "attack",
+        "_id": "cgaIbSkulAttack0",
+        "sort": -1,
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
+        },
+        "description": {},
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "attack": {
+          "critical": {
+            "threshold": null
+          },
+          "flat": false,
+          "type": {}
+        },
+        "damage": {
+          "critical": {},
+          "includeBase": true,
+          "parts": []
+        }
+      },
       "cgaIbSkulChill00": {
         "sort": 0,
         "description": {
@@ -205,7 +259,7 @@
     },
     "quantity": 1,
     "weight": {
-      "value": 1,
+      "value": 4,
       "units": "lb"
     },
     "price": {
@@ -230,8 +284,50 @@
       "chat": ""
     },
     "properties": [
-      "mgc"
-    ]
+      "mgc",
+      "foc",
+      "ver"
+    ],
+    "damage": {
+      "versatile": {
+        "number": null,
+        "denomination": 0,
+        "bonus": "",
+        "types": [],
+        "custom": {
+          "enabled": false,
+          "formula": ""
+        },
+        "scaling": {
+          "mode": "",
+          "number": null,
+          "formula": ""
+        }
+      },
+      "base": {
+        "number": 1,
+        "denomination": 6,
+        "types": [
+          "bludgeoning"
+        ],
+        "custom": {
+          "enabled": false
+        },
+        "scaling": {
+          "number": 1
+        },
+        "bonus": ""
+      }
+    },
+    "range": {
+      "value": null,
+      "long": null,
+      "units": "",
+      "reach": null
+    },
+    "mastery": "topple",
+    "magicalBonus": null,
+    "proficient": null
   },
   "effects": [
     {
@@ -273,8 +369,13 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: Chill Touch cast, Pulverize save; Chattering Reaction and Intimidation Advantage by the module."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: Chill Touch cast, Pulverize save; Chattering Reaction and Intimidation Advantage by the module.",
+        "aliases": [
+          "staff-of-skulls-ominous",
+          "staff-of-skulls-chattering",
+          "staff-of-skulls-pulverizing"
+        ]
       }
     }
   }

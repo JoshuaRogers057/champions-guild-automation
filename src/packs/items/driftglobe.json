@@ -5,7 +5,7 @@
   "system": {
     "identifier": "driftglobe",
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Driftglobe.</p>"
+      "value": "<p><em>Champions Guild Automation:</em> Light sheds Bright Light for 20 ft and Dim Light for 20 ft more; Daylight sheds 60 ft of each for 1 hour, once per dawn. The light shows around whoever has the globe. Float is the Magic action to make it hover.</p>"
     },
     "source": {
       "rules": "2024"
@@ -31,22 +31,146 @@
     "equipped": false,
     "attuned": false,
     "activities": {
-      "cgaActa2560609d6": {
-        "_id": "cgaActa2560609d6",
+      "cgaDriftLight000": {
+        "_id": "cgaDriftLight000",
         "type": "utility",
-        "name": "",
+        "name": "Light",
         "sort": 0,
         "activation": {
-          "type": "action",
-          "value": 1,
-          "condition": "",
+          "type": "special",
+          "value": null,
+          "condition": "You are within 60 ft of the globe",
           "override": false
         },
         "consumption": {
           "scaling": {
             "allowed": false
           },
-          "spellSlot": true,
+          "spellSlot": false,
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "cgaDriftLightFx0"
+          }
+        ],
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "img": "icons/sundries/lights/candle-pillar-lit-yellow.webp"
+      },
+      "cgaDriftDaylight": {
+        "_id": "cgaDriftDaylight",
+        "type": "utility",
+        "name": "Daylight",
+        "sort": 1,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "You are within 60 ft of the globe",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": [
+            {
+              "type": "activityUses",
+              "value": "1",
+              "target": "",
+              "scaling": {
+                "mode": "",
+                "formula": ""
+              }
+            }
+          ]
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "cgaDriftDaylgFx0"
+          }
+        ],
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "override": false,
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "1",
+          "recovery": [
+            {
+              "period": "dawn",
+              "type": "recoverAll"
+            }
+          ]
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "img": "icons/magic/light/explosion-star-large-orange.webp"
+      },
+      "cgaDriftFloat000": {
+        "_id": "cgaDriftFloat000",
+        "type": "utility",
+        "name": "Float",
+        "sort": 2,
+        "activation": {
+          "type": "action",
+          "value": 1,
+          "condition": "The globe is illuminated",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
           "targets": []
         },
         "duration": {
@@ -65,10 +189,63 @@
             "units": "ft"
           },
           "affects": {
+            "type": "self",
             "choice": false
           },
           "override": false,
-          "prompt": true
+          "prompt": false
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": []
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false
+        },
+        "description": {
+          "chatFlavor": "The globe rises and hovers up to 5 feet off the ground until a creature grasps it. If you move more than 60 feet away, it follows until it is within 60 feet of you."
+        }
+      },
+      "cgaDriftOff00000": {
+        "_id": "cgaDriftOff00000",
+        "type": "utility",
+        "name": "Put Out the Light",
+        "sort": 3,
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "self",
+          "override": false
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "type": "self",
+            "choice": false
+          },
+          "override": false,
+          "prompt": false
         },
         "uses": {
           "spent": 0,
@@ -81,13 +258,144 @@
       }
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "cgaDriftLightFx0",
+      "name": "Driftglobe: Light",
+      "img": "icons/commodities/treasure/brooch-jewel-gold-blue.webp",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "description": "<p>The Driftglobe sheds Bright Light in a 20-foot radius and Dim Light for an additional 20 feet.</p>",
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "token.light.bright",
+            "type": "override",
+            "value": 20,
+            "phase": "final"
+          },
+          {
+            "key": "token.light.dim",
+            "type": "override",
+            "value": 40,
+            "phase": "final"
+          },
+          {
+            "key": "token.light.color",
+            "type": "override",
+            "value": "#fff4d6",
+            "phase": "final"
+          },
+          {
+            "key": "token.light.angle",
+            "type": "override",
+            "value": 360,
+            "phase": "final"
+          },
+          {
+            "key": "token.light.alpha",
+            "type": "override",
+            "value": 0.25,
+            "phase": "final"
+          },
+          {
+            "key": "token.light.luminosity",
+            "type": "override",
+            "value": 0.5,
+            "phase": "final"
+          },
+          {
+            "key": "token.light.attenuation",
+            "type": "override",
+            "value": 0.75,
+            "phase": "final"
+          }
+        ]
+      },
+      "flags": {
+        "champions-guild-automation": {
+          "driftglobe": true
+        }
+      },
+      "showIcon": 1
+    },
+    {
+      "_id": "cgaDriftDaylgFx0",
+      "name": "Driftglobe: Daylight",
+      "img": "icons/commodities/treasure/brooch-jewel-gold-blue.webp",
+      "type": "base",
+      "disabled": false,
+      "transfer": false,
+      "description": "<p>The Driftglobe sheds sunlight: Bright Light in a 60-foot radius and Dim Light for an additional 60 feet, for 1 hour.</p>",
+      "duration": {
+        "value": 3600,
+        "units": "seconds"
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "token.light.bright",
+            "type": "override",
+            "value": 60,
+            "phase": "final"
+          },
+          {
+            "key": "token.light.dim",
+            "type": "override",
+            "value": 120,
+            "phase": "final"
+          },
+          {
+            "key": "token.light.color",
+            "type": "override",
+            "value": "#fff4d6",
+            "phase": "final"
+          },
+          {
+            "key": "token.light.angle",
+            "type": "override",
+            "value": 360,
+            "phase": "final"
+          },
+          {
+            "key": "token.light.alpha",
+            "type": "override",
+            "value": 0.25,
+            "phase": "final"
+          },
+          {
+            "key": "token.light.luminosity",
+            "type": "override",
+            "value": 0.5,
+            "phase": "final"
+          },
+          {
+            "key": "token.light.attenuation",
+            "type": "override",
+            "value": 0.75,
+            "phase": "final"
+          }
+        ]
+      },
+      "flags": {
+        "champions-guild-automation": {
+          "driftglobe": true
+        }
+      },
+      "showIcon": 1
+    }
+  ],
   "_id": "cgaBJbx2yBVgafgo",
   "flags": {
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: built for the website import (picture, type, uses); rules text comes from the character's item."
+        "version": "2.0.0",
+        "notes": "Champions Guild Automation: Light, Daylight (once per dawn), Float and Put Out the Light; the light is on the token of whoever has the globe."
       }
     }
   }

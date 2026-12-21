@@ -186,7 +186,7 @@ Druid||3|Druid Subclass|PHB|done|3|CGA item (Mass Apply) since v0.46.0: built fo
 Druid||4|Ability Score Improvement|PHB|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: Sheet/advancement or manual
 Druid||5|Wild Resurgence|SRD|done|2|Fixed copy: Spends the other feature's uses by identifier, so it works on imported characters.
 Druid||7|Elemental Fury|SRD|done|1|Primal Strike (once per turn prompt for the type) and Potent Spellcasting (+WIS to Druid cantrips) items
-Druid||15|Improved Elemental Fury|SRD|done|3|Primal Strike 2d8 handled by Elemental Fury; range extension manual.
+Druid||15|Improved Elemental Fury|SRD|done|3|Primal Strike 2d8 handled by Elemental Fury; Potent Spellcasting +300 ft on Druid cantrips (module).
 Druid||18|Beast Spells|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: Sheet/advancement or manual
 Druid||19|Epic Boon|SRD|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Sheet/advancement or manual
 Druid||20|Archdruid|SRD|done|3|Fixed copy: Spends the other feature's uses by identifier, so it works on imported characters. Wild Shape uses worked out from your Druid level.
@@ -345,7 +345,7 @@ Paladin||3|Paladin Subclass|PHB|done|3|CGA item (Mass Apply) since v0.46.0: buil
 Paladin||4|Ability Score Improvement|PHB|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: Sheet/advancement or manual
 Paladin||5|Extra Attack|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: Sheet/advancement or manual
 Paladin||5|Faithful Steed|SRD|done|2|Fixed copy: Adds a free Find Steed cast (the compendium item had no activity).
-Paladin||6|Aura of Protection|SRD|done|1|+CHA to saves for you and allies in 10/30 ft, kept up to date as tokens move (module rule)
+Paladin||6|Aura of Protection|SRD|done|1|+CHA to saves for you and allies in 10/30 ft, added when the save is rolled (module rule)
 Paladin||9|Abjure Foes|SRD|done|2|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium WIS save Frightened (ends on damage)
 Paladin||10|Aura of Courage|SRD|done|2|Frightened immunity aura (module rule).
 Paladin||11|Radiant Strikes|SRD|done|1|CGA item (Mass Apply) since v0.45.0: midi-qol 14.7 removed its sample item, so the module keeps that version - 

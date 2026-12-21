@@ -5,7 +5,7 @@
   "img": "icons/magic/nature/leaf-arrowheads-glow-green.webp",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Primal Strike 2d8 handled by Elemental Fury; range extension manual.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> Primal Strike 2d8 handled by Elemental Fury; Potent Spellcasting +300 ft on Druid cantrips (module).</p>",
       "chat": ""
     },
     "source": {
@@ -41,8 +41,8 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: Primal Strike 2d8 handled by Elemental Fury; range extension manual."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: Primal Strike 2d8 is in Elemental Fury; Potent Spellcasting adds 300 ft to the range of Druid cantrips (module)."
       }
     }
   }

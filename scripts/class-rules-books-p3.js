@@ -16,6 +16,7 @@ import { feat, spend } from "./background-feats.js";
 import { blinkNextMove } from "./background-feats-p2.js";
 import { addEffect, updateActor, usedThisTurn, markTurn, hpOf, isBloodied, hitDieClasses, spendHitDie } from "./feat-rules-books.js";
 import { classLevel } from "./class-rules.js";
+import { registerAuras } from "./aura-sync.js";
 import { runAct, bonusRoll, heal, tempHP, removeEffects, removeStatus, statusEffect, spItem, summonOrigin, summonerOf, hits, targetsOf, sceneTokens, tokensOf,
   hostile, mod, usesOf, alive, isAttack, rangedAttack, hidden, artificerSpell, onceKey, rollTypes, retotal, cap } from "./class-rules-books.js";
 
@@ -545,20 +546,13 @@ async function spellStoring(actor) {
 }
 
 // ------------------------------------------------------------------ Fortified Position: Half Cover near your cannons
-let auraTimer = null;
-function scheduleCover() { if (!isGM()) return; clearTimeout(auraTimer); auraTimer = setTimeout(() => sweepCover(canvas.scene).catch((err) => console.warn(`${MODULE_ID} | Fortified Position aura failed`, err)), 450); }
-async function sweepCover(scene) {
-  if (!scene) return;
-  const toks = scene.tokens.contents.filter((t) => t.actor);
+registerAuras((scene, toks) => {
+  const want = new Map();
   const cannons = toks.filter((t) => summonOrigin(t.actor)?.system?.identifier === "eldritch-cannon" && alive(t.actor) && feat(summonerOf(t.actor), "fortified-position"));
   for (const t of toks) {
     const covered = cannons.some((c) => { const own = tokensOf(summonerOf(c.actor)).find((x) => x.parent === scene); return own && t.disposition === own.disposition && t !== c && edgeDistance(t, c, scene) <= 10; });
-    const have = t.actor.effects.filter((e) => e.flags?.world?.cgaShimmer);
-    if (!covered && have.length) await removeEffects(t.actor, have.map((e) => e.id));
-    if (covered && !have.length) await addEffect(t.actor, { name: "Shimmering Field (Half Cover)", img: "icons/magic/defensive/shield-barrier-glowing-blue.webp", transfer: false, flags: { world: { cgaShimmer: true } },
-      system: { changes: [chg("system.attributes.ac.bonus", "+2", "add"), chg("system.abilities.dex.bonuses.save", "+2", "add")] } });
+    if (covered) want.set(t.actor, [{ same: () => true, data: { name: "Shimmering Field (Half Cover)", img: "icons/magic/defensive/shield-barrier-glowing-blue.webp", flags: { world: { cgaShimmer: true } },
+      system: { changes: [chg("system.attributes.ac.bonus", "+2", "add"), chg("system.abilities.dex.bonuses.save", "+2", "add")] } } }]);
   }
-}
-for (const h of ["moveToken", "createToken", "deleteToken"]) Hooks.on(h, () => scheduleCover());
-Hooks.on("updateToken", (doc, changes) => { if ("x" in changes || "y" in changes) scheduleCover(); });
-Hooks.on("canvasReady", () => scheduleCover());
+  return { owns: (e) => !!e.flags?.world?.cgaShimmer, want };
+});
