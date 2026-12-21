@@ -2,7 +2,7 @@
   "name": "Symbol",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> <strong>Inscribe Glyph</strong> asks for the effect and the trigger, then click the glyph's place. Only you and the GM see it. The GM is asked when a creature steps on it, and can set it off from chat; you can with <strong>Set Off Glyph</strong>. Once set off, every creature within 60 ft makes the save, and for 10 minutes so does each one that enters that area or ends its turn there (once per turn).</p>",
+      "value": "<p><em>Champions Guild Automation:</em> <strong>Inscribe Glyph</strong> asks for the effect and the trigger, then click the glyph's place. Only you and the GM see it. The GM is asked when a creature steps on it, and can set it off from chat; you can with <strong>Set Off Glyph</strong>. Once set off, every creature within 60 ft makes the save, and the area is taken off the map once the effects are on.</p>",
       "chat": ""
     },
     "source": {
@@ -892,8 +892,8 @@
     },
     "cat": {
       "automation": {
-        "version": "2.0.0",
-        "notes": "Champions Guild Automation: Inscribe Glyph asks for the effect, the trigger and the place. Set off (the GM's prompt, the chat button or Set Off Glyph), it lasts 10 minutes: every creature within 60 ft saves at once, then each that enters or ends its turn there, once per turn. All six effects are applied."
+        "version": "2.0.1",
+        "notes": "Champions Guild Automation: Inscribe Glyph asks for the effect, the trigger and the place. Set off (the GM's prompt, the chat button or Set Off Glyph), every creature within 60 ft saves at once and the area is then removed. All six effects are applied."
       }
     }
   }

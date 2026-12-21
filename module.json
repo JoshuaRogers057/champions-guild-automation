@@ -33,6 +33,7 @@
     "scripts/wall-of-force.js",
     "scripts/symbol.js",
     "scripts/pact-blade.js",
+    "scripts/area-cleanup.js",
     "scripts/check-boosts.js",
     "scripts/nick-mastery.js",
     "scripts/class-rules-p3.js",

@@ -4,16 +4,17 @@
 //    within reach, before the slot is spent. Only the caster and the GM see it on the map.
 //  - Setting it off: the GM is asked when a creature steps on it (unless the caster said it's set off some other way), or
 //    presses "Set it off" on the GM's chat card; the caster can use "Set Off Glyph" on the spell.
-//  - Then a 60-ft sphere, stopped by walls, shows on the map for 10 minutes (no light is added). Every creature in it is targeted at
-//    once, and later each one that enters it or ends its turn in it, once per turn. The GM's client runs the saves.
+//  - Then a 60-ft sphere, stopped by walls, shows on the map (no light is added) and every creature in it saves. The GM's
+//    client runs the saves. Once the effects are on, the area is removed. The spell's text keeps it for 10 minutes for
+//    creatures that come in later; the guild plays it as a single burst, and "Set Off Glyph" can place it again.
 //  - Discord, Fear, Pain, Sleep and Stunning put an effect on whoever fails; Death deals 10d10 Necrotic. Whoever is
 //    Frightened by it is reminded at the start of each turn to move at least 30 ft away from the glyph.
-import { MODULE_ID, cgaSocketOf, turnKey } from "./main.js";
+import { MODULE_ID, cgaSocketOf } from "./main.js";
 import { sceneDocs, footprint, nearDist, runActivity, alive } from "./spell-rules-placed.js";
 import { pickPointHere } from "./teleport.js";
 
 const SPELL = "symbol", INSCRIBE = "lKMEFyE8pOME8eWD", SET_OFF = "cgaSymbolSetOff0";
-const RADIUS = 60, GLYPH = 10, MINUTES = 10;
+const RADIUS = 60, GLYPH = 10;
 const EFFECTS = {
   death: { label: "Death", color: "#5a7a3a", hint: "Constitution save: 10d10 Necrotic, half on a success" },
   discord: { label: "Discord", color: "#d98324", hint: "Wisdom save: Disadvantage on attack rolls and ability checks for 1 minute" },
@@ -115,15 +116,19 @@ async function glow(sceneId, glyph) {
   const activity = activityOf(item, glyph.effect);
   if (!activity) return void ui.notifications.warn("Symbol: the caster no longer has the spell, so its saves have to be rolled by hand.");
   const px = scene.dimensions.distancePixels, el = Number(glyph.elevation) || 0, id = glyph.id ?? foundry.utils.randomID();
-  const flags = { [MODULE_ID]: { symbol: { ...glyph, id, expires: game.time.worldTime + MINUTES * 60 } } };
+  const flags = { [MODULE_ID]: { symbol: { ...glyph, id } } };
   // Foundry only lets walls stop a region that is on a single level.
   const level = scene.levels?.has(glyph.level) ? glyph.level : (scene.levels?.contents[0]?.id ?? null), levels = level ? { levels: [level] } : {};
   const [region] = await scene.createEmbeddedDocuments("Region", [{ name: `Symbol: ${e.label}`, color: e.color, locked: true, ...levels, visibility: CONST.REGION_VISIBILITY.ALWAYS, flags,
     shapes: [{ type: "circle", x: glyph.c.x, y: glyph.c.y, radius: RADIUS * px }], elevation: { bottom: el - RADIUS, top: el + RADIUS }, restriction: { enabled: true, type: "move", priority: 0 } }]);
   const old = glyphsOn(scene).filter((d) => flagOf(d).id === id).map((d) => d.id);
   if (old.length) await scene.deleteEmbeddedDocuments("Drawing", old);
-  await ChatMessage.create({ speaker: { alias: "Symbol" }, content: `<p><strong>Symbol: ${e.label}.</strong> A glyph flares. Each creature within ${RADIUS} ft of it makes the save now; for ${MINUTES} minutes, whoever enters that area or ends a turn there does too.</p>` });
-  await strike(region, scene.tokens.filter((t) => alive(t) && t.testInsideRegion(region)), turnKey());
+  await ChatMessage.create({ speaker: { alias: "Symbol" }, content: `<p><strong>Symbol: ${e.label}.</strong> A glyph flares. Each creature within ${RADIUS} ft of it makes the save.</p>` });
+  try { await strike(region, scene.tokens.filter((t) => alive(t) && t.testInsideRegion(region))); }
+  finally {
+    await new Promise((r) => setTimeout(r, 1500)); // long enough to see who was in it
+    if (scene.regions.has(region.id)) await region.delete();
+  }
 }
 async function askTrigger(sceneId, id) {
   const scene = game.scenes.get(sceneId), glyph = glyphsOn(scene).find((d) => flagOf(d).id === id);
@@ -157,17 +162,14 @@ Hooks.on("dnd5e.preUseActivity", (activity) => {
 });
 
 // ================================================================== Who it strikes
-const struck = new Map(); // "glyph|token" -> the turn it was last targeted on
-async function strike(region, tokens, key) {
+async function strike(region, tokens) {
   const f = flagOf(region), activity = activityOf(spellOf(f), f?.effect);
-  const fresh = tokens.filter((t) => struck.get(`${f.id}|${t.id}`) !== key);
-  if (!activity || !fresh.length) return;
-  for (const t of fresh) struck.set(`${f.id}|${t.id}`, key);
+  if (!activity || !tokens.length) return;
   try {
-    await runActivity(activity, fresh, null);
+    await runActivity(activity, tokens, null);
     if (f.effect !== "fear") return;
     const point = { sceneId: region.parent.id, x: f.c.x, y: f.c.y, elevation: f.elevation ?? 0, glyph: f.id };
-    for (const t of fresh) for (const e of t.actor?.effects ?? []) {
+    for (const t of tokens) for (const e of t.actor?.effects ?? []) {
       if (e.statuses.has("frightened") && activity.item.effects.some((x) => x.name === e.name) && !e.flags?.[MODULE_ID]?.fearPoint) await e.update({ [`flags.${MODULE_ID}.fearPoint`]: point });
     }
   } catch (err) { console.warn(`${MODULE_ID} | Symbol's save failed`, err); }
@@ -185,10 +187,10 @@ async function steppedOn(drawing, token) {
     if (pick === "never" && drawing.parent.drawings.has(drawing.id)) await drawing.update({ [`flags.${MODULE_ID}.symbol.exempt`]: [...(f.exempt ?? []), token.actor.uuid] });
   } finally { asking.delete(f.id); }
 }
-Hooks.on("moveToken", async (token, movement) => {
+Hooks.on("moveToken", (token, movement) => {
   if (!isGM() || !movement?.origin || !alive(token)) return;
-  const scene = token.parent, glyphs = glyphsOn(scene).filter((d) => flagOf(d).step), areas = areasOn(scene);
-  if (!glyphs.length && !areas.length) return;
+  const scene = token.parent, glyphs = glyphsOn(scene).filter((d) => flagOf(d).step);
+  if (!glyphs.length) return;
   const pts = [movement.origin, ...(movement.passed?.waypoints ?? [])].filter((p) => p && Number.isFinite(p.x));
   const jump = (p) => CONFIG.Token.movement.actions[p.action]?.teleport;
   const g = scene.grid.size, r = (GLYPH / 2) * scene.dimensions.distancePixels;
@@ -205,28 +207,10 @@ Hooks.on("moveToken", async (token, movement) => {
     });
     if (crossed) steppedOn(d, token);
   }
-  for (const region of areas) {
-    const full = (p) => ({ x: p.x, y: p.y, elevation: p.elevation ?? token.elevation, width: p.width ?? token.width, height: p.height ?? token.height, shape: p.shape ?? token.shape, level: p.level ?? token._source.level });
-    if (token.testInsideRegion(region, full(pts[0]))) continue;
-    const entered = pts.slice(1).some((q, i) => {
-      if (jump(q)) return token.testInsideRegion(region, full(q));
-      const p = pts[i], n = Math.max(1, Math.ceil(Math.hypot(q.x - p.x, q.y - p.y) / (g / 2)));
-      for (let k = 1; k <= n; k++) if (token.testInsideRegion(region, full({ ...q, x: Math.round(p.x + ((q.x - p.x) * k) / n), y: Math.round(p.y + ((q.y - p.y) * k) / n) }))) return true;
-      return false;
-    });
-    if (entered) await strike(region, [token], turnKey());
-  }
 });
-Hooks.on("updateCombat", async (combat, changed) => {
+Hooks.on("updateCombat", (combat, changed) => {
   if (!isGM() || !("turn" in changed || "round" in changed)) return;
   const scene = combat.scene ?? canvas.scene;
-  if (areasOn(scene).length) {
-    const prev = combat.previous?.tokenId ? scene.tokens.get(combat.previous.tokenId) : null;
-    // The turn that just ended: whoever was already targeted during it isn't again.
-    if (prev && alive(prev)) for (const region of areasOn(scene)) {
-      if (prev.testInsideRegion(region)) await strike(region, [prev], `${combat.id}:${combat.previous.round}:${combat.previous.turn}`);
-    }
-  }
   const now = combat.combatant?.token, afraid = now?.actor?.effects.find((e) => !e.disabled && e.statuses.has("frightened") && e.flags?.[MODULE_ID]?.fearPoint?.sceneId === scene?.id);
   if (afraid && alive(now)) ChatMessage.create({ speaker: ChatMessage.getSpeaker({ token: now }),
     content: `<p><strong>Symbol: Fear.</strong> ${esc(now.name)} must move at least 30 ft away from the glyph on this turn, if able.</p>` });
@@ -243,10 +227,8 @@ Hooks.on("dnd5e.damageActor", async (actor, changes) => {
   } catch (err) { console.warn(`${MODULE_ID} | Symbol's sleeper couldn't be woken`, err); }
 });
 
-// ================================================================== When it ends
-async function sweep() {
+// ================================================================== Areas left on the map by version 0.60.5
+Hooks.once("ready", async () => {
   if (!isGM()) return;
-  for (const scene of game.scenes) for (const region of areasOn(scene)) if (game.time.worldTime >= flagOf(region).expires) await region.delete().catch(() => {});
-}
-Hooks.once("ready", () => sweep());
-Hooks.on("updateWorldTime", () => sweep());
+  for (const scene of game.scenes) for (const region of areasOn(scene)) await region.delete().catch(() => {});
+});

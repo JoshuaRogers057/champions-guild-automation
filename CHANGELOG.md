@@ -3,6 +3,18 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.60.6
+
+- **Areas that only matter once** are taken off the map by themselves, a moment after the saves are done and the effects are
+  on. The effects and Concentration stay. Works without Mass Apply.
+  - **Symbol** (2.0.1), all six effects. The area no longer lingers for 10 minutes, so whoever comes in later isn't affected.
+    "Set Off Glyph" can place it again. Areas left by 0.60.5 are removed when the world loads.
+  - Calm Emotions, Confusion, Disruptive Tune, Faerie Fire, Fear, Festering Blast, Hypnotic Pattern, Sleep, Slow, Sunbeam and
+    Weird, which kept theirs for the whole duration.
+  - Instantaneous spells (Fireball, Cone of Cold ...), and breath weapons and the like, whatever midi-qol's own setting is.
+  - Areas that keep working stay until they end: Web, Cloudkill, Darkness, Spirit Guardians, walls, Ice Storm's Difficult
+    Terrain ...
+
 ## 0.60.5
 
 - **Wall of Force** (2.0.0) really is a wall now. Before, it only put a template down.

@@ -400,7 +400,7 @@
 7|Sequester|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 7|Simbul’s Synostodweomer|FR|done|3|CGA item + module rule: the target casting with a slot is offered Hit Dice healing + your modifier
 7|Simulacrum|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
-7|Symbol|SRD|done|3|CGA item 2.0.0 (scripts/symbol.js): hidden glyph, set off by the GM's prompt, chat or Set Off Glyph; 60 ft for 10 minutes, on entering or ending a turn; all six effects applied
+7|Symbol|SRD|done|3|CGA item 2.0.1 (scripts/symbol.js): hidden glyph, set off by the GM's prompt, chat or Set Off Glyph; everyone within 60 ft saves, then the area is removed; all six effects applied
 7|Teleport|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 7|Transfix|AU|done|3|CGA item + module rule: CHA save or Charmed + Incapacitated, 4d8 Psychic when it ends its turn within 5 ft; moving it is by hand
 8|Animal Shapes|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)

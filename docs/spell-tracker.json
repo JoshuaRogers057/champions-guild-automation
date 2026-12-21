@@ -3957,7 +3957,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "CGA item 2.0.0 (scripts/symbol.js): hidden glyph, set off by the GM's prompt, chat or Set Off Glyph; 60 ft for 10 minutes, on entering or ending a turn; all six effects applied",
+   "note": "CGA item 2.0.1 (scripts/symbol.js): hidden glyph, set off by the GM's prompt, chat or Set Off Glyph; everyone within 60 ft saves, then the area is removed; all six effects applied",
    "aka": null,
    "identifier": "symbol"
   },

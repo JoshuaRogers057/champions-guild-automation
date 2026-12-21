@@ -34,20 +34,20 @@ const flagsOf = (doc) => doc?.flags?.[MODULE_ID] ?? {};
 const objOf = (t) => (t instanceof foundry.canvas.placeables.Token ? t : t?.object ?? null);
 
 // ------------------------------------------------------------------ GM helpers (players can't create walls)
-async function sceneDocsHere(sceneId, action, type, payload) {
+async function sceneDocsHere(sceneId, action, type, payload, options = {}) {
   const scene = game.scenes.get(sceneId);
   if (!scene || !["Drawing", "Wall", "Region"].includes(type)) return null;
   if (action === "create") return (await scene.createEmbeddedDocuments(type, payload)).map((d) => d.id);
   const coll = scene.getEmbeddedCollection(type);
   const ids = (payload ?? []).filter((id) => coll.has(id));
-  if (ids.length) await scene.deleteEmbeddedDocuments(type, ids);
+  if (ids.length) await scene.deleteEmbeddedDocuments(type, ids, options);
   return true;
 }
-export async function sceneDocs(scene, action, type, payload) {
-  if (game.user.isGM) return sceneDocsHere(scene.id, action, type, payload);
+export async function sceneDocs(scene, action, type, payload, options = {}) {
+  if (game.user.isGM) return sceneDocsHere(scene.id, action, type, payload, options);
   const socket = cgaSocketOf();
   if (!socket || !game.users.activeGM) { ui.notifications.warn("Champions Guild Automation: a GM must be online for this."); return null; }
-  return socket.executeAsGM("cgaSceneDocs", scene.id, action, type, payload);
+  return socket.executeAsGM("cgaSceneDocs", scene.id, action, type, payload, options);
 }
 async function actorItemsHere(actorUuid, action, payload) {
   const actor = fromUuidSync(actorUuid);
