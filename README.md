@@ -65,6 +65,20 @@ The fill-in covers:
 - **Magic items**: names like "Vicious Longsword" and "Mariner's Chain Mail" are matched to the book items.
 - **Unarmed Strike**: added if the character has none.
 
+### From code
+
+The quest importer in Session Stats (Prepare Session) does both steps itself. Any module or macro can, for a GM:
+
+```js
+const api = game.modules.get("champions-guild-automation").api;
+await api.makePlayable(actor); // fill in, Mass Apply, and what Mass Apply made along the way
+await api.prepare(actor);      // the fill-in only
+await api.fillAdded(actor);    // website items added since (refreshed consumables), nothing else
+```
+
+`makePlayable` resolves to `{ prepared, massApplied, leftovers, reason }`. When `massApplied` is false (CAT is off or still
+loading), the character is filled in and still needs a click on **Mass Apply / Update**.
+
 ## For DMs: after an update
 
 1. Foundry Setup screen → Add-on Modules → **Update** (or "Update All").

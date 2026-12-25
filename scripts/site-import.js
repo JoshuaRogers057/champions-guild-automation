@@ -595,6 +595,11 @@ export async function fillSiteItems(actor, { quiet = true } = {}) {
   return { filled, missing };
 }
 
+/** Forget that these items had no compendium match, so the next fill tries them again (a refreshed item keeps its id). */
+export function retrySiteFill(actor, itemIds) {
+  for (const item of actor?.items ?? []) if (!itemIds || itemIds.includes(item.id)) tried.delete(item.uuid);
+}
+
 const needsFill = (actor) => actor.getFlag(MODULE_ID, "siteFilled") !== (actor.flags[MODULE_ID].export.exportedAtUtc ?? "1") || actor.items.some((i) => siteFlag(i) && !siteFlag(i).filled && !tried.has(i.uuid)
   && ["class", "subclass", "race", "background", "feat", "spell", "weapon", "equipment", "consumable", "tool", "loot", "container"].includes(i.type))
   || !actor.items.some((i) => i.type === "weapon" && i.system.identifier === "unarmed-strike");

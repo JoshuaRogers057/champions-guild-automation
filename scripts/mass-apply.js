@@ -12,7 +12,7 @@
 //    automated earlier is moved to ours by the next Mass Apply. Their macros stay registered, so nothing already applied
 //    stops working. Turning the setting off switches those sources back on as they were.
 import { MODULE_ID, APPLIED_FLAG } from "./main.js";
-import { fillSiteItems, needsSiteFill, repairItems, renameFeats } from "./site-import.js";
+import { fillSiteItems, needsSiteFill, repairItems, renameFeats, retrySiteFill } from "./site-import.js";
 import { modernRules, relinkActors } from "./only-2024.js";
 import { repairUpdate } from "./apply-fixes.js";
 
@@ -165,10 +165,57 @@ export function automationReport(actor) {
   console.table(rows);
   return rows;
 }
+// ------------------------------------------------------------------ for other modules (the quest importer in Session Stats)
+// CAT's Mass Apply with nobody clicking. CAT does the same after a D&D Beyond import: a Mass Apply window that is never
+// shown, asked to apply to a given list of items without its picker (prompt: false), which applies every automation
+// that is available or out of date and leaves the rest alone.
+let catReady = false;
+Hooks.once("catReady", () => { catReady = true; });
+/**
+ * A website character made playable in one go: what prepare() does, then CAT's Mass Apply, then the items Mass Apply
+ * made along the way. For a GM, on one actor. Resolves to { prepared, massApplied, leftovers, reason }; when
+ * massApplied is false the character is prepared and someone still has to click Mass Apply on it (reason says why).
+ *   await game.modules.get("champions-guild-automation").api.makePlayable(actor)
+ */
+export async function makePlayable(actor) {
+  const out = { prepared: [], massApplied: false, leftovers: [], reason: null };
+  if (!(actor instanceof Actor) || !actor.isOwner) return { ...out, reason: "not an actor this user owns" };
+  out.prepared = await prepare(actor);
+  Hooks.callAll(APPLIED_HOOK, actor); // the module's rules start looking after it
+  const Kit = globalThis.cat?.applications?.ActorMedkit ?? globalThis.cat?.applications?.WorldMedkit;
+  if (!catReady || typeof Kit?.prototype?.massApply !== "function") return { ...out, reason: catReady ? "CAT's Mass Apply wasn't found" : "CAT hasn't finished loading" };
+  try {
+    const kit = new Kit({ document: actor });
+    kit.render = async () => kit; // Mass Apply redraws its window when it is done: there is none here
+    // Given the items, so the wrap further down doesn't prepare the actor a second time.
+    await kit.massApply({ prompt: false, items: Array.from(actor.items) });
+    out.massApplied = true;
+    out.leftovers = await applyLeftovers(actor);
+  } catch (err) {
+    console.warn(`${MODULE_ID} | Mass Apply from code failed for ${actor.name}`, err);
+    out.reason = err?.message ?? String(err);
+  }
+  return out;
+}
+/**
+ * Website items added to a character that Mass Apply already went past (the quest importer's "Refresh consumables"):
+ * they get their D&D rules data and our automation, and nothing else on the character is applied again.
+ * itemIds: the items that were added, so one with no compendium match earlier is looked up again.
+ */
+export async function fillAdded(actor, { itemIds } = {}) {
+  const out = { filled: [], repaired: [], automated: [] };
+  if (!(actor instanceof Actor) || !actor.isOwner) return out;
+  retrySiteFill(actor, itemIds);
+  out.filled = (await fillSiteItems(actor, { quiet: true }))?.filled ?? [];
+  try { out.repaired = await repairItems(actor); } catch (err) { console.warn(`${MODULE_ID} | repairing ${actor.name}'s items failed`, err); }
+  if (catReady) out.automated = await applyLeftovers(actor);
+  return out;
+}
 Hooks.once("ready", () => {
   const mod = game.modules.get(MODULE_ID);
-  if (mod) mod.api = Object.assign(mod.api ?? {}, { automationReport, applyLeftovers });
+  if (mod) mod.api = Object.assign(mod.api ?? {}, { automationReport, applyLeftovers, prepare, makePlayable, fillAdded });
 });
+
 
 /** The actors a Mass Apply window works on. */
 function actorsOf(app) {

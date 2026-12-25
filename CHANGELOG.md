@@ -3,6 +3,14 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.60.7
+
+- **For the quest importer in Session Stats.** Other modules can now make a website character playable from code, with no
+  window and no clicks: `api.makePlayable(actor)` gets the character ready, runs CAT's Mass Apply and applies what Mass Apply
+  made along the way. `api.prepare(actor)` is the first step by itself. `api.fillAdded(actor)` fills in and automates website
+  items added later (a refreshed set of consumables) without applying anything else again. Nothing changes for a DM who
+  clicks Mass Apply.
+
 ## 0.60.6
 
 - **Areas that only matter once** are taken off the map by themselves, a moment after the saves are done and the effects are
