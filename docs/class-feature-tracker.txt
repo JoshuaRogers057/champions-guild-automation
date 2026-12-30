@@ -57,7 +57,7 @@ Artificer|Reanimator|5|Strange Modifications|RV|done|2|Companion option at summo
 Artificer|Reanimator|9|Improved Reanimation|RV|done|2|Death Burst 4d4; companion Necrotic damage ignores Resistance
 Artificer|Reanimator|9|Macabre Modifications|RV|done|2|Two options; adds Bloated (Large, push 10 ft, +INT to Death Burst), Gaunt (45 ft + climb, Frightened aura WIS save) and Moist (swim, Acid retaliation = INT)
 Artificer|Reanimator|15|Refined Reanimation|RV|done|3|Raise Dead 1/LR cast activity; Life Transfer Reaction (gain the companion's HP, companion dies with Death Burst); three modifications
-Barbarian||1|Rage|SRD|done|1|Rage effect, Rage Damage on STR attacks, ends Concentration; ends at the end of a turn you didn't attack/force a save/extend (module rule)
+Barbarian||1|Rage|SRD|done|1|Rage effect, Rage Damage on STR attacks, ends Concentration; ends at the end of a turn you didn't attack/force a save/extend (module rule); goes on by itself whatever midi-qol's auto-apply setting is (0.60.8)
 Barbarian||1|Unarmored Defense|SRD|done|1|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium AC calc unarmoredBarb
 Barbarian||1|Weapon Mastery|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: Sheet/advancement or manual
 Barbarian||2|Danger Sense|SRD|done|1|Fixed copy: DEX save Advantage that switches off while Incapacitated (module rule).
@@ -120,7 +120,7 @@ Bard|College of Lore|3|Cutting Words|SRD|done|1|Reaction prompt when an enemy's 
 Bard|College of Lore|6|Magical Discoveries|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: Sheet/advancement or manual
 Bard|College of Lore|14|Peerless Skill|SRD|done|3|Optional Bardic die on a failed check (module rule keeps the die size).
 Bard|College of Spirits|3|Channeler|RV|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Guidance and focus from the sheet; 60-ft Guidance range by hand
-Bard|College of Spirits|3|Spirits from Beyond|RV|done|1|Giving Bardic Inspiration channels a random spirit (roll the BI die); Controlled Channeling BA picks one; Unleash Magic action runs the 12 spirit effects (heals, damage, Avenger, Advantage, temp HP, saves)
+Bard|College of Spirits|3|Spirits from Beyond|RV|done|1|Giving Bardic Inspiration channels a random spirit (roll the BI die); Controlled Channeling BA picks one; Unleash Magic action runs the 12 spirit effects (heals, damage, Avenger, Advantage, temp HP, saves); dice and Charisma on every roll path (0.60.8)
 Bard|College of Spirits|6|Empowered Channeling|RV|done|2|Power from Beyond +1d6 once per turn to a Bard slot spell's damage or healing; Spirit Guardians 1/LR free cast with a Half Cover option (1/SR)
 Bard|College of Spirits|14|Mystical Connection|RV|done|3|Roll twice on Spirits from Beyond and choose; doubles let you pick any spirit
 Bard|College of the Moon|3|Moon’s Inspiration|FR|done|1|Inspired Eclipse - giving Bardic Inspiration offers Invisible + 30-ft teleport; Lunar Vitality - once per turn spend a BI die to add it to spell healing, +10 ft Speed
@@ -159,7 +159,7 @@ Cleric|Knowledge Domain|6|Unfettered Mind|FR|done|3|CGA item (Mass Apply) since 
 Cleric|Knowledge Domain|17|Divine Foreknowledge|FR|done|3|BA: Advantage on D20 Tests for 1 hour (1/LR, or a level 6+ slot)
 Cleric|Life Domain|3|Disciple of Life|SRD|done|1|Slot healing spells add 2 + slot level automatically
 Cleric|Life Domain|3|Life Domain Spells|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: Sheet/advancement or manual
-Cleric|Life Domain|3|Preserve Life|SRD|done|2|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run)
+Cleric|Life Domain|3|Preserve Life|SRD|done|2|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run); spends Channel Divinity (0.60.8)
 Cleric|Life Domain|6|Blessed Healer|SRD|done|2|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run)
 Cleric|Life Domain|17|Supreme Healing|SRD|done|3|Healing dice maximized on your spells and Channel Divinity.
 Cleric|Light Domain|3|Light Domain Spells|PHB|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Sheet/advancement or manual
@@ -270,7 +270,7 @@ Fighter|Maneuver||Commander’s Strike|PHB|done|2|In place of one of your attack
 Fighter|Maneuver||Commanding Presence|PHB|done|3|Optional Superiority Die on those checks (module rule keeps the die size).
 Fighter|Maneuver||Disarming Attack|PHB|done|2|In the maneuver prompt (STR save; dropping the item is manual)
 Fighter|Maneuver||Distracting Strike|PHB|done|1|In the maneuver prompt
-Fighter|Maneuver||Evasive Footwork|PHB|done|2|Bonus Action, one Superiority Die: you take the Disengage action and add the die's roll to your AC until the start of your next turn.
+Fighter|Maneuver||Evasive Footwork|PHB|done|2|Bonus Action, one Superiority Die: you take the Disengage action and add the die's roll to your AC until the start of your next turn. Ends on time and doesn't stack (0.60.8).
 Fighter|Maneuver||Feinting Attack|PHB|done|2|Bonus Action, one Superiority Die: target a creature within 5 ft. You have Advantage on your next attack against it this turn, and if it hits you add the die to the damage.
 Fighter|Maneuver||Goading Attack|PHB|done|1|In the maneuver prompt (WIS save)
 Fighter|Maneuver||Lunging Attack|PHB|done|2|Bonus Action, one Superiority Die: you take the Dash action, and your next melee hit this turn (after moving at least 5 ft straight toward the target) adds the die to the damage.
@@ -353,7 +353,7 @@ Paladin||14|Restoring Touch|SRD|done|3|Spends 5 Lay on Hands points and ends a c
 Paladin||18|Aura Expansion|SRD|done|3|Aura ranges grow at 18 in the aura automation.
 Paladin||19|Epic Boon|SRD|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Sheet/advancement or manual
 Paladin|Oath of Devotion|3|Oath of Devotion Spells|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: Sheet/advancement or manual
-Paladin|Oath of Devotion|3|Sacred Weapon|SRD|done|1|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium enchant (+CHA to attacks, radiant, light)
+Paladin|Oath of Devotion|3|Sacred Weapon|SRD|done|1|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium enchant (+CHA to attacks, radiant, light); pick the weapon in a window (0.60.8)
 Paladin|Oath of Devotion|7|Aura of Devotion|SRD|done|2|Charmed immunity aura (module rule).
 Paladin|Oath of Devotion|15|Smite of Protection|SRD|done|3|Divine Smite: Half Cover for allies in your aura.
 Paladin|Oath of Devotion|20|Holy Nimbus|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium aura damage
@@ -592,7 +592,7 @@ Warlock|Undead Patron|3|Undead Spells|RV|done|3|CGA item (Mass Apply) since v0.4
 Warlock|Undead Patron|6|Grave Touched|RV|done|2|Your Necrotic damage ignores Resistance; once per turn change a spell's damage to Necrotic (asked); Dreaded Necrosis extra die in Form of Dread; Undead Endurance by hand
 Warlock|Undead Patron|10|Necrotic Husk|RV|done|2|Necrotic Resistance (immunity in form); Unholy Resuscitation at 0 HP - 30-ft CON save 2d10 + CHA Necrotic, HP = 2 x level, +1 Exhaustion (1/SR)
 Warlock|Undead Patron|14|Superior Dread|RV|done|3|In Form of Dread: B/P/S Resistance and Fly = Speed (hover); component-free casting by hand
-Warlock|Vestige Patron|3|Vestige Companion|AU|done|1|Summon actor (Celestial/Fiend/Undead forms) scaled by Warlock level: Vestige's Strike, Divine Power 1/day (Cursed Invocation, Fiendish Swap, Healing Touch), Pact Bond
+Warlock|Vestige Patron|3|Vestige Companion|AU|done|1|Summon actor (Celestial/Fiend/Undead forms) scaled by Warlock level: Vestige's Strike, Divine Power 1/day (Cursed Invocation, Fiendish Swap, Healing Touch), Pact Bond; Healing Touch adds Charisma on a dragged-in copy too (0.60.8)
 Warlock|Vestige Patron|3|Vestige Spells|AU|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item - was: Chosen domain spells from the sheet
 Warlock|Vestige Patron|6|Vestige Power|AU|done|2|Divine Power returns on a Short Rest / Magical Cunning; you share the vestige's Resistance within 30 ft
 Warlock|Vestige Patron|10|Vestige Recovery|AU|done|3|Reaction when the vestige would drop to 0 HP: spend a Pact slot, it returns to max HP and teleports 30 ft (1/LR)

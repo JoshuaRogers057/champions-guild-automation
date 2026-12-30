@@ -278,7 +278,7 @@ Hooks.on("updateCombat", async (combat, changed) => {
       const free = spots.find((p) => !tDoc.parent.tokens.some((o) => o !== tDoc && Math.abs(o.x - p.x) < g * o.width && Math.abs(o.y - p.y) < g * o.height)) ?? spots[0];
       await tDoc.update(free, { animate: false, teleport: true }).catch(() => {});
       await tDoc.actor.createEmbeddedDocuments("ActiveEffect", [effectData("Branches of the Tree: Speed 0", "icons/magic/nature/root-vine-entangle-foot-green.webp",
-        ["walk", "fly", "swim", "climb", "burrow"].map((m) => [`system.attributes.movement.${m}`, "0", "override"]), { special: ["turnEnd"], seconds: 6 })]).catch(() => {});
+        ["walk", "fly", "swim", "climb", "burrow"].map((m) => [`system.attributes.movement.${m}`, "0", "override"]), { special: ["turnEnd"], seconds: 6, flags: { world: { cgaTreeSpeed: true } } })]).catch(() => {});
       break;
     }
   } catch (err) { console.warn(`${MODULE_ID} | P2 turn-start rules failed`, err); }

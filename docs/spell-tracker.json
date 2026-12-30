@@ -227,7 +227,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "Spellcasting ability + bigger damage die on the club/staff",
+   "note": "Spellcasting ability + bigger damage die on the club/staff; pick the weapon in a window (0.60.8)",
    "aka": null,
    "identifier": "shillelagh"
   },
@@ -1447,7 +1447,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "+1 weapon (+2/+3 at higher slots)",
+   "note": "+1 weapon (+2/+3 at higher slots); pick the weapon in a window (0.60.8)",
    "aka": null,
    "identifier": "magic-weapon"
   },
@@ -1537,7 +1537,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "",
+   "note": "2d8, +1d8 per slot level above 2, no modifier (0.60.8)",
    "aka": null,
    "identifier": "prayer-of-healing"
   },
@@ -1907,7 +1907,7 @@
    "source": "PHB",
    "category": "done",
    "priority": 2,
-   "note": "+1 attack and +1d4 elemental damage on the weapon",
+   "note": "+1 attack and +1d4 elemental damage on the weapon; attack rolls only; pick the weapon in a window (0.60.8)",
    "aka": null,
    "identifier": "elemental-weapon"
   },

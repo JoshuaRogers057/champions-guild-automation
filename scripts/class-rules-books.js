@@ -71,7 +71,33 @@ Hooks.on("dnd5e.preRollDamageV2", (config) => {
   // Piercing / Seeking Shot: your ranged weapon's damage + 2 Arcane Shot dice
   const id = act?.midiProperties?.identifier;
   if (/^cgashot-/.test(id ?? "") && config.rolls?.[0]) config.rolls[0].parts = [shotWeaponFormula(act.actor, 2)];
+  // A spirit rolled any other way (from the sheet, a chat button, a reroll) still rolls its own dice and Charisma.
+  const spirit = SPIRIT_ROLLS[id]?.(bardicDie(act.actor), mod(act.actor, "cha"));
+  if (spirit && config.rolls?.[0]) config.rolls[0].parts = [spirit];
+  const bonus = companionHeal(act);
+  if (bonus && config.rolls?.[0]) config.rolls[0].parts = [...(config.rolls[0].parts ?? []), String(bonus)];
 });
+// A companion's healing adds its owner's modifier. Summoning stamps that on it; a copy dragged onto the scene (or kept
+// from before) has no stamp, so it's looked up: the summoner, else the character of the same player with the feature.
+const COMPANION_HEALS = { "divine-power-healing-touch": ["vestige-companion", "cha"], repair: ["steel-defender", "int"], protector: ["eldritch-cannon", "int", 1] };
+function companionHeal(act) {
+  const [ident, ability, min] = COMPANION_HEALS[act?.item?.system?.identifier] ?? [], actor = act?.actor;
+  if (!ident || actor?.type !== "npc" || act.type !== "heal") return 0;
+  if (actor.effects.some((e) => !e.disabled && Array.from(e.system?.changes ?? []).some((c) => c.key === "healing"))) return 0;
+  let maker = summonerOf(actor);
+  if (!maker) {
+    const players = game.users.filter((u) => !u.isGM && actor.testUserPermission(u, "OWNER"));
+    const all = game.actors.filter((a) => a.type === "character" && feat(a, ident)), mine = all.filter((a) => players.some((u) => a.testUserPermission(u, "OWNER")));
+    const here = (mine.length ? mine : all).filter((a) => tokensOf(a).length);
+    maker = here.length === 1 ? here[0] : mine.length === 1 ? mine[0] : null;
+  }
+  return maker ? Math.max(min ?? -5, mod(maker, ability)) : 0;
+}
+// Spirits from Beyond: what each spirit rolls, by the Bardic Inspiration die and the Charisma modifier.
+const SPIRIT_ROLLS = {
+  "spirit-beloved": (d, cha) => `1d${d} + ${cha}`, "spirit-sharpshooter": (d, cha) => `1d${d} + ${cha}`,
+  "spirit-trickster": (d) => `2d${d}`, "spirit-shade": (d) => `2d${d}`, "spirit-arsonist": (d) => `4d${d}`, "spirit-brute": (d) => `3d${d}`, "spirit-priest": (d) => `2d${d}`
+};
 async function runAct(item, identifier, targets, { formula } = {}) {
   const act = item?.system?.activities?.find((a) => a.midiProperties?.identifier === identifier);
   if (!act) return null;
@@ -85,10 +111,13 @@ async function runAct(item, identifier, targets, { formula } = {}) {
 // ------------------------------------------------------------------ Resources other features spend (Channel Divinity, Favored Enemy, Arcane Shot, Bardic Inspiration)
 const CD_IDS = ["channel-divinity", "channel-divinity-cleric", "channel-divinity-paladin"];
 const cdItem = (a) => a?.items?.find((i) => (CD_IDS.includes(i.system?.identifier) || /^channel divinity/i.test(i.name)) && i.system?.uses?.max);
+// Cleric features spend the Cleric's own Channel Divinity first (a multiclass Paladin has another).
+const clericCd = (a) => a?.items?.find((i) => i.system?.identifier === "channel-divinity-cleric" && i.system?.uses?.max) ?? cdItem(a);
 const biItem = (a) => a?.items?.find((i) => (i.system?.identifier === "bardic-inspiration" || /^bardic inspiration$/i.test(i.name)) && i.system?.uses?.max);
 const feItem = (a) => a?.items?.find((i) => (i.system?.identifier === "favored-enemy" || /^favou?red enemy/i.test(i.name)) && i.system?.uses?.max);
 const RESOURCE_ACTS = {
   "cgacd-path-to-the-grave": { find: cdItem, label: "Channel Divinity" },
+  "cgacd-preserve-life": { find: clericCd, label: "Channel Divinity" },
   "wrath-of-the-wild": { find: feItem, label: "Favored Enemy" },
   "cgashot-piercing-shot": { find: (a) => feat(a, "arcane-shot"), label: "Arcane Shot" },
   "cgashot-seeking-shot": { find: (a) => feat(a, "arcane-shot"), label: "Arcane Shot" },
@@ -705,12 +734,12 @@ async function unleashSpirit(actor, item, tgt) {
   if (!list.includes(n)) return;
   const rest = [...list]; rest.splice(rest.indexOf(n), 1);
   await item.setFlag("world", "cgaSpirits", rest);
-  const d = bardicDie(actor), cha = mod(actor, "cha"), me = tokensOf(actor)[0];
+  const d = bardicDie(actor), me = tokensOf(actor)[0];
   const enemiesNear = (center, r, incl) => sceneTokens(center).filter((o) => o.actor && alive(o.actor) && hostile(o, me) && (incl ? true : o !== center) && edgeDistance(o, center, o.parent) <= r);
   say(actor, `<strong>Unleash Spirit:</strong> the ${SPIRITS[n - 1]} descends on ${tgt.name}.`);
   switch (n) {
-    case 1: return runAct(item, "spirit-beloved", [tgt], { formula: `1d${d} + ${cha}` });
-    case 2: return runAct(item, "spirit-sharpshooter", [tgt], { formula: `1d${d} + ${cha}` });
+    case 1: return runAct(item, "spirit-beloved", [tgt]);
+    case 2: return runAct(item, "spirit-sharpshooter", [tgt]);
     case 3: return addEffect(tgt.actor, { name: "Avenger spirit (melee attackers take Force damage)", img: item.img, origin: item.uuid, transfer: false,
       duration: { value: null, units: "rounds", expiry: "sourceEnd" }, flags: { world: { cgaAvenger: { die: d, bard: actor.uuid } } } });
     case 4: { if (canReact(tgt.actor)) await useReaction(tgt.actor); return blinkNextMove(tgt.actor, "Renegade spirit", 30); }
@@ -722,14 +751,14 @@ async function unleashSpirit(actor, item, tgt) {
       await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `Wayfarer spirit: ${tgt.name} gains ${r.total} Temporary Hit Points and +10 ft Speed while they last` });
       return addEffect(tgt.actor, { name: "Wayfarer spirit (+10 ft Speed)", img: item.img, transfer: false, system: { changes: [chg("system.attributes.movement.walk", "10", "add")] }, flags: { world: { cgaWayfarer: true } } });
     }
-    case 7: return runAct(item, "spirit-trickster", [tgt], { formula: `2d${d}` });
+    case 7: return runAct(item, "spirit-trickster", [tgt]);
     case 8: return addEffect(tgt.actor, await statusEffect("invisible", { name: "Shade spirit (Invisible)", origin: item.uuid,
-      flags: { dae: { stackable: "noneName", specialDuration: ["turnEnd", "1Attack", "1Spell"] }, world: { cgaShade: { die: d, bard: actor.uuid } } } }));
-    case 9: return runAct(item, "spirit-arsonist", [tgt], { formula: `4d${d}` });
+      flags: { dae: { stackable: "noneName", specialDuration: ["turnEnd", "1Attack", "1Spell", "DamageDealt"] }, world: { cgaShade: { die: d, bard: actor.uuid } } } }));
+    case 9: return runAct(item, "spirit-arsonist", [tgt]);
     case 10: return runAct(item, "spirit-coward", [tgt, ...enemiesNear(tgt, 30, false).filter((o) => o !== tgt)]);
-    case 11: { const ts = enemiesNear(tgt, 30, false); return ts.length ? runAct(item, "spirit-brute", ts, { formula: `3d${d}` }) : say(actor, "<strong>Brute spirit:</strong> no enemies within 30 ft of the target."); }
+    case 11: { const ts = enemiesNear(tgt, 30, false); return ts.length ? runAct(item, "spirit-brute", ts) : say(actor, "<strong>Brute spirit:</strong> no enemies within 30 ft of the target."); }
     case 12: {
-      await runAct(item, "spirit-priest", [tgt], { formula: `2d${d}` });
+      await runAct(item, "spirit-priest", [tgt]);
       const conds = ["blinded", "charmed", "deafened", "paralyzed", "poisoned", "stunned"].filter((s) => tgt.actor.statuses.has(s));
       if (!conds.length) return;
       const c = conds.length === 1 ? conds[0] : await askChoice(actor, `Priest spirit: ${actor.name}`, `<p>End which condition on ${tgt.name}?</p>`, conds.map((s, i) => ({ action: s, label: cap(s), default: i === 0 })));

@@ -592,7 +592,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "Rage effect, Rage Damage on STR attacks, ends Concentration; ends at the end of a turn you didn't attack/force a save/extend (module rule)",
+   "note": "Rage effect, Rage Damage on STR attacks, ends Concentration; ends at the end of a turn you didn't attack/force a save/extend (module rule); goes on by itself whatever midi-qol's auto-apply setting is (0.60.8)",
    "identifier": "rage"
   },
   {
@@ -1285,7 +1285,7 @@
    "source": "RV",
    "category": "done",
    "priority": 1,
-   "note": "Giving Bardic Inspiration channels a random spirit (roll the BI die); Controlled Channeling BA picks one; Unleash Magic action runs the 12 spirit effects (heals, damage, Avenger, Advantage, temp HP, saves)",
+   "note": "Giving Bardic Inspiration channels a random spirit (roll the BI die); Controlled Channeling BA picks one; Unleash Magic action runs the 12 spirit effects (heals, damage, Avenger, Advantage, temp HP, saves); dice and Charisma on every roll path (0.60.8)",
    "identifier": "spirits-from-beyond"
   },
   {
@@ -1714,7 +1714,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run)",
+   "note": "CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol sample item checked (activities run); spends Channel Divinity (0.60.8)",
    "identifier": "preserve-life"
   },
   {
@@ -2935,7 +2935,7 @@
    "source": "PHB",
    "category": "done",
    "priority": 2,
-   "note": "Bonus Action, one Superiority Die: you take the Disengage action and add the die's roll to your AC until the start of your next turn.",
+   "note": "Bonus Action, one Superiority Die: you take the Disengage action and add the die's roll to your AC until the start of your next turn. Ends on time and doesn't stack (0.60.8).",
    "identifier": "evasive-footwork"
   },
   {
@@ -3848,7 +3848,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium enchant (+CHA to attacks, radiant, light)",
+   "note": "CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data); dnd5e compendium item checked (activities run, effects OK) - Compendium enchant (+CHA to attacks, radiant, light); pick the weapon in a window (0.60.8)",
    "identifier": "sacred-weapon"
   },
   {
@@ -6477,7 +6477,7 @@
    "source": "AU",
    "category": "done",
    "priority": 1,
-   "note": "Summon actor (Celestial/Fiend/Undead forms) scaled by Warlock level: Vestige's Strike, Divine Power 1/day (Cursed Invocation, Fiendish Swap, Healing Touch), Pact Bond",
+   "note": "Summon actor (Celestial/Fiend/Undead forms) scaled by Warlock level: Vestige's Strike, Divine Power 1/day (Cursed Invocation, Fiendish Swap, Healing Touch), Pact Bond; Healing Touch adds Charisma on a dragged-in copy too (0.60.8)",
    "identifier": "vestige-companion"
   },
   {

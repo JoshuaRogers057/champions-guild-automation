@@ -1598,7 +1598,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "CGA item: Fireball and Wall of Fire cast the module's versions; gem counts, Fire Opal flames and the explosion use the compendium activities",
+   "note": "CGA item: Fireball and Wall of Fire cast the module's versions; gem counts, Fire Opal flames and the explosion use the compendium activities; pick the weapon in a window (0.60.8)",
    "identifier": "helm-of-brilliance"
   },
   {
@@ -3968,7 +3968,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "Checked in v0.25.0 - the compendium item works under midi-qol (STR 20, +1d8 Thunder, Clap of Thunder, Earthquake)",
+   "note": "Checked in v0.25.0 - the compendium item works under midi-qol (STR 20, +1d8 Thunder, Clap of Thunder, Earthquake); STR 20 while attuned, held or not (checked again 0.60.8)",
    "identifier": "thunderous-greatclub"
   },
   {

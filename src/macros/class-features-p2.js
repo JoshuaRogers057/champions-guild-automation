@@ -361,6 +361,8 @@ switch (id) {
     } else if (id === "maneuver-evasive-footwork") {
       const r = await new Roll(`1d${die}`).evaluate();
       await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: "Evasive Footwork: AC bonus" });
+      const old = actor.effects.filter((e) => /Evasive Footwork \(\+/.test(e.name)).map((e) => e.id); // a new use replaces the last one
+      if (old.length) await actor.deleteEmbeddedDocuments("ActiveEffect", old);
       await effectOn(actor, `Evasive Footwork (+${r.total} AC)`, [["system.attributes.ac.bonus", `+${r.total}`, "add"]], { special: ["turnStart"], seconds: 12 });
       say("you take the Disengage action.");
     } else if (id === "maneuver-feinting-attack") {

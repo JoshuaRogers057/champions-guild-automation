@@ -436,7 +436,7 @@
             "wis"
           ],
           "dc": {
-            "calculation": "spellcasting",
+            "calculation": "cha",
             "formula": ""
           }
         },
@@ -534,7 +534,7 @@
             "con"
           ],
           "dc": {
-            "calculation": "spellcasting",
+            "calculation": "cha",
             "formula": ""
           }
         },
@@ -632,7 +632,7 @@
             "dex"
           ],
           "dc": {
-            "calculation": "spellcasting",
+            "calculation": "cha",
             "formula": ""
           }
         },
@@ -717,7 +717,7 @@
             "wis"
           ],
           "dc": {
-            "calculation": "spellcasting",
+            "calculation": "cha",
             "formula": ""
           }
         },
@@ -820,7 +820,7 @@
             "str"
           ],
           "dc": {
-            "calculation": "spellcasting",
+            "calculation": "cha",
             "formula": ""
           }
         },
@@ -1027,7 +1027,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: Spirit channeling after Bardic Inspiration, Controlled Channeling and Unleash Spirit run by the module."
       }
     }

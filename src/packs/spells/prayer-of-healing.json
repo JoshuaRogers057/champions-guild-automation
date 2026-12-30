@@ -2,7 +2,7 @@
   "name": "Prayer of Healing",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Up to five creatures regain 2d8 + your spellcasting modifier Hit Points (+1d8 per slot level above 2nd) after a 10-minute rest.</p>",
+      "value": "<p><em>Champions Guild Automation:</em> Up to five creatures regain 2d8 Hit Points (+1d8 per slot level above 2nd) after a 10-minute rest.</p>",
       "chat": ""
     },
     "source": {
@@ -102,7 +102,7 @@
         "healing": {
           "number": 2,
           "denomination": 8,
-          "bonus": "@mod",
+          "bonus": "",
           "types": [
             "healing"
           ],
@@ -167,8 +167,8 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: heals 2d8 + your spellcasting modifier (the compendium copy left the modifier out)."
+        "version": "1.1.0",
+        "notes": "Champions Guild Automation: heals 2d8 (+1d8 per slot level above 2), without your spellcasting modifier, as the 2024 text says."
       }
     }
   }

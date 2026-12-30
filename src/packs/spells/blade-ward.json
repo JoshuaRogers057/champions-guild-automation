@@ -126,7 +126,7 @@
     {
       "name": "Blade Ward",
       "img": "icons/magic/control/silhouette-hold-change-blue.webp",
-      "origin": "Compendium.dnd5e.spells24.Item.phbsplBlur000000",
+      "origin": null,
       "_id": "cgaBladeWardFx00",
       "type": "base",
       "system": {
@@ -150,7 +150,7 @@
         "expiry": "turnStart",
         "expired": false
       },
-      "description": "<p>For the duration, any creature has Disadvantage on attack rolls against you. An attacker is immune to this effect if it perceives you with Blindsight or Truesight.</p>",
+      "description": "<p>Whenever a creature makes an attack roll against you, it subtracts 1d4 from the roll.</p>",
       "tint": "#ffffff",
       "transfer": false,
       "statuses": [],
@@ -176,7 +176,7 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: creatures attacking you subtract 1d4 from the attack roll while you concentrate."
       }
     }

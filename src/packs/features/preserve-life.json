@@ -43,14 +43,7 @@
           "override": false
         },
         "consumption": {
-          "targets": [
-            {
-              "type": "itemUses",
-              "value": "1",
-              "target": "Compendium.dnd5e.classes24.Item.phbclcChannelDiv",
-              "scaling": {}
-            }
-          ],
+          "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
@@ -141,7 +134,7 @@
           "automationOnly": false,
           "otherActivityCompatible": true,
           "otherActivityAsParentType": true,
-          "identifier": "",
+          "identifier": "cgacd-preserve-life",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -229,8 +222,8 @@
         ]
       },
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: midi-qol's automation (its sample item, midi-qol 14.7), checked - kept here so Mass Apply needs no other source. midi-qol: Divide five times your Cleric level among Bloodied creatures within 30 feet; none goes above half its hit point maximum. Automation requires Coven's Automation Toolkit (CAT)."
+        "version": "1.0.1",
+        "notes": "Champions Guild Automation: midi-qol's automation (its sample item, midi-qol 14.7), checked - kept here so Mass Apply needs no other source. midi-qol: Divide five times your Cleric level among Bloodied creatures within 30 feet; none goes above half its hit point maximum. Spends a use of your Channel Divinity (module). Automation requires Coven's Automation Toolkit (CAT)."
       }
     }
   },

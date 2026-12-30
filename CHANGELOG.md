@@ -3,6 +3,32 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.60.8
+
+- **Weapon spells and features pick a weapon in a window** (Sacred Weapon, Shillelagh, Magic Weapon, Elemental Weapon, the
+  Helm of Brilliance and others like them) instead of asking for a weapon dragged into chat. It lists the equipped weapons
+  that qualify; click one and it's done. With only one, there's no window. With none, it says so and spends nothing. Magic
+  Weapon and Elemental Weapon on a targeted ally list the ally's weapons. Pact of the Blade keeps its own window.
+- **Rage**, and other features that only affect their user, go on by themselves. With midi-qol's "Auto apply item effects"
+  off they only put a button in chat. Rage no longer asks "Expend" or "Extend": it does whichever fits.
+- **"Until the start / end of the turn" effects end on time**, also on copies players already have.
+  - **Evasive Footwork** (1.1.1) kept its AC a round too long. It ends at the start of your next turn, and a second use
+    replaces the first.
+  - Others written as "a round, then your next turn" (Shield, Guiding Bolt, Command ...) could last up to a round too long.
+  - "Until the end of this turn" (Steady Aim, Shadow Step, Moonlight Step, Feinting and Lunging Attack ...) lasted until
+    the end of the next one.
+- **Spirits from Beyond** (1.0.1): every spirit rolls its own dice, and Beloved and Sharpshooter add Charisma, however the roll
+  is started. From the sheet they rolled a flat 1. The save DC always uses Charisma. Shade's invisibility also ends when
+  the creature deals damage.
+- **Superior Magic Resistance** (new): Advantage on saves against spells and magical effects, and spell attacks against it
+  have Disadvantage. For any monster with the feature, and for a character who is given it, without Mass Apply.
+- **Preserve Life** (1.0.1) spends a use of Channel Divinity.
+- **Healing Touch** of the celestial Vestige Companion adds Charisma on a companion dragged onto the scene too, not only a
+  freshly summoned one. The same for the Steel Defender's Repair and the Eldritch Cannon's Protector (Intelligence).
+- **Prayer of Healing** (1.1.0) heals 2d8, +1d8 per slot level above 2, with nothing added.
+- **Elemental Weapon** (1.0.1) adds its bonus to attack rolls only, not to damage.
+- **Blade Ward** (1.0.1): the effect's description was Blur's ("Disadvantage"). It only ever subtracted 1d4, and still does.
+
 ## 0.60.7
 
 - **For the quest importer in Session Stats.** Other modules can now make a website character playable from code, with no

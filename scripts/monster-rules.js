@@ -7,6 +7,8 @@
 //    with); past its maximum HP the rest becomes temporary HP.
 //  - Magic Resistance: Advantage on saves against spells and magical effects (midi-qol's magicResistance flag). Any NPC
 //    whose Magic Resistance feature says so gets it.
+//  - Superior Magic Resistance: the same, and spell attacks against it have Disadvantage. Any creature or character with
+//    the feature gets it, whether or not Mass Apply has run on it.
 //  - Arcane Strike: a spellcaster it hits may spend one spell slot (Pact slots too) to cut the damage by 5 per slot
 //    level. Their player is asked (the GM when no owner is online); no action needed.
 //  - Spell Shattering: when a hostile creature within 30 ft casts a spell, the GM may spend the creature's Reaction and
@@ -110,8 +112,12 @@ Hooks.on("midi-qol.RollComplete", async (workflow) => {
 });
 
 // ------------------------------------------------------------------ Magic Resistance (Advantage on saves vs magic)
-const magicResistant = (a) => a?.type === "npc" && a.items.some((i) => nameIs(i, "magic-resistance") && /advantage/i.test(descOf(i)) && /saving throw/i.test(descOf(i)));
-PASSIVES.push({ key: "magic-resistance", active: magicResistant,
+const superior = (a) => !!a?.items?.some((i) => i.type === "feat" && nameIs(i, "superior-magic-resistance"));
+const magicResistant = (a) => superior(a) || a?.type === "npc" && a.items.some((i) => nameIs(i, "magic-resistance") && /advantage/i.test(descOf(i)) && /saving throw/i.test(descOf(i)));
+PASSIVES.push({ key: "superior-magic-resistance", always: true, active: superior,
+  effect: { name: "Superior Magic Resistance", img: "icons/magic/defensive/shield-barrier-flaming-diamond-blue.webp",
+    changes: [chg("flags.midi-qol.magicResistance.all", "1"), chg("flags.midi-qol.grants.disadvantage.attack.msak", "1"), chg("flags.midi-qol.grants.disadvantage.attack.rsak", "1")] } });
+PASSIVES.push({ key: "magic-resistance", active: (a) => magicResistant(a) && !superior(a),
   effect: { name: "Magic Resistance", img: "icons/magic/defensive/shield-barrier-glowing-triangle-magenta.webp", changes: [chg("flags.midi-qol.magicResistance.all", "1")] } });
 Hooks.once("ready", () => { if (isGM()) for (const a of game.actors.filter(magicResistant)) refreshPassives(a); });
 Hooks.on("createActor", (a) => { if (isGM() && magicResistant(a)) refreshPassives(a); }); // an import or a compendium drag

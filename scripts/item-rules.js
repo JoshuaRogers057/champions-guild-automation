@@ -389,8 +389,9 @@ function schedulePassives(actor) {
 }
 const changeSig = (changes) => JSON.stringify(Array.from(changes ?? []).map((c) => [c.key, String(c.value ?? ""), c.type ?? c.mode ?? "", Number(c.priority ?? 0), c.phase ?? ""]));
 async function syncPassives(actor) {
-  if (!automated(actor)) return;
+  const ready = automated(actor);
   for (const p of PASSIVES) {
+    if (!ready && !p.always) continue;
     const cur = actor.effects.filter((e) => e.flags?.[MODULE_ID]?.passive === p.key);
     const want = p.active(actor);
     // effect may be a function of the actor (e.g. a climb speed equal to the walking speed): replace it when it changes.
@@ -403,6 +404,7 @@ async function syncPassives(actor) {
     if (stale.length) await actor.deleteEmbeddedDocuments("ActiveEffect", stale.map((e) => e.id));
     if (want && cur.length === stale.length) await actor.createEmbeddedDocuments("ActiveEffect", [{ name: eff.name, img: eff.img, transfer: false, system: { changes: foundry.utils.deepClone(eff.changes) }, flags: { [MODULE_ID]: { passive: p.key, sig } } }]);
   }
+  if (!ready) return;
   // Switch an item's own effects (D&D Beyond or compendium item) on and off: off(actor) says when they should be off.
   for (const t of ITEM_TOGGLES) {
     const off = t.off(actor);

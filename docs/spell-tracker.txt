@@ -27,7 +27,7 @@
 0|Ray of Frost|SRD|done|1|Speed -10 ft until your next turn
 0|Resistance|SRD|done|2|Reduce one damage type by 1d4 once per turn (concentration)
 0|Sacred Flame|SRD|done|1|No benefit from cover
-0|Shillelagh|SRD|done|1|Spellcasting ability + bigger damage die on the club/staff
+0|Shillelagh|SRD|done|1|Spellcasting ability + bigger damage die on the club/staff; pick the weapon in a window (0.60.8)
 0|Shocking Grasp|SRD|done|1|No reactions until its next turn
 0|Sorcerous Burst|SRD|done|2|Damage dice explode on 8s, up to spellcasting-modifier extra dice
 0|Spare the Dying|SRD|done|2|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: Stable
@@ -149,7 +149,7 @@
 2|Locate Animals or Plants|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 2|Locate Object|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 2|Magic Mouth|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
-2|Magic Weapon|SRD|done|2|+1 weapon (+2/+3 at higher slots)
+2|Magic Weapon|SRD|done|2|+1 weapon (+2/+3 at higher slots); pick the weapon in a window (0.60.8)
 2|Melf's Acid Arrow|SRD|done|2|aka Acid Arrow. Half on miss; extra acid at end of target's next turn
 2|Mind Spike|SRD|done|3|
 2|Mirror Image|SRD|done|1|Duplicates absorb hits; mirror-image macro exists (needs the PHB-module flag replaced)
@@ -158,7 +158,7 @@
 2|Nystul's Magic Aura|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data) - was: aka Arcanist's Magic Aura
 2|Pass without Trace|SRD|done|2|CGA item (Mass Apply) since v0.45.0: midi-qol 14.7 removed its sample item, so the module keeps that version - +10 Stealth aura
 2|Phantasmal Force|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: Seeing Illusions
-2|Prayer of Healing|SRD|done|2|
+2|Prayer of Healing|SRD|done|2|2d8, +1d8 per slot level above 2, no modifier (0.60.8)
 2|Protection from Poison|SRD|done|2|
 2|Ray of Enfeeblement|SRD|done|2|Weaker damage + STR disadvantage; repeat save end of each turn
 2|Rope Trick|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
@@ -195,7 +195,7 @@
 3|Crusader's Mantle|PHB|done|2|Aura: allies' weapon hits deal +1d4 radiant
 3|Daylight|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 3|Dispel Magic|SRD|done|3|End spell effects on a target (check for higher levels)
-3|Elemental Weapon|PHB|done|2|+1 attack and +1d4 elemental damage on the weapon
+3|Elemental Weapon|PHB|done|2|+1 attack and +1d4 elemental damage on the weapon; attack rolls only; pick the weapon in a window (0.60.8)
 3|Fear|SRD|done|2|Frightened, drop held item, must Dash away; save only out of sight
 3|Feign Death|PHB|done|3|CGA item (Mass Apply) since v0.46.0: built for the website import - picture, item type, uses or charges and a basic action where the text gives one; rules text comes from the character's item
 3|Fireball|SRD|done|1|

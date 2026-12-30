@@ -2,7 +2,7 @@
   "name": "Elemental Weapon",
   "system": {
     "description": {
-      "value": "<p><em>Champions Guild Automation:</em> Touch a nonmagical weapon and pick Acid, Cold, Fire, Lightning or Thunder. While you concentrate it's a magic weapon with +1 to attack and damage rolls and deals an extra 1d4 damage of that type (+2 and 2d4 with a 5th or 6th level slot, +3 and 3d4 with 7th or higher).</p>",
+      "value": "<p><em>Champions Guild Automation:</em> Touch a nonmagical weapon and pick Acid, Cold, Fire, Lightning or Thunder. While you concentrate it's a magic weapon with +1 to attack rolls and deals an extra 1d4 damage of that type (+2 and 2d4 with a 5th or 6th level slot, +3 and 3d4 with 7th or higher).</p>",
       "chat": ""
     },
     "source": {
@@ -316,10 +316,10 @@
             "conditions": "{}"
           },
           {
-            "key": "system.magicalBonus",
+            "key": "activities[attack].attack.bonus",
             "value": "1",
             "priority": 20,
-            "type": "upgrade",
+            "type": "add",
             "phase": "initial",
             "_id": "cgaChgP2d0000014",
             "conditions": "{}"
@@ -383,10 +383,10 @@
             "conditions": "{}"
           },
           {
-            "key": "system.magicalBonus",
+            "key": "activities[attack].attack.bonus",
             "value": "2",
             "priority": 20,
-            "type": "upgrade",
+            "type": "add",
             "phase": "initial",
             "_id": "cgaChgP2d0000017",
             "conditions": "{}"
@@ -450,10 +450,10 @@
             "conditions": "{}"
           },
           {
-            "key": "system.magicalBonus",
+            "key": "activities[attack].attack.bonus",
             "value": "3",
             "priority": 20,
-            "type": "upgrade",
+            "type": "add",
             "phase": "initial",
             "_id": "cgaChgP2d0000020",
             "conditions": "{}"
@@ -517,10 +517,10 @@
             "conditions": "{}"
           },
           {
-            "key": "system.magicalBonus",
+            "key": "activities[attack].attack.bonus",
             "value": "1",
             "priority": 20,
-            "type": "upgrade",
+            "type": "add",
             "phase": "initial",
             "_id": "cgaChgP2d0000023",
             "conditions": "{}"
@@ -584,10 +584,10 @@
             "conditions": "{}"
           },
           {
-            "key": "system.magicalBonus",
+            "key": "activities[attack].attack.bonus",
             "value": "2",
             "priority": 20,
-            "type": "upgrade",
+            "type": "add",
             "phase": "initial",
             "_id": "cgaChgP2d0000026",
             "conditions": "{}"
@@ -651,10 +651,10 @@
             "conditions": "{}"
           },
           {
-            "key": "system.magicalBonus",
+            "key": "activities[attack].attack.bonus",
             "value": "3",
             "priority": 20,
-            "type": "upgrade",
+            "type": "add",
             "phase": "initial",
             "_id": "cgaChgP2d0000029",
             "conditions": "{}"
@@ -718,10 +718,10 @@
             "conditions": "{}"
           },
           {
-            "key": "system.magicalBonus",
+            "key": "activities[attack].attack.bonus",
             "value": "1",
             "priority": 20,
-            "type": "upgrade",
+            "type": "add",
             "phase": "initial",
             "_id": "cgaChgP2d0000032",
             "conditions": "{}"
@@ -785,10 +785,10 @@
             "conditions": "{}"
           },
           {
-            "key": "system.magicalBonus",
+            "key": "activities[attack].attack.bonus",
             "value": "2",
             "priority": 20,
-            "type": "upgrade",
+            "type": "add",
             "phase": "initial",
             "_id": "cgaChgP2d0000035",
             "conditions": "{}"
@@ -852,10 +852,10 @@
             "conditions": "{}"
           },
           {
-            "key": "system.magicalBonus",
+            "key": "activities[attack].attack.bonus",
             "value": "3",
             "priority": 20,
-            "type": "upgrade",
+            "type": "add",
             "phase": "initial",
             "_id": "cgaChgP2d0000038",
             "conditions": "{}"
@@ -919,10 +919,10 @@
             "conditions": "{}"
           },
           {
-            "key": "system.magicalBonus",
+            "key": "activities[attack].attack.bonus",
             "value": "1",
             "priority": 20,
-            "type": "upgrade",
+            "type": "add",
             "phase": "initial",
             "_id": "cgaChgP2d0000041",
             "conditions": "{}"
@@ -986,10 +986,10 @@
             "conditions": "{}"
           },
           {
-            "key": "system.magicalBonus",
+            "key": "activities[attack].attack.bonus",
             "value": "2",
             "priority": 20,
-            "type": "upgrade",
+            "type": "add",
             "phase": "initial",
             "_id": "cgaChgP2d0000044",
             "conditions": "{}"
@@ -1053,10 +1053,10 @@
             "conditions": "{}"
           },
           {
-            "key": "system.magicalBonus",
+            "key": "activities[attack].attack.bonus",
             "value": "3",
             "priority": 20,
-            "type": "upgrade",
+            "type": "add",
             "phase": "initial",
             "_id": "cgaChgP2d0000047",
             "conditions": "{}"
@@ -1120,10 +1120,10 @@
             "conditions": "{}"
           },
           {
-            "key": "system.magicalBonus",
+            "key": "activities[attack].attack.bonus",
             "value": "1",
             "priority": 20,
-            "type": "upgrade",
+            "type": "add",
             "phase": "initial",
             "_id": "cgaChgP2d0000050",
             "conditions": "{}"
@@ -1187,10 +1187,10 @@
             "conditions": "{}"
           },
           {
-            "key": "system.magicalBonus",
+            "key": "activities[attack].attack.bonus",
             "value": "2",
             "priority": 20,
-            "type": "upgrade",
+            "type": "add",
             "phase": "initial",
             "_id": "cgaChgP2d0000053",
             "conditions": "{}"
@@ -1254,10 +1254,10 @@
             "conditions": "{}"
           },
           {
-            "key": "system.magicalBonus",
+            "key": "activities[attack].attack.bonus",
             "value": "3",
             "priority": 20,
-            "type": "upgrade",
+            "type": "add",
             "phase": "initial",
             "_id": "cgaChgP2d0000056",
             "conditions": "{}"
@@ -1300,8 +1300,8 @@
     },
     "cat": {
       "automation": {
-        "version": "1.0.0",
-        "notes": "Champions Guild Automation: pick the damage type: the weapon gets +1 to attack and damage and 1d4 extra damage of that type (+2/2d4 with a 5th-6th slot, +3/3d4 with 7th+)."
+        "version": "1.0.1",
+        "notes": "Champions Guild Automation: pick the damage type: the weapon gets +1 to attack rolls and 1d4 extra damage of that type (+2/2d4 with a 5th-6th slot, +3/3d4 with 7th+)."
       }
     }
   }
