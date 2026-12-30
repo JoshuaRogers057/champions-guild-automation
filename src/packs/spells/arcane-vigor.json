@@ -136,7 +136,7 @@
     },
     "cat": {
       "automation": {
-        "version": "1.1.0",
+        "version": "1.1.1",
         "notes": "Champions Guild Automation: asks how many Hit Point Dice to roll (2 + 1 per slot level above 2, any mix of your die sizes), heals the roll + your spellcasting modifier once, and marks the dice spent. Won't cast with no Hit Point Dice left. Periapt of Wound Closure doubles the dice."
       }
     },

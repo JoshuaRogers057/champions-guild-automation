@@ -56,6 +56,17 @@ export const equipped = (i) => i.system?.equipped !== false;
 export function magicItem(actor, ident, { worn = true } = {}) {
   return actor?.items?.find((i) => isMagicItem(i, ident) && attuned(i) && (!worn || equipped(i)));
 }
+// Periapt of Wound Closure: a Hit Point Die rolled to regain Hit Points restores double, whatever feature rolls it. Takes
+// the healing formula and gives back the one to roll, plus a note for the chat card. (dnd5e's own Hit Die roll, used by a
+// Short Rest, is doubled in item-rules-p2.js.) Item macros reach it through the module's api.
+export function hitDieHealing(actor, formula) {
+  const periapt = magicItem(actor, "periapt-of-wound-closure");
+  return periapt ? { formula: `2 * (${formula})`, note: ` (doubled by ${periapt.name})` } : { formula: String(formula), note: "" };
+}
+Hooks.once("ready", () => {
+  const mod = game.modules.get(MODULE_ID);
+  if (mod) mod.api = Object.assign(mod.api ?? {}, { hitDieHealing });
+});
 export async function spendUse(item, n = 1) {
   try { await item.update({ "system.uses.spent": Number(item.system.uses.spent ?? 0) + n }); }
   catch (err) { await MidiQOL.socket().executeAsGM("updateItems", { actorUuid: item.actor.uuid, updates: [{ _id: item.id, "system.uses.spent": Number(item.system.uses.spent ?? 0) + n }] }).catch(() => {}); }

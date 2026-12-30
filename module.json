@@ -59,7 +59,8 @@
     "scripts/polymorph.js",
     "scripts/bug-report.js",
     "scripts/summon-art.js",
-    "scripts/monster-rules.js"
+    "scripts/monster-rules.js",
+    "scripts/crits.js"
   ],
   "relationships": {
     "systems": [

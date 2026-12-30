@@ -11,7 +11,7 @@
 //  Terror (Flee, Fools!), Bright Sun (Fortifying Light), Furious Storm (Disadvantage on saves vs your Lightning/Thunder
 //  spells), Soul Drinker (Siphon Life), Dimensional Travel (Teleport activity makes the next move a teleport).
 import { MODULE_ID, askOwner, askChoice, edgeDistance, isIncapacitated, turnKey, reduceDamage, automated } from "./main.js";
-import { canReact, useReaction, say, tokenOf, isGM, chg } from "./item-rules.js";
+import { canReact, useReaction, say, tokenOf, isGM, chg, hitDieHealing } from "./item-rules.js";
 import { feat, prof, usesLeft, spend } from "./background-feats.js";
 import { blinkNextMove } from "./background-feats-p2.js";
 import { addEffect, updateActor, castLevel, slotCast, damageTypes, hitDieClasses, spendHitDie, usedThisTurn, markTurn, hpOf, isBloodied } from "./feat-rules-books.js";
@@ -233,8 +233,9 @@ Hooks.on("midi-qol.RollComplete", async (workflow) => {
       const cls = hitDieClasses(actor)[0];
       if (!cls) return say(actor, `<strong>Sun's Healing:</strong> no Hit Point Dice left.`);
       await spendHitDie(cls);
-      const r = await new Roll(`1${cls.system.hd.denomination}`).evaluate();
-      await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `Sun's Healing: ${actor.name} regains ${r.total} Hit Points` });
+      const { formula, note } = hitDieHealing(actor, `1${cls.system.hd.denomination}`);
+      const r = await new Roll(formula).evaluate();
+      await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `Sun's Healing: ${actor.name} regains ${r.total} Hit Points${note}` });
       await heal(actor, r.total);
     }
     if (workflow.item?.type === "feat" && /^boon of dimensional travel/i.test(workflow.item.name ?? "")) await blinkNextMove(actor, "Blink Steps", 30);

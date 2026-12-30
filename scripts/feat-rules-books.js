@@ -15,7 +15,7 @@
 //  - Defense (Fighting Style): the feat's +1 AC effect switches off while you wear no Light, Medium or Heavy armor.
 //  - Evocation Adept, Fueled Evocation: once per turn, add up to two Hit Point Dice to an Evocation spell's damage (asked).
 import { MODULE_ID, askOwner, askChoice, edgeDistance, turnKey, reduceDamage } from "./main.js";
-import { canReact, useReaction, say, tokenOf, creatureType, ITEM_TOGGLES, wearsArmor } from "./item-rules.js";
+import { canReact, useReaction, say, tokenOf, creatureType, ITEM_TOGGLES, wearsArmor, hitDieHealing } from "./item-rules.js";
 import { feat, prof, usesLeft, spend } from "./background-feats.js";
 
 const asGM = (fn, data) => MidiQOL.socket().executeAsGM(fn, data).catch((err) => console.warn(`${MODULE_ID} | ${fn} failed`, err));
@@ -88,9 +88,10 @@ Hooks.on("dnd5e.preRollHitDieV2", (config, dialog, message) => {
 async function sanguineFeast(actor, bl, cls) {
   markTurn("sanguine", actor);
   await spend(bl); await spendHitDie(cls);
-  const r = await new Roll(`1${cls.system.hd.denomination}min3 + @abilities.con.mod`, actor.getRollData()).evaluate();
+  const { formula, note } = hitDieHealing(actor, `1${cls.system.hd.denomination}min3 + @abilities.con.mod`);
+  const r = await new Roll(formula, actor.getRollData()).evaluate();
   const gain = Math.max(0, r.total);
-  await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `Sanguine Feast: ${actor.name} regains ${gain} Hit Points (a 1 or 2 counts as 3)` });
+  await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `Sanguine Feast: ${actor.name} regains ${gain} Hit Points (a 1 or 2 counts as 3)${note}` });
   const cur = hpOf(actor);
   await updateActor(actor, { "system.attributes.hp.value": Math.min(Number(cur.effectiveMax ?? cur.max), Number(cur.value) + gain) });
 }

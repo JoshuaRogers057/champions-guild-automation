@@ -256,7 +256,7 @@
     "dnd5e": {},
     "cat": {
       "automation": {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "notes": "Champions Guild Automation: Advantage on Death Saves; Speedy Recovery activity spends a Hit Die and heals the roll."
       }
     }

@@ -2448,7 +2448,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 2,
-   "note": "Module rule (no Mass Apply): death saves of 9 or lower count as 10; Hit Point Dice heal double",
+   "note": "Module rule (no Mass Apply): death saves of 9 or lower count as 10; every Hit Point Die that heals restores double (Short Rest, feats, spells)",
    "identifier": "periapt-of-wound-closure"
   },
   {

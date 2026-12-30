@@ -197,7 +197,7 @@ Hooks.on("midi-qol.DamageRollComplete", async (workflow) => {
     const ba = magicItem(actor, "blood-amulet");
     if (ba && ts.length === 1 && charges(ba, 3) > 0 && await askOwner(actor, `Blood Amulet: ${actor.name}`, `<p>Spend a charge: +2d10 Necrotic to ${ts[0].name} and a DC 15 CON save or 1 Exhaustion?</p>`)) {
       await spend(ba);
-      const roll = await new CONFIG.Dice.DamageRoll("2d10", {}, { type: "necrotic", types: ["necrotic"], flavor: "Blood Amulet" }).evaluate();
+      const roll = await new CONFIG.Dice.DamageRoll("2d10", {}, { type: "necrotic", types: ["necrotic"], flavor: "Blood Amulet", isCritical: !!workflow.isCritical && !!workflow.activity?.attack }).evaluate();
       await workflow.setBonusDamageRolls([...(workflow.bonusDamageRolls ?? []), roll]);
       bloodTargets.set(workflow, ts);
     }

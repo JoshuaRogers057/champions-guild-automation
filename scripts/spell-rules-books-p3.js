@@ -12,7 +12,7 @@
 //  - Wail of the Banshee: targets with 50 HP or fewer die.
 //  - True Resurrection (midi-qol item): also ends Poisoned, Diseased and Cursed.
 import { MODULE_ID, edgeDistance, askOwner, reduceDamage } from "./main.js";
-import { isMagicItem, say, tokenOf, isGM, chg, canReact, useReaction } from "./item-rules.js";
+import { isMagicItem, say, tokenOf, isGM, chg, canReact, useReaction, hitDieHealing } from "./item-rules.js";
 
 const asGM = (fn, data) => MidiQOL.socket().executeAsGM(fn, data).catch((err) => console.warn(`${MODULE_ID} | ${fn} failed`, err));
 const spellIs = (item, ident) => item?.type === "spell" && isMagicItem(item, ident);
@@ -244,8 +244,9 @@ Hooks.on("midi-qol.RollComplete", async (workflow) => {
       if (n > 0 && await askOwner(actor, `Simbul's Synostodweomer: ${actor.name}`, `<p>You cast with a level ${level} slot. Roll ${n} Hit Point ${n > 1 ? "Dice" : "Die"} and regain that much + ${Number(simbul.flags?.world?.cgaSimbulMod ?? 0)} Hit Points?</p>`)) {
         let left = n; const parts = []; const upd = [];
         for (const c of classes) { const k = Math.min(left, Number(c.system.hd.value)); if (!k) continue; parts.push(`${k}${c.system.hd.denomination}`); upd.push([c, k]); left -= k; if (!left) break; }
-        const r = await new Roll(`${parts.join(" + ")} + ${Number(simbul.flags?.world?.cgaSimbulMod ?? 0)}`).evaluate();
-        await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: "Simbul's Synostodweomer: Hit Point Dice healing" });
+        const { formula, note } = hitDieHealing(actor, `${parts.join(" + ")} + ${Number(simbul.flags?.world?.cgaSimbulMod ?? 0)}`);
+        const r = await new Roll(formula).evaluate();
+        await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `Simbul's Synostodweomer: Hit Point Dice healing${note}` });
         for (const [c, k] of upd) await c.update({ "system.hd.spent": Number(c.system.hd.spent ?? 0) + k });
         const me = tokenOf(workflow.token) ?? tokenFor(actor);
         if (me) await MidiQOL.applyTokenDamage([{ value: r.total, type: "healing" }], r.total, new Set([me.object ?? me]), null, new Set(), {});

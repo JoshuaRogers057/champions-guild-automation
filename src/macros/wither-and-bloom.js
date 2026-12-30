@@ -132,7 +132,10 @@ const castAbility = spellActivity?.spellcastingAbility
   ?? "int";
 const mod = Number(actor.system.abilities?.[castAbility]?.mod ?? 0) || 0;
 const abilityLabel = CONFIG.DND5E.abilities?.[castAbility]?.abbreviation?.toUpperCase?.() ?? castAbility.toUpperCase();
-const roll = await new Roll(`${dice.join(" + ")} ${mod < 0 ? "-" : "+"} ${Math.abs(mod)}`).evaluate();
+// A Periapt of Wound Closure doubles what the creature's Hit Point Dice restore.
+const bloom = `${dice.join(" + ")} ${mod < 0 ? "-" : "+"} ${Math.abs(mod)}`;
+const { formula, note } = game.modules.get("champions-guild-automation")?.api?.hitDieHealing?.(tActor, bloom) ?? { formula: bloom, note: "" };
+const roll = await new Roll(formula).evaluate();
 const healing = Math.max(0, roll.total);
 
 const hp = tActor.system.attributes.hp;
@@ -143,7 +146,7 @@ actorUpdates["system.attributes.hp.value"] = newHP;
 
 await roll.toMessage({
   speaker: ChatMessage.getSpeaker({ actor }),
-  flavor: `<strong>${TITLE} - Bloom</strong><br>${esc(targetDoc.name)} spends ${spentCount} Hit Point ${spentCount === 1 ? "Die" : "Dice"} (${mod >= 0 ? "+" : ""}${mod} ${abilityLabel} spellcasting modifier)` +
+  flavor: `<strong>${TITLE} - Bloom</strong><br>${esc(targetDoc.name)} spends ${spentCount} Hit Point ${spentCount === 1 ? "Die" : "Dice"} (${mod >= 0 ? "+" : ""}${mod} ${abilityLabel} spellcasting modifier)${note}` +
     (cantHeal ? `<br><em>${esc(targetDoc.name)} can't regain Hit Points.</em>` : `<br>Regains ${newHP - hp.value} HP (${hp.value} → ${newHP})`)
 });
 

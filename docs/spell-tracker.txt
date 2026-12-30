@@ -60,7 +60,7 @@
 1|Disguise Self|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 1|Dissonant Whispers|SRD|done|2|Half on save; the forced Reaction move is DM-handled
 1|Divine Favor|SRD|done|1|+1d4 radiant on weapon hits
-1|Divine Smite|SRD|done|1|Via Paladin's Smite prompt
+1|Divine Smite|SRD|done|1|Via Paladin's Smite prompt; doubles on a critical hit
 1|Ensnaring Strike|SRD|done|2|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: cast after a hit: Restrained, 1d6 Piercing per turn, Athletics to escape
 1|Entangle|SRD|done|2|Restrained on failed STR save; action STR check to escape; difficult terrain
 1|Expeditious Retreat|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
@@ -76,8 +76,8 @@
 1|Healing Word|SRD|done|1|
 1|Hellish Rebuke|SRD|done|1|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's sample item, checked in the test world: DEX save 2d10 Fire (Reaction)
 1|Heroism|SRD|done|2|Temp HP = spellcasting mod at the start of each turn; immune to Frightened
-1|Hex|SRD|done|1|+1d6 on hits, Curse New Creature
-1|Hunter's Mark|SRD|done|1|+1d6 on hits, Move Mark
+1|Hex|SRD|done|1|+1d6 on hits (doubled on a critical hit), Curse New Creature
+1|Hunter's Mark|SRD|done|1|+1d6 on hits (doubled on a critical hit), Move Mark
 1|Ice Knife|SRD|done|1|Attack, then DEX save for everything within 5 ft
 1|Identify|SRD|done|3|CGA item (Mass Apply) since v0.58.0: midi-qol's automation, copied so Mass Apply needs no other source - midi-qol's CAT automation (Mass Apply offers it); checked in v0.58.0
 1|Illusory Script|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
@@ -90,7 +90,7 @@
 1|Purify Food and Drink|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 1|Ray of Sickness|SRD|done|2|Poisoned until end of your next turn on a hit
 1|Sanctuary|SRD|done|2|CGA item (Mass Apply) since v0.45.0: midi-qol 14.7 removed its sample item, so the module keeps that version - Warded
-1|Searing Smite|SRD|done|1|Via Paladin's Smite prompt
+1|Searing Smite|SRD|done|1|Via Paladin's Smite prompt; doubles on a critical hit
 1|Shield|SRD|done|1|CGA item (Mass Apply) since v0.45.0: midi-qol 14.7 removed its sample item, so the module keeps that version - +5 AC until your next turn, Magic Missile immunity
 1|Shield of Faith|SRD|done|1|+2 AC (concentration); goes on the caster when nothing is targeted
 1|Silent Image|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
@@ -109,7 +109,7 @@
 2|Alter Self|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 2|Animal Messenger|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 2|Arcane Lock|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
-2|Arcane Vigor|SRD|done|3|Spend Hit Point Dice to heal
+2|Arcane Vigor|SRD|done|3|Spend Hit Point Dice to heal; a Periapt of Wound Closure doubles it
 2|Augury|SRD|done|3|CGA item (Mass Apply) since v0.46.0: the dnd5e 2024 compendium item (picture and rules data)
 2|Barkskin|SRD|done|1|AC can't be lower than 17
 2|Battle Familiar|AU|done|1|CGA item + 3 summon actors (Brute / Flyer / Stalker); AC, HP and Rend scale with the slot, Rend uses your spell attack. Empowering a Find Familiar familiar is by hand

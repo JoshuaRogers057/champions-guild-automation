@@ -557,7 +557,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "Via Paladin's Smite prompt",
+   "note": "Via Paladin's Smite prompt; doubles on a critical hit",
    "aka": null,
    "identifier": "divine-smite"
   },
@@ -717,7 +717,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "+1d6 on hits, Curse New Creature",
+   "note": "+1d6 on hits (doubled on a critical hit), Curse New Creature",
    "aka": null,
    "identifier": "hex"
   },
@@ -727,7 +727,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "+1d6 on hits, Move Mark",
+   "note": "+1d6 on hits (doubled on a critical hit), Move Mark",
    "aka": null,
    "identifier": "hunters-mark"
   },
@@ -857,7 +857,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 1,
-   "note": "Via Paladin's Smite prompt",
+   "note": "Via Paladin's Smite prompt; doubles on a critical hit",
    "aka": null,
    "identifier": "searing-smite"
   },
@@ -1047,7 +1047,7 @@
    "source": "SRD",
    "category": "done",
    "priority": 3,
-   "note": "Spend Hit Point Dice to heal",
+   "note": "Spend Hit Point Dice to heal; a Periapt of Wound Closure doubles it",
    "aka": null,
    "identifier": "arcane-vigor"
   },

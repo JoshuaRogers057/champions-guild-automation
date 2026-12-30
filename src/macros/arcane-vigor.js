@@ -4,7 +4,7 @@
 //  - [preItemRoll]: with no unexpended Hit Point Dice the spell stops here, before its slot is spent.
 //  - [postActiveEffects]: asks how many dice (and which sizes, for a multiclass character), rolls them here (not through
 //    dnd5e's Hit Die roll, which adds Constitution per die), heals and marks the dice spent.
-// Periapt of Wound Closure (attuned): the dice's total is doubled, then the modifier is added.
+// Periapt of Wound Closure: the Hit Points regained are doubled (the module's hitDieHealing).
 const pass = args[0]?.macroPass;
 const wf = args[0]?.workflow ?? workflow;
 const caster = wf?.actor;
@@ -38,11 +38,10 @@ for (const s of sizes) { pick[s.den] = Math.min(s.n, left); left -= pick[s.den];
 
 const ability = [...(spell.system.availableAbilities ?? [])][0] ?? caster.system.attributes?.spellcasting ?? "int";
 const mod = Number(caster.system.abilities?.[ability]?.mod ?? 0);
-const periapt = caster.items.find((i) => i.system?.identifier === "periapt-of-wound-closure"
-  && (i.system.attunement !== "required" || i.system.attuned) && i.system.equipped !== false);
+const hitDieHealing = game.modules.get("champions-guild-automation")?.api?.hitDieHealing ?? ((a, formula) => ({ formula, note: "" }));
 
 const title = `${spell.name}: Hit Point Dice`;
-const head = `<p>Roll up to <strong>${limit}</strong> of your unexpended Hit Point Dice. You regain the total + your ${CONFIG.DND5E.abilities[ability]?.label ?? ability} modifier (${mod >= 0 ? "+" : ""}${mod})${periapt ? `; your ${periapt.name} doubles the dice` : ""}.</p>`;
+const head = `<p>Roll up to <strong>${limit}</strong> of your unexpended Hit Point Dice. You regain the total + your ${CONFIG.DND5E.abilities[ability]?.label ?? ability} modifier (${mod >= 0 ? "+" : ""}${mod})${hitDieHealing(caster, "").note}.</p>`;
 let chosen = null;
 for (let attempt = 0; attempt < 3 && !chosen; attempt++) {
   const fields = sizes.length === 1
@@ -71,11 +70,11 @@ chosen ??= { ...pick };
 const parts = sizes.filter((s) => chosen[s.den] > 0).map((s) => `${chosen[s.den]}${s.den}`);
 if (!parts.length) return;
 const dice = parts.join(" + ");
-const formula = `${periapt ? `2 * (${dice})` : dice} ${mod >= 0 ? "+" : "-"} ${Math.abs(mod)}`;
+const { formula, note } = hitDieHealing(caster, `${dice} ${mod >= 0 ? "+" : "-"} ${Math.abs(mod)}`);
 const roll = await new Roll(formula).evaluate();
 const healed = Math.max(0, roll.total);
 await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor: caster }),
-  flavor: `${spell.name}: ${caster.name} spends ${dice} Hit Point Dice${periapt ? ` (doubled by ${periapt.name})` : ""} and regains ${healed} Hit Points` });
+  flavor: `${spell.name}: ${caster.name} spends ${dice} Hit Point Dice and regains ${healed} Hit Points${note}` });
 try { await caster.applyDamage([{ value: healed, type: "healing" }]); }
 catch (err) {
   const hp = caster.system.attributes.hp;

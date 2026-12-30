@@ -124,17 +124,20 @@ async function failsSave(identifier, t) {
     consume: { resources: false, spellSlot: false }, create: { measuredTemplate: false } }, { configure: false }, {});
   return !!w && Array.from(w.failedSaves ?? []).some((x) => (x.document ?? x) === t.document);
 }
-// Spend one of a creature's own Hit Point Dice and heal the roll (Durable). Returns the roll or null.
-async function spendOwnHitDie(extra = "") {
+// Healing from a Hit Point Die: a Periapt of Wound Closure doubles it.
+const hitDieHealing = (a, formula) => game.modules.get("champions-guild-automation")?.api?.hitDieHealing?.(a, formula) ?? { formula, note: "" };
+// Spend one of a creature's own Hit Point Dice and heal the roll (Durable). Returns { roll, note } or null.
+async function spendOwnHitDie() {
   const cls = actor.items.filter((i) => i.type === "class" && (i.system.hd?.value ?? 0) > 0)
     .sort((a, b) => Number(String(b.system.hd.denomination).slice(1)) - Number(String(a.system.hd.denomination).slice(1)))[0];
   const npcHd = actor.type === "npc" && (actor.system.attributes.hd?.value ?? 0) > 0;
   if (!cls && !npcHd) return null;
   const den = cls ? cls.system.hd.denomination : (actor.system.attributes.hd.denomination ?? "d8");
-  const roll = await new Roll(`1${den}${extra}`).evaluate();
+  const { formula, note } = hitDieHealing(actor, `1${den}`);
+  const roll = await new Roll(formula).evaluate();
   if (cls) await cls.update({ "system.hd.spent": Number(cls.system.hd.spent ?? 0) + 1 });
   else await actor.update({ "system.attributes.hd.spent": Number(actor.system.attributes.hd.spent ?? 0) + 1 });
-  return roll;
+  return { roll, note };
 }
 // How far this token has moved this combat turn (the core movement history is cleared each turn).
 function movedThisTurn() {
@@ -325,9 +328,10 @@ switch (id) {
   // ---------------------------------------------------------------- Durable / Musician / Telekinetic (activities)
   case "durable": {
     if (pass !== "postActiveEffects" || activity?.item?.id !== feat.id) return;
-    const roll = await spendOwnHitDie();
-    if (!roll) return say("you have no Hit Point Dice left to spend.");
-    await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `${feat.name}: Speedy Recovery - spends a Hit Die and regains Hit Points` });
+    const spent = await spendOwnHitDie();
+    if (!spent) return say("you have no Hit Point Dice left to spend.");
+    const { roll, note } = spent;
+    await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `${feat.name}: Speedy Recovery - spends a Hit Die and regains Hit Points${note}` });
     if (me) await MidiQOL.applyTokenDamage([{ value: roll.total, type: "healing" }], roll.total, new Set([me]), feat, new Set(), {});
     return;
   }
@@ -490,8 +494,9 @@ switch (id) {
     }
     if (!den) return say(`${esc(target.name)} has no Hit Point Dice left to spend.`);
     const prof = Number(actor.system.attributes.prof ?? 0);
-    const roll = await new Roll(`1${den}r1 + ${prof}`).evaluate();
-    await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `${feat.name}: Battle Medic - ${esc(target.name)} spends a Hit Die (${den}) and regains Hit Points` });
+    const { formula, note } = hitDieHealing(ta, `1${den}r1 + ${prof}`);
+    const roll = await new Roll(formula).evaluate();
+    await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `${feat.name}: Battle Medic - ${esc(target.name)} spends a Hit Die (${den}) and regains Hit Points${note}` });
     await MidiQOL.applyTokenDamage([{ value: roll.total, type: "healing" }], roll.total, new Set([target]), feat, new Set(), {});
     // Pay the costs: the kit use, then the target's Hit Die.
     try {

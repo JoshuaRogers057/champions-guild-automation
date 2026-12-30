@@ -200,7 +200,7 @@ Hooks.on("midi-qol.DamageRollComplete", async (workflow) => {
     if (!actor || !workflow.damageRolls?.length || hidden(workflow)) return;
     const types = workflow.damageRolls.flatMap(rollTypes), first = types.find((t) => !["temphp", "healing"].includes(t));
     if (feat(actor, "chemical-mastery") && artificerSpell(item, actor) && types.some((t) => ["acid", "fire", "poison"].includes(t)) && !usedThisTurn("alchemical-eruption", actor)) {
-      markTurn("alchemical-eruption", actor); await bonusRoll(workflow, "2d8", "force", "Alchemical Eruption");
+      markTurn("alchemical-eruption", actor); await bonusRoll(workflow, "2d8", "force", "Alchemical Eruption", { crit: false });
     }
     if (feat(actor, "ancient-might") && isAttack(workflow) && hits(workflow).some((t) => t.actor.statuses.has("frightened")) && first)
       await bonusRoll(workflow, String(Math.max(1, mod(actor, "wis"))), first, "Ominous Strikes");

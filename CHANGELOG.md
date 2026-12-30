@@ -3,6 +3,26 @@
 Each fix lists the CAT automation version on the item (`flags.cat.automation.version`). Bump it whenever the
 item changes, so DMs see it as "Out of date".
 
+## 0.60.9
+
+- **Critical hits double every extra damage die**, not only the weapon's. Flat bonuses (Rage, Dueling, Great Weapon Master ...)
+  still don't double, and your critical damage setting is followed. Works without Mass Apply.
+  - **Smites**: Searing, Shining, Blinding, Banishing, Thunderous, Wrathful and Staggering Smite never doubled. Divine Smite
+    did. A smite cast from the sheet right after a critical hit doubles too, not only one picked in the Paladin's Smite
+    prompt. Searing Smite's burn on later turns doesn't.
+  - **Hex**, **Hunter's Mark**, Bestow Curse and Conjure Minor Elementals.
+  - Sneak Attack, Divine Strike, Primal Strike, Divine Fury, Frenzy, Brutal Strike, maneuvers, Psionic Strike, Hand of Harm,
+    Elemental Epitome, Lunar Form, Dreadful Strikes, Dread Ambusher, Colossus Slayer, Eldritch Smite, Lifedrinker and Charger.
+  - Arcane Jolt, Lightning Launcher, Firepower, Pull of Death, Polar Strikes, Dreaded Necrosis and Arcane Shot.
+  - Mace of Disruption's 2d6 and the Blood Amulet's 2d10.
+  - Not doubled: Arcane Firearm and Power from Beyond (a bonus equal to a number rolled) and Alchemical Eruption (not the
+    attack's damage).
+- **Periapt of Wound Closure** doubles the Hit Points from **any** Hit Point Die, not only on a Short Rest: Bloodlust's Sanguine
+  Feast, Durable, Healer's Battle Medic, Light Bringer's Sun's Healing, Necromancy Adept's Life Manipulation, Simbul's
+  Synostodweomer, Wither and Bloom and Arcane Vigor. It doubles everything the dice restore, modifier included, as on a Short
+  Rest (Arcane Vigor only doubled the dice). The creature that heals must wear it and be attuned.
+  - Mass Apply: Arcane Vigor (1.1.1), Wither and Bloom (1.0.1), Durable (1.0.1), Healer (1.1.1). The rest works without it.
+
 ## 0.60.8
 
 - **Weapon spells and features pick a weapon in a window** (Sacred Weapon, Shillelagh, Magic Weapon, Elemental Weapon, the

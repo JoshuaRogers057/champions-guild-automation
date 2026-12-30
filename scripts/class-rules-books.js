@@ -53,9 +53,11 @@ async function statusEffect(id, extra = {}) {
 }
 const turnOnce = new Map();
 const onceKey = (k) => { if (turnOnce.get(k) === turnKey()) return false; turnOnce.set(k, turnKey()); return true; };
-// Bonus damage on the current workflow.
-async function bonusRoll(workflow, formula, type, flavor) {
-  const roll = await new CONFIG.Dice.DamageRoll(String(formula), workflow.actor?.getRollData?.() ?? {}, { type, types: [type], flavor }).evaluate();
+// Bonus damage on the current workflow. Extra damage dice double when the attack crits; a "bonus equal to the number
+// rolled" (Arcane Firearm, Power from Beyond) and damage that isn't the attack's (Alchemical Eruption) pass crit: false.
+async function bonusRoll(workflow, formula, type, flavor, { crit = true } = {}) {
+  const isCritical = crit && !!workflow.isCritical && !!workflow.activity?.attack;
+  const roll = await new CONFIG.Dice.DamageRoll(String(formula), workflow.actor?.getRollData?.() ?? {}, { type, types: [type], flavor, isCritical }).evaluate();
   await workflow.setBonusDamageRolls([...(workflow.bonusDamageRolls ?? []), roll]);
   return roll;
 }
@@ -443,7 +445,7 @@ Hooks.on("midi-qol.DamageRollComplete", async (workflow) => {
       }
       if (feat(actor, "arcane-firearm") && !workflow.cgaFirearm && !healing && types.length) {
         workflow.cgaFirearm = true;
-        await bonusRoll(workflow, "1d8", types.find((x) => x !== "temphp") ?? types[0], "Arcane Firearm");
+        await bonusRoll(workflow, "1d8", types.find((x) => x !== "temphp") ?? types[0], "Arcane Firearm", { crit: false });
       }
     }
     // Lightning Launcher: +1d6 Lightning once per turn

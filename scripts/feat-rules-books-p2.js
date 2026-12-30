@@ -14,7 +14,7 @@
 //  - Warlike Familiar, Intercept Attack: your familiar's Reaction adds your Proficiency Bonus to the AC of a creature
 //    within 5 ft of it that's hit.
 import { MODULE_ID, askOwner, askChoice, edgeDistance, isIncapacitated } from "./main.js";
-import { canReact, useReaction, say, tokenOf, chg } from "./item-rules.js";
+import { canReact, useReaction, say, tokenOf, chg, hitDieHealing } from "./item-rules.js";
 import { feat, prof, usesLeft, spend } from "./background-feats.js";
 import { addEffect, castLevel, slotCast, damageTypes, hitDieClasses, spendHitDie, usedThisTurn, markTurn, hpOf } from "./feat-rules-books.js";
 
@@ -171,8 +171,9 @@ Hooks.on("midi-qol.RollComplete", async (workflow) => {
       const n = await askDice(actor, `Life Manipulation: ${actor.name}`, `<p>You cast ${item.name} with a level ${level} slot. Roll Hit Point Dice to regain Hit Points (total + ${level})?</p>`);
       const hd = n ? await rollHitDice(actor, n) : null;
       if (hd) {
-        const r = await new Roll(`${hd.formula} + ${level}`).evaluate();
-        await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `Life Manipulation: ${actor.name} regains ${r.total} Hit Points` });
+        const { formula, note } = hitDieHealing(actor, `${hd.formula} + ${level}`);
+        const r = await new Roll(formula).evaluate();
+        await r.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `Life Manipulation: ${actor.name} regains ${r.total} Hit Points${note}` });
         const hp = hpOf(actor);
         await actor.update({ "system.attributes.hp.value": Math.min(Number(hp.effectiveMax ?? hp.max), Number(hp.value) + r.total) });
       }

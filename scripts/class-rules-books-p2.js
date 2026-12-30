@@ -266,7 +266,7 @@ Hooks.on("midi-qol.DamageRollComplete", async (workflow) => {
     }
     // Power from Beyond (Empowered Channeling): +1d6 once per turn to a Bard slot spell's damage or healing
     if (feat(actor, "empowered-channeling") && slotCast(workflow) && (spellClass(item) === "bard" || (!spellClass(item) && classLevel(actor, "bard") > 0)) && !usedThisTurn("power-from-beyond", actor)) {
-      markTurn("power-from-beyond", actor); await bonusRoll(workflow, "1d6", first, "Power from Beyond");
+      markTurn("power-from-beyond", actor); await bonusRoll(workflow, "1d6", first, "Power from Beyond", { crit: false });
     }
     // Arcane Necrosis (Grave Touched): once per turn a damaging spell's damage can become Necrotic
     if (feat(actor, "grave-touched") && item?.type === "spell" && !healing && !types.includes("necrotic") && !usedThisTurn("arcane-necrosis", actor)
